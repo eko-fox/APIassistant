@@ -742,7 +742,31 @@
   .log-pagination {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0;font-size:13px;}
   .log-pagination > div {display:flex;gap:8px;}
   .log-pagination button:disabled {opacity:.45;cursor:not-allowed;}
-  .province-speed-note{background:#eef6ff;border:1px solid #cfe4f5;border-radius:12px;padding:12px 16px;color:#4b6478;font-size:13px;line-height:1.7;margin-bottom:16px}.province-speed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.province-speed-card{padding:18px}.province-speed-card h3{margin:0 0 5px;font-size:16px}.province-speed-card p{color:#8e99a4;font-size:12px;margin:0 0 14px}.province-speed-empty{padding:18px;border:1px dashed #ccd8e5;border-radius:10px;color:#8e99a4;font-size:13px;text-align:center}.province-speed-table{width:100%;border-collapse:collapse;font-size:13px}.province-speed-table th,.province-speed-table td{padding:11px 12px;border-bottom:1px solid #e5ebf2;text-align:left}.province-speed-table th{color:#64748b;background:#f8fafc}.province-speed-table td:nth-child(n+2){color:#8e99a4}@media(max-width:640px){.province-speed-table{min-width:560px}}</style>
+  .province-speed-note{background:#eef6ff;border:1px solid #cfe4f5;border-radius:12px;padding:12px 16px;color:#4b6478;font-size:13px;line-height:1.7;margin-bottom:16px}.province-speed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.province-speed-card{padding:18px}.province-speed-card h3{margin:0 0 5px;font-size:16px}.province-speed-card p{color:#8e99a4;font-size:12px;margin:0 0 14px}.province-speed-empty{padding:18px;border:1px dashed #ccd8e5;border-radius:10px;color:#8e99a4;font-size:13px;text-align:center}.province-speed-table{width:100%;border-collapse:collapse;font-size:13px}.province-speed-table th,.province-speed-table td{padding:11px 12px;border-bottom:1px solid #e5ebf2;text-align:left}.province-speed-table th{color:#64748b;background:#f8fafc}.province-speed-table td:nth-child(n+2){color:#8e99a4}@media(max-width:640px){.province-speed-table{min-width:560px}}
+  /* ===== 退款计算 ===== */
+  .refund-hero{background:linear-gradient(135deg,#f7f4ff,#eef8ff);border:1px solid #e6e0ff;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+  .refund-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .refund-search input{flex:1;min-width:240px}
+  .refund-results{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .refund-user{border:1px solid #e3e8f0;background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left}
+  .refund-user:hover,.refund-user.on{border-color:#7c5cfc;background:#f5f3ff}
+  .refund-user b{display:block;color:#1a1a2e}.refund-user span{font-size:12px;color:#8e99a4}
+  .refund-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .refund-stat{background:#fff;border:1px solid #e8ecf1;border-radius:12px;padding:12px 14px}
+  .refund-stat b{display:block;font-size:20px;color:#1a1a2e}.refund-stat span{font-size:12px;color:#8e99a4}
+  .refund-stat.final{background:linear-gradient(135deg,#fff5f5,#fff0f7);border-color:#ffc9d2}.refund-stat.final b{color:#d13f63;font-size:26px}
+  .refund-orders{overflow-x:auto;border:1px solid #e8ecf1;border-radius:14px;background:#fff}
+  .refund-orders table{width:100%;border-collapse:collapse;min-width:760px}.refund-orders th,.refund-orders td{padding:10px 12px;border-bottom:1px solid #f0f2f5;text-align:left;font-size:13px;vertical-align:middle}.refund-orders th{color:#8e99a4;background:#fafbfc}
+  .refund-orders input,.refund-orders select{width:100%;min-width:90px;padding:7px 8px;border:1px solid #e0e4ea;border-radius:7px;background:#fff;font-family:inherit}
+  .refund-store{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700}.refund-store.qx{background:#fff0e6;color:#c45b16}.refund-store.xy{background:#eee8ff;color:#6d4de6}.refund-store.unknown{background:#eef2f7;color:#64748b}
+  .refund-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.refund-controls label{font-size:13px;color:#64748b}.refund-controls input{width:130px}
+  .refund-reply{background:#f8fafc;border:1px solid #e3e8f0;border-radius:14px;padding:16px;line-height:1.8;color:#334155}
+  .refund-reply-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.refund-reply-head b{color:#1a1a2e}
+  body[data-theme="dark"] .refund-hero,body[data-theme="dark"] .refund-user,body[data-theme="dark"] .refund-stat,body[data-theme="dark"] .refund-orders,body[data-theme="dark"] .refund-orders input,body[data-theme="dark"] .refund-orders select{background:#172033;border-color:#293952;color:#e5e7eb}
+  body[data-theme="dark"] .refund-user b,body[data-theme="dark"] .refund-reply-head b{color:#e5e7eb}
+  body[data-theme="dark"] .refund-reply{background:#172033;border-color:#293952;color:#cbd5e1}
+
+</style>
 </head>
 <body>
 <div id="fxBack" aria-hidden="true"></div>
@@ -758,6 +782,7 @@
   </div>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="switchTab('topup')">补回空 <span class="nav-badge orange" id="topupCount">0</span></button>
+    <button class="nav-tab" onclick="switchTab('refund')">退款计算</button>
     <button class="nav-tab" onclick="switchTab('members')">会员管理 <span class="nav-badge purple" id="memberCount">0</span></button>
     <button class="nav-tab" onclick="switchTab('servers')">服务器档案</button>
     <button class="nav-tab" onclick="switchTab('invite')">邀请总览</button>
@@ -850,6 +875,30 @@
 
     <div class="actions">
       <button class="btn-secondary" onclick="clearTopups()">清空所有记录</button>
+    </div>
+  </div>
+
+
+  <div class="panel" id="panel-refund">
+    <div class="page-heading"><div><div class="page-title">退款计算</div><div class="page-desc">只查询、计算和复制话术，不保存退款历史</div></div><button class="btn-secondary" onclick="loadRefund(true)">刷新数据</button></div>
+    <div class="refund-hero">
+      <div class="refund-search"><input id="refundQ" type="search" placeholder="输入用户 ID 或用户名搜索" oninput="renderRefundMatches()"><span id="refundMeta" style="font-size:12px;color:#8e99a4;">加载中…</span></div>
+      <div class="refund-results" id="refundResults"></div>
+    </div>
+    <div id="refundEmpty" class="card" style="color:#8e99a4;text-align:center;">先搜索并选择一个用户</div>
+    <div id="refundBody" style="display:none;">
+      <div class="refund-summary">
+        <div class="refund-stat"><b id="rfOrders">0</b><span>充值订单</span></div>
+        <div class="refund-stat"><b id="rfQuota">0</b><span>到账总额度</span></div>
+        <div class="refund-stat"><b id="rfGift">0</b><span>赠送 / 补贴额度</span></div>
+        <div class="refund-stat"><b id="rfPrincipal">0</b><span>店铺实收本金</span></div>
+        <div class="refund-stat"><b id="rfUsed">0</b><span>当前已用额度</span></div>
+        <div class="refund-stat"><b id="rfRemain">0</b><span>当前剩余额度</span></div>
+        <div class="refund-stat final"><b id="rfRefund">0</b><span>应退金额（元）</span></div>
+      </div>
+      <div class="refund-controls"><label><input type="checkbox" id="rfAll" checked onchange="toggleRefundAll(this.checked)"> 全选订单</label><label>手动调整已使用额度 <input id="rfUsedInput" type="number" min="0" step="0.01" oninput="renderRefundCalc()"></label></div>
+      <div class="refund-orders"><table><thead><tr><th>计入</th><th>兑换时间</th><th>到账面额</th><th>来源</th><th>实收本金</th><th>折扣</th><th>赠送 / 补贴</th></tr></thead><tbody id="rfRows"></tbody></table></div>
+      <div class="refund-reply" style="margin-top:16px;"><div class="refund-reply-head"><b>退款回复话术</b><button class="btn-primary" onclick="copyRefundReply()">一键复制话术</button></div><div id="rfReply"></div></div>
     </div>
   </div>
 
@@ -1255,6 +1304,61 @@
   const d30 = new Date(now.getTime() + 30 * 86400000);
   document.getElementById('memberExpiry').value =
     d30.getFullYear() + '-' + String(d30.getMonth() + 1).padStart(2, '0') + '-' + String(d30.getDate()).padStart(2, '0');
+
+
+  // ---- 退款计算 ----
+  const GH_REFUND_API = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/refund_lookup.json';
+  let refundData = null, refundLoaded = false, refundUser = null, refundRows = [];
+  const REFUND_STORE_MAP = {
+    1.1:['千寻',1,'qx'],5.25:['千寻',5,'qx'],10.5:['千寻',10,'qx'],22:['千寻',20,'qx'],33.5:['千寻',30,'qx'],56.5:['千寻',50,'qx'],115:['千寻',100,'qx'],
+    1:['闲鱼',1,'xy'],5:['闲鱼',5,'xy'],10:['闲鱼',10,'xy'],21:['闲鱼',20,'xy'],32:['闲鱼',30,'xy'],54:['闲鱼',50,'xy'],110:['闲鱼',100,'xy']
+  };
+  function refundDecode(b64){const bin=atob(b64.replace(/\\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
+  async function loadRefund(force){
+    if(refundLoaded&&!force)return;
+    const meta=document.getElementById('refundMeta'); if(meta)meta.textContent='读取最新数据…';
+    try{
+      const res=await fetch(GH_REFUND_API,{headers:ghHeaders(),cache:'no-store'});
+      if(!res.ok)throw new Error('GitHub API '+res.status);
+      const json=await res.json(); refundData=JSON.parse(refundDecode(json.content)); refundLoaded=true;
+      if(meta)meta.textContent='更新于 '+(refundData.generated_at||'未知')+' · '+(refundData.user_count||0)+' 人';
+      renderRefundMatches();
+    }catch(e){console.error(e);if(meta)meta.textContent='读取失败：'+e.message;}
+  }
+  function refundInfo(quota){
+    const n=Number(quota), keys=Object.keys(REFUND_STORE_MAP);
+    for(const k of keys)if(Math.abs(Number(k)-n)<0.001)return {name:REFUND_STORE_MAP[k][0],base:REFUND_STORE_MAP[k][1],cls:REFUND_STORE_MAP[k][2]};
+    return {name:'待确认',base:n,cls:'unknown'};
+  }
+  function renderRefundMatches(){
+    const box=document.getElementById('refundResults'); if(!box)return;
+    if(!refundData){box.innerHTML='';return;}
+    const q=(document.getElementById('refundQ').value||'').trim().toLowerCase();
+    const users=refundData.users||[];
+    const matches=q?users.filter(u=>String(u.id).includes(q)||String(u.username||'').toLowerCase().includes(q)).slice(0,20):[];
+    box.innerHTML=matches.map(u=>'<button class="refund-user '+(refundUser&&refundUser.id===u.id?'on':'')+'" onclick="selectRefundUser('+u.id+')"><b>'+esc(u.username||'(无用户名)')+'</b><span>ID '+u.id+' · '+(u.redemptions||[]).length+' 笔</span></button>').join('')||(q?'没有找到匹配用户':'输入后选择用户');
+  }
+  function selectRefundUser(id){
+    refundUser=(refundData.users||[]).find(u=>u.id===id); if(!refundUser)return;
+    refundRows=(refundUser.redemptions||[]).map((r,i)=>{const info=refundInfo(r.quota);return {i,quota:Number(r.quota)||0,redeemed_time:Number(r.redeemed_time)||0,store:info.name,cls:info.cls,base:info.base,principal:info.base,discount:'原价',selected:true};});
+    document.getElementById('refundEmpty').style.display='none';document.getElementById('refundBody').style.display='block';
+    document.getElementById('rfUsedInput').value=Number(refundUser.used_quota||0).toFixed(2);document.getElementById('rfAll').checked=true;
+    renderRefundMatches();renderRefundCalc();
+  }
+  function toggleRefundAll(on){refundRows.forEach(r=>r.selected=on);renderRefundCalc();}
+  function setRefundRow(i,key,val){const r=refundRows[i];if(!r)return;if(key==='selected')r.selected=val;if(key==='principal')r.principal=Number(val)||0;if(key==='discount'){r.discount=val;if(r.cls==='xy'&&val!=='自定义'){r.principal=r.base*({原价:1,'95折':.95,'9折':.9,'85折':.85}[val]||1);}}renderRefundCalc();}
+  function fmtRefund(n){return Number(n||0).toFixed(2);}
+  function refundDate(ts){if(!ts)return '未知时间';const d=new Date(Number(ts)*1000);return d.toLocaleString('zh-CN',{hour12:false});}
+  function renderRefundCalc(){
+    const selected=refundRows.filter(r=>r.selected), quota=selected.reduce((a,r)=>a+r.quota,0), principal=selected.reduce((a,r)=>a+r.principal,0), gift=selected.reduce((a,r)=>a+Math.max(0,r.quota-r.base),0);
+    const used=Number(document.getElementById('rfUsedInput')?.value)||0, remain=Number(refundUser?.quota||0), refund=Math.max(0,principal-used);
+    ['rfOrders','rfQuota','rfGift','rfPrincipal','rfUsed','rfRemain','rfRefund'].forEach((id,i)=>{const vals=[selected.length,quota,gift,principal,used,remain,refund];const el=document.getElementById(id);if(el)el.textContent=i===0?vals[i]:fmtRefund(vals[i]);});
+    const tbody=document.getElementById('rfRows');if(tbody)tbody.innerHTML=refundRows.map(r=>'<tr><td><input type="checkbox" '+(r.selected?'checked':'')+' onchange="setRefundRow('+r.i+',\'selected\',this.checked)"></td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td><span class="refund-store '+r.cls+'">'+r.store+'</span></td><td><input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" onchange="setRefundRow('+r.i+',\'principal\',this.value)"></td><td>'+(r.cls==='xy'?'<select onchange="setRefundRow('+r.i+',\'discount\',this.value)"><option '+(r.discount==='原价'?'selected':'')+'>原价</option><option '+(r.discount==='95折'?'selected':'')+'>95折</option><option '+(r.discount==='9折'?'selected':'')+'>9折</option><option '+(r.discount==='85折'?'selected':'')+'>85折</option><option '+(r.discount==='自定义'?'selected':'')+'>自定义</option></select>':'—')+'</td><td>'+fmtRefund(Math.max(0,r.quota-r.base))+'</td></tr>').join('');
+    const total=selected.length, tag=selected.some(r=>r.cls==='qx')&&selected.some(r=>r.cls==='xy')?'混合购买':selected.some(r=>r.cls==='qx')?'千寻':'闲鱼';
+    const reply='宝，帮你核对好啦～你一共兑换过 '+total+' 笔充值订单（总计到账 '+fmtRefund(quota)+' 额度，其中包含满赠/补贴共 '+fmtRefund(gift)+' 额度），店铺实际到账本金一共是 '+fmtRefund(principal)+' 元。因为中途退款不再享受满赠及折扣优惠（千寻平台收取的5%通道费由平台划扣无法退回），按店铺实收本金（'+fmtRefund(principal)+'元）扣除你已经使用的 '+fmtRefund(used)+' 额度，一共退你 '+fmtRefund(refund)+' 元哈～麻烦发一下你的站内账号ID和收款码，我清空剩余额度后给你转过去！';
+    const replyEl=document.getElementById('rfReply');if(replyEl)replyEl.textContent=reply+'（'+tag+'）';
+  }
+  async function copyRefundReply(){const el=document.getElementById('rfReply');if(!el)return;try{await navigator.clipboard.writeText(el.textContent);svToast('话术已复制');}catch(e){svToast('复制失败，请手动复制');}}
 
   // ---- 服务器档案（从私密仓库读取 servers.md）----
   const GH_SERVERS_API = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/servers.md';
@@ -1677,7 +1781,7 @@
   });
 
   // ---- Tab ----
-  const TAB_NAMES = ['topup','members','servers','invite','status','provinceSpeed','prices','log'];
+  const TAB_NAMES = ['topup','refund','members','servers','invite','status','provinceSpeed','prices','log'];
   function switchTab(name) {
     document.querySelectorAll('.nav-tab').forEach((t, i) => {
       t.classList.toggle('active', TAB_NAMES[i] === name);
@@ -1685,6 +1789,7 @@
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.getElementById('panel-' + name).classList.add('active');
     if (name === 'topup') renderTopups();
+    if (name === 'refund') loadRefund(false);
     if (name === 'members') renderMembers();
     if (name === 'log') { renderLogs(); loadRepoCommits(); }
     if (name === 'servers') loadServers(false);
