@@ -1313,7 +1313,7 @@
     1.1:['千寻',1,'qx'],5.25:['千寻',5,'qx'],10.5:['千寻',10,'qx'],22:['千寻',20,'qx'],33.5:['千寻',30,'qx'],56.5:['千寻',50,'qx'],115:['千寻',100,'qx'],
     1:['闲鱼',1,'xy'],5:['闲鱼',5,'xy'],10:['闲鱼',10,'xy'],21:['闲鱼',20,'xy'],32:['闲鱼',30,'xy'],54:['闲鱼',50,'xy'],110:['闲鱼',100,'xy']
   };
-  function refundDecode(b64){const bin=atob(b64.replace(/\\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
+  function refundDecode(b64){const bin=atob(b64.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
   async function loadRefund(force){
     if(refundLoaded&&!force)return;
     const meta=document.getElementById('refundMeta'); if(meta)meta.textContent='读取最新数据…';
