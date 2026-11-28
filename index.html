@@ -1318,7 +1318,7 @@
     if(refundLoaded&&!force)return;
     const meta=document.getElementById('refundMeta'); if(meta)meta.textContent='读取最新数据…';
     try{
-      const res=await fetch(GH_REFUND_API,{headers:ghHeaders(),cache:'no-store'});
+      const res=await fetch(GH_REFUND_API,{headers:{'Authorization':'Bearer '+ghToken,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
       if(!res.ok)throw new Error('GitHub API '+res.status);
       const json=await res.json(); refundData=JSON.parse(refundDecode(json.content)); refundLoaded=true;
       if(meta)meta.textContent='更新于 '+(refundData.generated_at||'未知')+' · '+(refundData.user_count||0)+' 人';
