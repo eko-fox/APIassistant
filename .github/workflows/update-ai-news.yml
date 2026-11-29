@@ -25,6 +25,7 @@ jobs:
           import json
           import re
           import urllib.request
+          import urllib.parse
           import xml.etree.ElementTree as ET
 
           feeds = [
@@ -35,6 +36,20 @@ jobs:
               ("Anthropic", "https://www.anthropic.com/news/rss.xml"),
           ]
 
+          def translate(value):
+              value = clean(value)
+              if not value:
+                  return ""
+              try:
+                  query = urllib.parse.quote(value[:500])
+                  url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + query
+                  req = urllib.request.Request(url, headers={"User-Agent": "APIassistant-AI-News/1.0"})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      parts = json.loads(response.read().decode("utf-8"))
+                  return "".join(part[0] for part in parts[0] if part and part[0]).strip()
+              except Exception as exc:
+                  print("translation skipped:", exc)
+                  return value
           def clean(value):
               value = html.unescape(value or "")
               value = re.sub(r"<[^>]+>", " ", value)
@@ -58,9 +73,11 @@ jobs:
                       if title and link:
                           items.append({
                               "title": title,
+                              "title_zh": translate(title),
                               "link": link,
                               "source": source,
                               "summary": summary,
+                              "summary_zh": translate(summary),
                               "published": raw_date,
                               "_stamp": stamp,
                           })
