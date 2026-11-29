@@ -1386,7 +1386,7 @@
     const meta=document.getElementById('aiNewsMeta');
     if(meta)meta.textContent=(data?.generated_at?'更新于 '+data.generated_at+' · ':'')+'每天整理公开来源的 AI 重要动态';
     if(!items.length){list.innerHTML='<div class="ai-news-empty">今天还没有抓到资讯，等下一次自动更新。</div>';return;}
-    list.innerHTML=items.map(item=>'<article class="ai-news-card"><div class="ai-news-top"><div><div class="ai-news-title"><a href="'+aiNewsEsc(item.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(item.title_zh||item.title)+'</a></div><div class="ai-news-meta">'+aiNewsEsc(item.published||'')+'</div></div><span class="ai-news-source">'+aiNewsEsc(item.source||'公开来源')+'</span></div><div class="ai-news-summary">'+aiNewsEsc(item.summary_zh||item.summary||'点击标题查看原文。')+'</div></article>').join('');
+    list.innerHTML=items.map(item=>'<article class="ai-news-card"><div class="ai-news-top"><div><div class="ai-news-title"><a href="'+aiNewsEsc(item.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(item.title_zh||item.title)+'</a></div><div class="ai-news-meta">'+aiNewsEsc(item.published||'')+'</div></div><span class="ai-news-source">'+aiNewsEsc(item.source||'公开来源')+'</span></div><div class="ai-news-summary">'+aiNewsEsc(item.summary_zh||item.summary||('这条资讯主要介绍：'+(item.title_zh||item.title)+'。'))+'</div></article>').join('');
   }
   async function loadAiNews(force){
     if(aiNewsLoaded&&!force)return;
