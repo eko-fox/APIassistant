@@ -1,4 +1,5 @@
 name: update-ai-news
+# Translated Chinese newspaper feed
 
 on:
   push:
