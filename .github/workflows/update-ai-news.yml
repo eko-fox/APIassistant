@@ -1,0 +1,90 @@
+name: update-ai-news
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public AI news feeds
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import email.utils
+          import html
+          import json
+          import re
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          feeds = [
+              ("Google News", "https://news.google.com/rss/search?q=人工智能+OR+AI&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+              ("OpenAI", "https://openai.com/news/rss.xml"),
+              ("Google AI", "https://blog.google/technology/ai/rss/"),
+              ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
+              ("Anthropic", "https://www.anthropic.com/news/rss.xml"),
+          ]
+
+          def clean(value):
+              value = html.unescape(value or "")
+              value = re.sub(r"<[^>]+>", " ", value)
+              return re.sub(r"\s+", " ", value).strip()
+
+          items = []
+          for source, url in feeds:
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "APIassistant-AI-News/1.0"})
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      root = ET.fromstring(response.read())
+                  for node in root.findall(".//item")[:12]:
+                      title = clean(node.findtext("title"))
+                      link = clean(node.findtext("link"))
+                      summary = clean(node.findtext("description"))[:240]
+                      raw_date = clean(node.findtext("pubDate"))
+                      try:
+                          stamp = email.utils.parsedate_to_datetime(raw_date).timestamp()
+                      except Exception:
+                          stamp = 0
+                      if title and link:
+                          items.append({
+                              "title": title,
+                              "link": link,
+                              "source": source,
+                              "summary": summary,
+                              "published": raw_date,
+                              "_stamp": stamp,
+                          })
+              except Exception as exc:
+                  print("feed skipped:", source, exc)
+
+          unique = {}
+          for item in sorted(items, key=lambda x: x["_stamp"], reverse=True):
+              unique.setdefault(item["link"], item)
+          result = list(unique.values())[:30]
+          for item in result:
+              item.pop("_stamp", None)
+
+          now = datetime.datetime.now(datetime.timezone.utc).astimezone(
+              datetime.timezone(datetime.timedelta(hours=8))
+          )
+          data = {
+              "generated_at": now.strftime("%Y-%m-%d %H:%M"),
+              "items": result,
+          }
+          with open("ai_news.json", "w", encoding="utf-8") as file:
+              json.dump(data, file, ensure_ascii=False, indent=2)
+          print("news items:", len(result))
+          PY
+      - name: Commit updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai_news.json
+          git diff --cached --quiet || (git commit -m "update daily AI news" && git push)
