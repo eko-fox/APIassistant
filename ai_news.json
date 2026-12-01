@@ -1,9 +1,21 @@
 {
-  "generated_at": "2026-12-01 18:41",
+  "generated_at": "2026-12-01 19:02",
   "issue_no": 62,
   "editor_mode": "fallback",
-  "headline_banner": "Token效率国模第一，万亿参数以下综合智能全球第一！国产大模型迎新进展",
+  "headline_banner": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术",
   "items": [
+    {
+      "title": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+      "title_zh": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+      "link": "https://www.qbitai.com/2026/12/514239.html",
+      "source": "量子位",
+      "category": "model",
+      "tag": "行业要闻",
+      "is_headline": true,
+      "summary": "车上做决定和车下改模型，可以沿着同一条记录往回查",
+      "summary_zh": "车上做决定和车下改模型，可以沿着同一条记录往回查",
+      "published": "Tue, 01 Dec 2026 10:30:08 +0000"
+    },
     {
       "title": "Token效率国模第一，万亿参数以下综合智能全球第一！国产大模型迎新进展",
       "title_zh": "Token效率国模第一，万亿参数以下综合智能全球第一！国产大模型迎新进展",
@@ -11,7 +23,7 @@
       "source": "AI 简讯",
       "category": "model",
       "tag": "行业要闻",
-      "is_headline": true,
+      "is_headline": false,
       "summary": "",
       "summary_zh": "",
       "published": "Tue, 01 Dec 2026 09:46:00 GMT"
@@ -78,26 +90,26 @@
     },
     {
       "title": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
-      "title_zh": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
+      "title_zh": "在风险投资公司对其人工智能模型雄心犹豫不决后，印度在 Soket 的 2700 万美元融资中领投",
       "link": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
       "source": "TechCrunch AI",
       "category": "model",
       "tag": "行业要闻",
       "is_headline": false,
       "summary": "Soket AI is already in talks to raise more than $200 million as it aims to develop a trillion-parameter AI model in 2027.",
-      "summary_zh": "Soket AI is already in talks to raise more than $200 million as it aims to develop a trillion-parameter AI model in 2027.",
+      "summary_zh": "Soket AI 已经在洽谈融资超过 2 亿美元，目标是在 2027 年开发万亿参数的人工智能模型。",
       "published": "Tue, 01 Dec 2026 08:30:00 +0000"
     },
     {
       "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
-      "title_zh": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+      "title_zh": "AI 汇总初创公司 Aries Global 从 General Catalyst 获得 5 亿美元非稀释资金",
       "link": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
       "source": "TechCrunch AI",
       "category": "model",
       "tag": "接口风向",
       "is_headline": false,
       "summary": "Aries, which buys established software companies and overhauls them with AI, plans to use the fresh capital to pursue much larger deals.",
-      "summary_zh": "Aries, which buys established software companies and overhauls them with AI, plans to use the fresh capital to pursue much larger deals.",
+      "summary_zh": "Aries 收购了成熟的软件公司，并利用人工智能对其进行了彻底改造，并计划利用新资金进行更大的交易。",
       "published": "Tue, 01 Dec 2026 08:00:00 +0000"
     },
     {
@@ -111,6 +123,18 @@
       "summary": "",
       "summary_zh": "",
       "published": "Tue, 01 Dec 2026 07:13:49 GMT"
+    },
+    {
+      "title": "万亿美元估值遭质疑！OpenAI选择推迟上市，并缩减融资规模",
+      "title_zh": "万亿美元估值遭质疑！OpenAI选择推迟上市，并缩减融资规模",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiU24wdFNudHM3dHJKS0dINWxSSlpreTQxcEhzaUdXZ0hTS1NfVU1YdU53YWNnX3V3SWRBRVE3TjMxWmpxMmJXNjZpcXl6WDh4dVhUX1ZyeVlFVzdoMzZkTEZWWQ?oc=5",
+      "source": "AI 简讯",
+      "category": "model",
+      "tag": "行业要闻",
+      "is_headline": false,
+      "summary": "",
+      "summary_zh": "",
+      "published": "Tue, 01 Dec 2026 06:33:47 GMT"
     },
     {
       "title": "ChatGPT四周年：深度解读OpenAI的AI安全体系",
@@ -185,40 +209,16 @@
       "published": "Tue, 01 Dec 2026 03:45:57 +0000"
     },
     {
-      "title": "杨植麟的 Taste，梁文锋的克制：Kimi 与 DeepSeek 开始换打法",
-      "title_zh": "杨植麟的 Taste，梁文锋的克制：Kimi 与 DeepSeek 开始换打法",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkT1VSclZHeWlmWnN0QjVRUnpkSE9aM09lYVFmSk5rUlFuUDQ0TWFsSWxla0NCTzJZWk53VG1pSFlPNHpaQkw1RHVWQWhxSXpZSkZSWmNsY2gxM05TQ2w5UUd4TS1sMjExRFRPUlRIeXBWdw?oc=5",
+      "title": "与OpenAI大战升级！苹果称跳槽高管窃取至少481项商业机密",
+      "title_zh": "与OpenAI大战升级！苹果称跳槽高管窃取至少481项商业机密",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9NSVBURUp1cmc3MFJSb2lJOWlWeDczOExvYXBwLThmWjhtUTNyZXQ1RmpTWVUzMThzd2tVNndyb2t5T2p0VjZoTQ?oc=5",
       "source": "AI 简讯",
       "category": "model",
       "tag": "行业要闻",
       "is_headline": false,
       "summary": "",
       "summary_zh": "",
-      "published": "Tue, 01 Dec 2026 02:46:00 GMT"
-    },
-    {
-      "title": "DeepSeek，刷新纪录",
-      "title_zh": "DeepSeek，刷新纪录",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBNZDhSeW1aM09TUmllYTJNWVNjMjZXakk4RGtTOGFUQUpCTnQwVjZwZnhUR3EwVUszcUNSRld4c1lqcFotaVBaZ0ZXcGZ6cG5RXzMweTlHODFSNVBEZEtkTUxEX0tVcFV2YzdyRVV0NF8weFNkMjNkbWFtU0Y2Y1E?oc=5",
-      "source": "AI 简讯",
-      "category": "model",
-      "tag": "行业要闻",
-      "is_headline": false,
-      "summary": "DeepSeek，刷新纪录 广西新闻网",
-      "summary_zh": "DeepSeek，刷新纪录 广西新闻网",
-      "published": "Tue, 01 Dec 2026 02:28:00 GMT"
-    },
-    {
-      "title": "赛场煮饺子、机器人求签卜卦，自变量这届具身黑客松有点超前…",
-      "title_zh": "赛场煮饺子、机器人求签卜卦，自变量这届具身黑客松有点超前…",
-      "link": "https://www.qbitai.com/2026/12/514038.html",
-      "source": "量子位",
-      "category": "model",
-      "tag": "行业要闻",
-      "is_headline": false,
-      "summary": "不必从头训模型",
-      "summary_zh": "不必从头训模型",
-      "published": "Tue, 01 Dec 2026 00:40:23 +0000"
+      "published": "Tue, 01 Dec 2026 03:27:49 GMT"
     }
   ]
 }
