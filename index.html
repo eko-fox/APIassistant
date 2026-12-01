@@ -723,9 +723,255 @@
   body[data-theme="dark"] .log-time, body[data-theme="dark"] .log-detail { color:#94a3b8; }
   body[data-theme="dark"] .log-target { color:#e5e7eb; }
 
-  /* ===== AI 大事 ===== */
-  .ai-news-list{display:grid;gap:12px;background:radial-gradient(circle at 15% 20%,rgba(126,91,48,.08),transparent 26%),#e8dcc2;padding:14px;border:1px solid #9d8969;box-shadow:inset 0 0 35px rgba(80,52,18,.12)}.ai-news-card{background:#f4e8c9;border:1px solid #9d8969;border-radius:2px;padding:18px 20px;box-shadow:0 3px 8px rgba(80,52,18,.13);transition:transform .2s,box-shadow .2s;position:relative}.ai-news-card::before{content:"✦";position:absolute;right:12px;bottom:8px;color:#9d8969;font-size:16px;opacity:.55}.ai-news-card:hover{transform:translateY(-2px) rotate(-.2deg);box-shadow:0 9px 20px rgba(80,52,18,.18)}.ai-news-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ai-news-title{font-family:Cinzel,"Noto Serif SC","STSong",serif;font-size:19px;font-weight:800;line-height:1.5;color:#302318}.ai-news-title a{color:inherit;text-decoration:none}.ai-news-title a:hover{color:#6e3f28}.ai-news-meta{font-size:12px;color:#806b52;margin-top:7px}.ai-news-summary{font-family:"Noto Serif SC","STSong",serif;font-size:14px;color:#51402e;line-height:1.85;margin-top:10px}.ai-news-source{flex:0 0 auto;background:#d9c39a;color:#5b3b20;border-radius:2px;padding:4px 9px;font-size:11px;font-weight:700;border:1px solid #b19467}.ai-news-empty{padding:28px;text-align:center;color:#806b52;background:#f4e8c9;border:1px dashed #9d8969;border-radius:2px}.ai-paperhead{background:linear-gradient(#ead8b4,#f4e8c9);border-top:7px double #4d3826;border-bottom:3px double #4d3826;padding:18px;margin-bottom:14px;text-align:center;box-shadow:0 4px 12px rgba(80,52,18,.12);position:relative}.ai-paperhead::before,.ai-paperhead::after{content:"✧";position:absolute;top:18px;color:#6e3f28;font-size:24px}.ai-paperhead::before{left:24px}.ai-paperhead::after{right:24px}.ai-papername{font-family:Cinzel,"Noto Serif SC","STSong",serif;font-size:30px;font-weight:900;letter-spacing:5px;color:#2d2118;text-shadow:1px 1px 0 #d0b98d}.ai-paperline{font-size:12px;color:#806b52;margin-top:6px}.ai-paper-rule{height:1px;background:#806b52;margin:12px 0}.ai-paper-columns{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.ai-paper-columns .ai-news-card:first-child{grid-row:span 2}.ai-paper-columns .ai-news-card:first-child .ai-news-title{font-size:25px}.ai-paper-columns .ai-news-card:first-child::after{content:"头条";position:absolute;top:10px;right:12px;border:1px solid #8b4b3e;color:#8b4b3e;padding:2px 7px;font-size:11px;letter-spacing:2px}@media(max-width:700px){.ai-paper-columns{grid-template-columns:1fr}.ai-paper-columns .ai-news-card:first-child{grid-row:auto}.ai-papername{font-size:24px}.ai-paperhead::before,.ai-paperhead::after{display:none}}
-  body[data-theme="dark"] .ai-news-list{background:#2b241b;border-color:#725f44}body[data-theme="dark"] .ai-news-card,body[data-theme="dark"] .ai-news-empty,body[data-theme="dark"] .ai-paperhead{background:#33291d;border-color:#725f44}body[data-theme="dark"] .ai-news-title{color:#f2dfbc}body[data-theme="dark"] .ai-news-summary{color:#dfc9a3}
+  /* ===== AI 大事 · 预言家日报 ===== */
+  .dp-sheet {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(139, 98, 42, 0.14), transparent 42%),
+      radial-gradient(ellipse at 88% 92%, rgba(112, 74, 30, 0.16), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(64, 44, 20, 0.018) 0px, rgba(64, 44, 20, 0.018) 1px, transparent 1px, transparent 4px),
+      linear-gradient(180deg, #efe2c4 0%, #e7d5af 50%, #ecdcba 100%);
+    color: #241a10;
+    border: 4px double #2e2216;
+    padding: 22px 26px 20px;
+    box-shadow: inset 0 0 65px rgba(72, 46, 16, 0.18), 0 10px 28px rgba(45, 30, 12, 0.16);
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    overflow: hidden;
+  }
+  .dp-sheet::before {
+    content: "";
+    position: absolute; inset: 7px;
+    border: 1px solid rgba(46, 34, 22, 0.35);
+    pointer-events: none;
+  }
+  .dp-topstrip {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 11px; letter-spacing: 1px; color: #5c462e;
+    border-top: 2px solid #2e2216; border-bottom: 1px solid #2e2216;
+    padding: 5px 4px; margin-bottom: 12px;
+  }
+  .dp-masthead {
+    display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 12px;
+    text-align: center; padding: 6px 0 12px;
+    border-bottom: 4px double #2e2216;
+  }
+  .dp-crest {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid #5c462e; padding: 6px 4px; font-size: 10px; color: #4a3520;
+    background: rgba(255, 248, 230, 0.35); letter-spacing: 1px; line-height: 1.4;
+  }
+  .dp-crest svg { width: 32px; height: 32px; margin-bottom: 2px; }
+  .dp-title-main {
+    font-size: 40px; font-weight: 900; letter-spacing: 10px; line-height: 1.1;
+    color: #1c130b; text-shadow: 1px 1px 0 rgba(255, 245, 220, 0.7), 2px 2px 0 rgba(46, 34, 22, 0.16);
+  }
+  .dp-title-sub {
+    font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+    font-size: 11px; letter-spacing: 4px; color: #5c462e; margin-top: 5px; font-weight: 700;
+  }
+  .dp-banner {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #231a11; color: #f2e1bc;
+    padding: 7px 14px; margin: 10px 0 14px;
+    font-size: 13px; letter-spacing: 1.2px; text-align: center;
+    border-top: 1px solid #8a6d43; border-bottom: 1px solid #8a6d43;
+  }
+  .dp-banner-star { color: #d8a94b; animation: dpPulse 2.4s ease-in-out infinite; }
+  .dp-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid #2e2216;
+  }
+  .dp-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dp-filter-btn {
+    background: transparent; border: 1px solid #6b5338; color: #3d2c1b;
+    padding: 4px 12px; font-size: 12px; font-family: inherit; cursor: pointer;
+    letter-spacing: 1px; transition: all .18s;
+  }
+  .dp-filter-btn:hover { background: rgba(46, 34, 22, 0.08); }
+  .dp-filter-btn.active { background: #241a10; color: #f4e6c8; border-color: #241a10; }
+  .dp-editor-badge {
+    font-size: 11px; color: #5c462e; border: 1px dashed #7a6042; padding: 3px 9px;
+    background: rgba(255, 248, 228, 0.45);
+  }
+  .dp-frontpage {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 0;
+    border-bottom: 3px double #2e2216; padding-bottom: 18px; margin-bottom: 18px;
+  }
+  .dp-lead {
+    padding-right: 22px; border-right: 1px solid #5c462e; position: relative;
+  }
+  .dp-stamp {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 2px 7px; border: 1.5px solid #8b231d; color: #8b231d;
+    transform: rotate(-2.5deg); margin-right: 8px;
+    background: rgba(139, 35, 29, 0.05);
+  }
+  .dp-stamp.ink { border-color: #2f4f3e; color: #2f4f3e; background: rgba(47, 79, 62, 0.05); }
+  .dp-lead-kicker {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: #6b5338; margin-bottom: 8px;
+  }
+  .dp-lead-title {
+    font-size: 28px; font-weight: 900; line-height: 1.32; color: #1a1109; margin-bottom: 14px;
+  }
+  .dp-lead-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: all .2s; }
+  .dp-lead-title a:hover { color: #7a1f1f; border-bottom-color: #7a1f1f; }
+  .dp-magic-frame {
+    position: relative; margin: 0 0 14px; border: 3px double #3c2b1a; padding: 5px;
+    background: #17120c; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(46, 30, 12, 0.22);
+    overflow: hidden;
+  }
+  .dp-magic-stage {
+    position: relative; height: 168px; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #3a2b1c 0%, #1d1610 58%, #0f0b07 100%);
+    transition: transform .6s ease;
+  }
+  .dp-magic-frame:hover .dp-magic-stage { transform: scale(1.03); }
+  .dp-magic-stage svg { width: 100%; height: 100%; display: block; }
+  .dp-magic-ring-1 { transform-origin: 260px 84px; animation: dpSpin 34s linear infinite; }
+  .dp-magic-ring-2 { transform-origin: 260px 84px; animation: dpSpinRev 22s linear infinite; }
+  .dp-magic-owl { transform-origin: 260px 84px; animation: dpFloat 4.6s ease-in-out infinite; }
+  .dp-magic-spark { animation: dpTwinkle 3.2s ease-in-out infinite; }
+  .dp-magic-spark.s2 { animation-delay: 1.1s; }
+  .dp-magic-spark.s3 { animation-delay: 2.2s; }
+  .dp-magic-caption {
+    position: absolute; left: 10px; right: 10px; bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; letter-spacing: 1.6px; color: rgba(242, 222, 180, 0.82);
+    text-shadow: 0 1px 3px #000; pointer-events: none;
+  }
+  .dp-lead-body {
+    font-size: 15px; line-height: 1.9; color: #352719; text-align: justify;
+  }
+  .dp-lead-body::first-letter {
+    float: left; font-size: 44px; line-height: 0.92; font-weight: 900;
+    padding: 4px 8px 2px 0; color: #1f140b;
+  }
+  .dp-readmore {
+    display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700;
+    color: #7a1f1f; text-decoration: none; letter-spacing: 1px;
+    border-bottom: 1px dotted #7a1f1f;
+  }
+  .dp-readmore:hover { color: #241a10; border-bottom-color: #241a10; }
+  .dp-sidebar { padding-left: 20px; display: flex; flex-direction: column; }
+  .dp-box-head {
+    background: #241a10; color: #f2e1bc; font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; padding: 6px 10px; text-align: center; margin-bottom: 12px;
+  }
+  .dp-brief {
+    padding: 10px 0; border-bottom: 1px dashed #7a6042; transition: background .18s;
+  }
+  .dp-brief:last-child { border-bottom: none; }
+  .dp-brief:hover { background: rgba(255, 248, 224, 0.35); }
+  .dp-brief-title { font-size: 15px; font-weight: 800; line-height: 1.45; color: #1e150c; }
+  .dp-brief-title a { color: inherit; text-decoration: none; }
+  .dp-brief-title a:hover { color: #7a1f1f; text-decoration: underline; }
+  .dp-brief-meta { font-size: 11px; color: #735c42; margin: 4px 0 5px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .dp-brief-sum { font-size: 13px; line-height: 1.7; color: #463524; }
+  .dp-section-block { margin-bottom: 20px; }
+  .dp-section-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .dp-section-head::before, .dp-section-head::after {
+    content: ""; flex: 1; height: 3px; border-top: 1px solid #2e2216; border-bottom: 1px solid #2e2216;
+  }
+  .dp-section-title {
+    font-size: 16px; font-weight: 900; letter-spacing: 3px; color: #1f150c; white-space: nowrap;
+  }
+  .dp-columns {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid #5c462e; border-bottom: 1px solid #5c462e;
+  }
+  .dp-article {
+    padding: 14px 16px; border-right: 1px solid rgba(92, 70, 46, 0.55);
+    border-bottom: 1px dashed rgba(92, 70, 46, 0.45);
+    transition: background .18s; position: relative;
+  }
+  .dp-article:nth-child(3n) { border-right: none; }
+  .dp-article:hover { background: rgba(255, 248, 224, 0.42); }
+  .dp-article-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .dp-source-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: #4a3520;
+    border: 1px solid #8a7052; padding: 1px 6px; background: rgba(217, 195, 154, 0.45);
+  }
+  .dp-article-title { font-size: 16px; font-weight: 800; line-height: 1.45; color: #1d140c; margin-bottom: 6px; }
+  .dp-article-title a { color: inherit; text-decoration: none; }
+  .dp-article-title a:hover { color: #7a1f1f; text-decoration: underline; }
+  .dp-article-meta { font-size: 11px; color: #7b6347; margin-bottom: 6px; }
+  .dp-article-sum { font-size: 13px; line-height: 1.75; color: #423221; text-align: justify; }
+  .dp-footer-ad {
+    margin-top: 8px; padding: 10px 14px; border: 2px dashed #5c462e;
+    text-align: center; font-size: 12px; color: #4d3924; letter-spacing: 1px;
+    background: rgba(255, 248, 228, 0.35);
+  }
+  .ai-news-empty {
+    padding: 36px 20px; text-align: center; color: #6b5338;
+    border: 1px dashed #7a6042; background: rgba(255, 248, 228, 0.4); font-size: 14px;
+  }
+  @keyframes dpSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes dpSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes dpFloat { 0%,100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+  @keyframes dpTwinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes dpPulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  @media (max-width: 960px) {
+    .dp-columns { grid-template-columns: repeat(2, 1fr); }
+    .dp-article:nth-child(3n) { border-right: 1px solid rgba(92, 70, 46, 0.55); }
+    .dp-article:nth-child(2n) { border-right: none; }
+  }
+  @media (max-width: 720px) {
+    .dp-sheet { padding: 14px 14px 16px; }
+    .dp-masthead { grid-template-columns: 1fr; }
+    .dp-crest { display: none; }
+    .dp-title-main { font-size: 28px; letter-spacing: 5px; }
+    .dp-frontpage { grid-template-columns: 1fr; }
+    .dp-lead { padding-right: 0; border-right: none; border-bottom: 1px solid #5c462e; padding-bottom: 16px; margin-bottom: 16px; }
+    .dp-sidebar { padding-left: 0; }
+    .dp-columns { grid-template-columns: 1fr; }
+    .dp-article { border-right: none !important; padding: 12px 6px; }
+  }
+  body[data-theme="dark"] .dp-sheet {
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(190, 145, 70, 0.08), transparent 40%),
+      linear-gradient(180deg, #211b14 0%, #1b1610 100%);
+    color: #ead8b8; border-color: #6b563a;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55), 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  body[data-theme="dark"] .dp-sheet::before { border-color: rgba(155, 126, 84, 0.25); }
+  body[data-theme="dark"] .dp-topstrip,
+  body[data-theme="dark"] .dp-masthead,
+  body[data-theme="dark"] .dp-toolbar,
+  body[data-theme="dark"] .dp-frontpage,
+  body[data-theme="dark"] .dp-lead,
+  body[data-theme="dark"] .dp-columns,
+  body[data-theme="dark"] .dp-section-head::before,
+  body[data-theme="dark"] .dp-section-head::after { border-color: #5e4b33; }
+  body[data-theme="dark"] .dp-title-main,
+  body[data-theme="dark"] .dp-lead-title,
+  body[data-theme="dark"] .dp-brief-title,
+  body[data-theme="dark"] .dp-article-title,
+  body[data-theme="dark"] .dp-section-title,
+  body[data-theme="dark"] .dp-lead-body::first-letter { color: #f5e5c4; text-shadow: none; }
+  body[data-theme="dark"] .dp-lead-body,
+  body[data-theme="dark"] .dp-brief-sum,
+  body[data-theme="dark"] .dp-article-sum { color: #d5c19e; }
+  body[data-theme="dark"] .dp-topstrip,
+  body[data-theme="dark"] .dp-title-sub,
+  body[data-theme="dark"] .dp-lead-kicker,
+  body[data-theme="dark"] .dp-brief-meta,
+  body[data-theme="dark"] .dp-article-meta { color: #a79172; }
+  body[data-theme="dark"] .dp-crest,
+  body[data-theme="dark"] .dp-editor-badge,
+  body[data-theme="dark"] .dp-footer-ad { background: rgba(255, 235, 195, 0.04); border-color: #5e4b33; color: #c7b18e; }
+  body[data-theme="dark"] .dp-filter-btn { color: #dfd0b4; border-color: #6b563a; }
+  body[data-theme="dark"] .dp-filter-btn.active { background: #c9a15a; color: #1a140d; border-color: #c9a15a; }
+  body[data-theme="dark"] .dp-banner,
+  body[data-theme="dark"] .dp-box-head { background: #120e09; color: #efdcb4; border-color: #6b563a; }
+  body[data-theme="dark"] .dp-stamp { border-color: #d96b63; color: #f08a82; background: rgba(217, 107, 99, 0.1); }
+  body[data-theme="dark"] .dp-stamp.ink { border-color: #6fb58f; color: #8ad1aa; background: rgba(111, 181, 143, 0.1); }
+  body[data-theme="dark"] .dp-source-tag { background: rgba(201, 161, 90, 0.14); border-color: #6b563a; color: #e2c999; }
+  body[data-theme="dark"] .dp-article:hover,
+  body[data-theme="dark"] .dp-brief:hover { background: rgba(255, 235, 195, 0.04); }
+  body[data-theme="dark"] .dp-readmore { color: #e8967c; border-bottom-color: #e8967c; }
   /* 站点测速 */
   .speed-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:20px 0;}
   .speed-card {position:relative;overflow:hidden;}
@@ -1099,13 +1345,52 @@
 
   <div class="panel" id="panel-aiNews">
     <div class="page-heading">
-      <div><div class="page-title">AI 大事</div><div class="page-desc" id="aiNewsMeta">每天整理公开来源的 AI 重要动态，避免信息脱轨</div></div>
-      <button class="btn-secondary" onclick="loadAiNews(true)">刷新</button>
+      <div><div class="page-title">AI 大事</div><div class="page-desc" id="aiNewsMeta">每天北京时间 08:30 自动发行 · 模型动态与 AI 行业大事</div></div>
+      <button class="btn-secondary" onclick="loadAiNews(true)">刷新版面</button>
     </div>
-    <div class="card" style="margin-bottom:16px;padding:14px 18px;color:#64748b;font-size:13px;line-height:1.7;">
-      📡 来源包括 Google News、OpenAI、Anthropic、Google AI、Hugging Face 等公开资讯源。每天由 GitHub Actions 自动整理，页面只读展示。
+    <div class="dp-sheet" id="aiNewsSheet">
+      <div class="dp-topstrip">
+        <span id="dpIssue">第 — 期 · 魔法界权威发行</span>
+        <span>小黑小白魔法资讯部 · 每日晨刊</span>
+        <span id="dpDate">定价 5 纳特 · 每日 08:30 送达</span>
+      </div>
+      <div class="dp-masthead">
+        <div class="dp-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="20" cy="20" r="15" stroke-dasharray="2 2"/>
+            <path d="M20 7 L23 17 L33 20 L23 23 L20 33 L17 23 L7 20 L17 17 Z" fill="currentColor" fill-opacity="0.16"/>
+          </svg>
+          <span>魔药部</span>
+        </div>
+        <div>
+          <div class="dp-title-main">预言家日报</div>
+          <div class="dp-title-sub">THE DAILY PROPHET &middot; AI CHRONICLE</div>
+        </div>
+        <div class="dp-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M24 9 A12 12 0 1 0 31 27 A9 9 0 1 1 24 9 Z" fill="currentColor" fill-opacity="0.18"/>
+            <circle cx="27" cy="14" r="1.6" fill="currentColor"/>
+            <circle cx="31" cy="19" r="1.1" fill="currentColor"/>
+          </svg>
+          <span>猫头鹰邮</span>
+        </div>
+      </div>
+      <div class="dp-banner" id="dpBanner">
+        <span class="dp-banner-star">✦</span>
+        <span id="dpBannerText">猫头鹰正在赶来，今日魔法界 AI 要闻加载中…</span>
+        <span class="dp-banner-star">✦</span>
+      </div>
+      <div class="dp-toolbar">
+        <div class="dp-filters" id="dpFilters">
+          <button class="dp-filter-btn active" data-cat="all" onclick="setAiNewsFilter('all')">全部版面</button>
+          <button class="dp-filter-btn" data-cat="model" onclick="setAiNewsFilter('model')">模型与接口</button>
+          <button class="dp-filter-btn" data-cat="industry" onclick="setAiNewsFilter('industry')">行业大事</button>
+        </div>
+        <div class="dp-editor-badge" id="dpEditorBadge">每日自动更新</div>
+      </div>
+      <div id="aiNewsList"><div class="ai-news-empty">猫头鹰正在展开羊皮纸…</div></div>
+      <div class="dp-footer-ad">✦ 飞路网特约通告 · 小黑小白 API 站（api.heibaiwoof.com）· 多模型稳定直连，猫头鹰全天候护航 ✦</div>
     </div>
-    <div class="ai-paperhead"><div class="ai-papername">预言家日报 · AI 版</div><div class="ai-paperline">小黑小白魔法资讯部 · 每日 AI 重要动态</div><div class="ai-paper-rule"></div><div class="ai-paperline">每日刊</div></div><div class="ai-news-list ai-paper-columns" id="aiNewsList"><div class="ai-news-empty">加载中…</div></div>
   </div>
 
   <div class="panel" id="panel-provinceSpeed"><div class="page-heading"><div><div class="page-title">站点测速</div><div class="page-desc">比较 API 站和 WWW 站在各地区的访问延迟</div></div><button class="btn-primary" onclick="alert('省份探测节点尚未接入，当前页面先展示结构')">开始全国测速</button></div><div class="province-speed-note">📍 ITDOG 不允许被其他网站内嵌。你可以在新标签页打开它，手动测试 API 站或 WWW 站。</div><div class="speed-toolbar" style="margin:12px 0 16px;"><a class="btn-primary" href="https://www.itdog.cn/http/" target="_blank" rel="noopener noreferrer">打开 ITDOG 测速 ↗</a></div><div class="province-speed-grid"><div class="card province-speed-card"><h3>API 站</h3><p>https://api.heibaiwoof.com</p><div class="province-speed-empty">等待地区探测节点接入</div></div><div class="card province-speed-card"><h3>WWW 站</h3><p>https://www.heibaiwoof.com</p><div class="province-speed-empty">等待地区探测节点接入</div></div></div><div class="card" style="margin-top:16px;overflow-x:auto"><table class="province-speed-table"><thead><tr><th>地区</th><th>API 站平均</th><th>WWW 站平均</th><th>成功率</th><th>最近更新</th></tr></thead><tbody><tr><td>全国省份</td><td>—</td><td>—</td><td>—</td><td>尚未接入节点</td></tr></tbody></table></div></div>
@@ -1376,23 +1661,151 @@
   }
   async function copyRefundReply(){const el=document.getElementById('rfReply');if(!el)return;try{await navigator.clipboard.writeText(el.textContent);svToast('话术已复制');}catch(e){svToast('复制失败，请手动复制');}}
 
-  // ---- AI 大事 ----
+  // ---- AI 大事（预言家日报）----
   const AI_NEWS_URL='https://raw.githubusercontent.com/eko-fox/APIassistant/main/ai_news.json';
   let aiNewsLoaded=false;
+  let aiNewsCache=null;
+  let aiNewsFilter='all';
   function aiNewsEsc(s){return esc(String(s||''));}
+  function formatAiNewsDate(raw){
+    if(!raw)return '';
+    const d=new Date(raw);
+    if(isNaN(d.getTime()))return String(raw).slice(0,16);
+    const mm=String(d.getMonth()+1).padStart(2,'0');
+    const dd=String(d.getDate()).padStart(2,'0');
+    const hh=String(d.getHours()).padStart(2,'0');
+    const mi=String(d.getMinutes()).padStart(2,'0');
+    return mm+'-'+dd+' '+hh+':'+mi;
+  }
+  function inferAiCategory(item){
+    if(item.category==='model'||item.category==='industry')return item.category;
+    const blob=((item.title||'')+' '+(item.title_zh||'')+' '+(item.source||'')).toLowerCase();
+    return /(gpt|claude|gemini|deepseek|qwen|llama|openai|anthropic|hugging|api|model|模型|开源|接口|发布)/.test(blob)?'model':'industry';
+  }
+  function setAiNewsFilter(cat){
+    aiNewsFilter=cat;
+    document.querySelectorAll('#dpFilters .dp-filter-btn').forEach(btn=>{
+      btn.classList.toggle('active',btn.dataset.cat===cat);
+    });
+    if(aiNewsCache)renderAiNews(aiNewsCache);
+  }
+  function magicPlateSvg(){
+    return '<div class="dp-magic-frame"><div class="dp-magic-stage">'
+      +'<svg viewBox="0 0 520 168" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs><radialGradient id="dpGlow" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="#f3cf7a" stop-opacity="0.45"/><stop offset="60%" stop-color="#b98332" stop-opacity="0.12"/><stop offset="100%" stop-color="#0f0b07" stop-opacity="0"/></radialGradient></defs>'
+      +'<rect width="520" height="168" fill="url(#dpGlow)"/>'
+      +'<g class="dp-magic-ring-1" stroke="#d9b264" stroke-opacity="0.45" fill="none">'
+      +'<circle cx="260" cy="84" r="66" stroke-width="1" stroke-dasharray="4 5"/>'
+      +'<circle cx="260" cy="84" r="54" stroke-width="0.8"/>'
+      +'<polygon points="260,22 271,68 317,84 271,100 260,146 249,100 203,84 249,68" stroke-width="0.9" stroke-opacity="0.4"/>'
+      +'</g>'
+      +'<g class="dp-magic-ring-2" stroke="#f0d594" stroke-opacity="0.55" fill="none">'
+      +'<circle cx="260" cy="84" r="40" stroke-width="1" stroke-dasharray="2 6"/>'
+      +'<circle cx="260" cy="84" r="76" stroke-width="0.7" stroke-dasharray="1 9"/>'
+      +'</g>'
+      +'<g class="dp-magic-owl" fill="#f3dfb2" fill-opacity="0.92">'
+      +'<path d="M260 54 C252 54 246 61 246 70 C246 75 248 79 250 82 L222 68 C227 81 236 89 248 92 C249 101 254 109 260 114 C266 109 271 101 272 92 C284 89 293 81 298 68 L270 82 C272 79 274 75 274 70 C274 61 268 54 260 54 Z"/>'
+      +'<circle cx="255" cy="67" r="2.2" fill="#1d140c"/><circle cx="265" cy="67" r="2.2" fill="#1d140c"/>'
+      +'<polygon points="260,70 257.5,74 262.5,74" fill="#c89238"/>'
+      +'</g>'
+      +'<g fill="#f7e2a8">'
+      +'<circle class="dp-magic-spark" cx="120" cy="42" r="2"/><circle class="dp-magic-spark s2" cx="164" cy="122" r="1.6"/>'
+      +'<circle class="dp-magic-spark s3" cx="395" cy="46" r="2.2"/><circle class="dp-magic-spark" cx="358" cy="128" r="1.5"/>'
+      +'<circle class="dp-magic-spark s2" cx="84" cy="96" r="1.4"/><circle class="dp-magic-spark s3" cx="436" cy="102" r="1.8"/>'
+      +'</g></svg>'
+      +'<div class="dp-magic-caption"><span>✦ ENCHANTED PLATE · 魔法动态版画</span><span>OWL POST EXPRESS</span></div>'
+      +'</div></div>';
+  }
   function renderAiNews(data){
+    aiNewsCache=data;
     const list=document.getElementById('aiNewsList'); if(!list)return;
-    const items=Array.isArray(data?.items)?data.items:[];
+    const rawItems=Array.isArray(data?.items)?data.items:[];
+    const items=rawItems.map(it=>Object.assign({},it,{category:inferAiCategory(it)}));
     const meta=document.getElementById('aiNewsMeta');
-    if(meta)meta.textContent=(data?.generated_at?'更新于 '+data.generated_at+' · ':'')+'每天整理公开来源的 AI 重要动态';
-    if(!items.length){list.innerHTML='<div class="ai-news-empty">今天还没有抓到资讯，等下一次自动更新。</div>';return;}
-    list.innerHTML=items.map(item=>'<article class="ai-news-card"><div class="ai-news-top"><div><div class="ai-news-title"><a href="'+aiNewsEsc(item.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(item.title_zh||item.title)+'</a></div><div class="ai-news-meta">'+aiNewsEsc(item.published||'')+'</div></div><span class="ai-news-source">'+aiNewsEsc(item.source||'公开来源')+'</span></div><div class="ai-news-summary">'+aiNewsEsc(item.summary_zh||item.summary||('这条资讯主要介绍：'+(item.title_zh||item.title)+'。'))+'</div></article>').join('');
+    if(meta)meta.textContent=(data?.generated_at?'最新刊印于 '+data.generated_at+' · ':'')+'每天北京时间 08:30 自动发行';
+    const issueEl=document.getElementById('dpIssue');
+    if(issueEl)issueEl.textContent='第 '+(data?.issue_no||'—')+' 期 · 魔法界权威发行';
+    const dateEl=document.getElementById('dpDate');
+    if(dateEl)dateEl.textContent=(data?.generated_at?data.generated_at.slice(0,10)+' · ':'')+'定价 5 纳特';
+    const badgeEl=document.getElementById('dpEditorBadge');
+    if(badgeEl)badgeEl.textContent=data?.editor_mode==='ai'?'✦ AI 主编精编版':'自动抓取版（配置 Key 可启用 AI 主编）';
+    const bannerEl=document.getElementById('dpBannerText');
+    if(bannerEl){
+      const firstTitle=items[0]?(items[0].title_zh||items[0].title):'今日魔法界风平浪静';
+      bannerEl.textContent='号外：'+(data?.headline_banner||firstTitle);
+    }
+    const filtered=aiNewsFilter==='all'?items:items.filter(x=>x.category===aiNewsFilter);
+    if(!filtered.length){list.innerHTML='<div class="ai-news-empty">当前栏目今天暂无新电报，试试切回「全部版面」。</div>';return;}
+
+    const headlineIdx=filtered.findIndex(x=>x.is_headline);
+    const lead=filtered[headlineIdx>=0?headlineIdx:0];
+    const rest=filtered.filter(x=>x!==lead);
+    const sidebarItems=rest.slice(0,3);
+    const bodyItems=rest.slice(3);
+
+    const leadSum=lead.summary_zh||lead.summary||('本报特派猫头鹰发回快讯：'+(lead.title_zh||lead.title)+'。点击下方链接查阅完整原文。');
+    let html='<section class="dp-frontpage">';
+    html+='<article class="dp-lead">'
+      +'<div class="dp-lead-kicker"><span class="dp-stamp">'+(aiNewsEsc(lead.tag||'头版号外'))+'</span>'
+      +'<span>'+aiNewsEsc(lead.source||'魔法通讯社')+'</span>'
+      +(lead.published?'<span>· '+aiNewsEsc(formatAiNewsDate(lead.published))+'</span>':'')
+      +'</div>'
+      +'<h2 class="dp-lead-title"><a href="'+aiNewsEsc(lead.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(lead.title_zh||lead.title)+'</a></h2>'
+      +magicPlateSvg()
+      +'<p class="dp-lead-body">'+aiNewsEsc(leadSum)+'</p>'
+      +'<a class="dp-readmore" href="'+aiNewsEsc(lead.link)+'" target="_blank" rel="noopener noreferrer">翻阅完整原文 ☞</a>'
+      +'</article>';
+
+    html+='<aside class="dp-sidebar"><div class="dp-box-head">★ 魔法部急电 · 速览</div>';
+    if(sidebarItems.length){
+      html+=sidebarItems.map(item=>'<article class="dp-brief">'
+        +'<div class="dp-brief-title"><a href="'+aiNewsEsc(item.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(item.title_zh||item.title)+'</a></div>'
+        +'<div class="dp-brief-meta"><span class="dp-source-tag">'+aiNewsEsc(item.source||'通讯社')+'</span>'
+        +(item.tag?'<span>['+aiNewsEsc(item.tag)+']</span>':'')
+        +(item.published?'<span>'+aiNewsEsc(formatAiNewsDate(item.published))+'</span>':'')
+        +'</div>'
+        +(item.summary_zh||item.summary?'<div class="dp-brief-sum">'+aiNewsEsc(item.summary_zh||item.summary)+'</div>':'')
+        +'</article>').join('');
+    }else{
+      html+='<div class="dp-brief-sum" style="padding:12px 0;text-align:center;">今日急电已全部登上头版。</div>';
+    }
+    html+='</aside></section>';
+
+    const renderSection=(title,secItems)=>{
+      if(!secItems.length)return '';
+      return '<section class="dp-section-block">'
+        +'<div class="dp-section-head"><div class="dp-section-title">'+title+'</div></div>'
+        +'<div class="dp-columns">'+secItems.map(item=>{
+          const sum=item.summary_zh||item.summary||'';
+          const stampCls=item.category==='model'?'dp-stamp':'dp-stamp ink';
+          return '<article class="dp-article">'
+            +'<div class="dp-article-top"><span class="'+stampCls+'">'+aiNewsEsc(item.tag||(item.category==='model'?'模型动态':'行业要闻'))+'</span>'
+            +'<span class="dp-source-tag">'+aiNewsEsc(item.source||'公开来源')+'</span></div>'
+            +'<h3 class="dp-article-title"><a href="'+aiNewsEsc(item.link)+'" target="_blank" rel="noopener noreferrer">'+aiNewsEsc(item.title_zh||item.title)+'</a></h3>'
+            +(item.published?'<div class="dp-article-meta">'+aiNewsEsc(formatAiNewsDate(item.published))+'</div>':'')
+            +(sum?'<p class="dp-article-sum">'+aiNewsEsc(sum)+'</p>':'')
+            +'</article>';
+        }).join('')+'</div></section>';
+    };
+
+    if(aiNewsFilter==='all'){
+      const modelItems=bodyItems.filter(x=>x.category==='model');
+      const indItems=bodyItems.filter(x=>x.category!=='model');
+      html+=renderSection('模型与接口 · 魔药部通告',modelItems);
+      html+=renderSection('AI 行业 · 魔法界简讯',indItems);
+    }else if(aiNewsFilter==='model'){
+      html+=renderSection('模型与接口 · 魔药部通告',bodyItems);
+    }else{
+      html+=renderSection('AI 行业 · 魔法界简讯',bodyItems);
+    }
+
+    list.innerHTML=html;
   }
   async function loadAiNews(force){
     if(aiNewsLoaded&&!force)return;
-    const list=document.getElementById('aiNewsList');if(list)list.innerHTML='<div class="ai-news-empty">读取今日资讯…</div>';
+    const list=document.getElementById('aiNewsList');if(list)list.innerHTML='<div class="ai-news-empty">猫头鹰正在展开羊皮纸…</div>';
     try{const res=await fetch(AI_NEWS_URL+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();aiNewsLoaded=true;renderAiNews(data);}
-    catch(e){console.error(e);if(list)list.innerHTML='<div class="ai-news-empty">资讯读取失败：'+aiNewsEsc(e.message)+'</div>';}
+    catch(e){console.error(e);if(list)list.innerHTML='<div class="ai-news-empty">猫头鹰迷路了，资讯读取失败：'+aiNewsEsc(e.message)+'</div>';}
   }
 
   // ---- 服务器档案（从私密仓库读取 servers.md）----

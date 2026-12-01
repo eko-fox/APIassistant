@@ -1,10 +1,11 @@
 name: update-ai-news
-# Translated Chinese newspaper feed
+# The Daily Prophet · AI Edition
 
 on:
   push:
     paths:
       - ".github/workflows/update-ai-news.yml"
+      - "scripts/fetch_ai_news.py"
   schedule:
     - cron: "30 0 * * *"
   workflow_dispatch:
@@ -17,110 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch public AI news feeds
-        run: |
-          python3 - <<'PY'
-          import datetime
-          import email.utils
-          import html
-          import json
-          import re
-          import urllib.request
-          import urllib.parse
-          import xml.etree.ElementTree as ET
-
-          feeds = [
-              ("Google News", "https://news.google.com/rss/search?q=人工智能+OR+AI&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
-              ("OpenAI", "https://openai.com/news/rss.xml"),
-              ("Google AI", "https://blog.google/technology/ai/rss/"),
-              ("Hugging Face", "https://huggingface.co/blog/feed.xml"),
-              ("Anthropic", "https://www.anthropic.com/news/rss.xml"),
-          ]
-
-          def page_summary(url):
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "APIassistant-AI-News/1.0"})
-                  with urllib.request.urlopen(req, timeout=12) as response:
-                      text = response.read(300000).decode("utf-8", "ignore")
-                  patterns = [
-                      r'<meta[^>]+name=["\\\']description["\\\'][^>]+content=["\\\']([^"\\\']+)',
-                      r'<meta[^>]+property=["\\\']og:description["\\\'][^>]+content=["\\\']([^"\\\']+)',
-                  ]
-                  for pattern in patterns:
-                      match = re.search(pattern, text, re.I)
-                      if match:
-                          return clean(match.group(1))[:320]
-              except Exception as exc:
-                  print("summary skipped:", exc)
-              return ""
-          def translate(value):
-              value = clean(value)
-              if not value:
-                  return ""
-              try:
-                  query = urllib.parse.quote(value[:500])
-                  url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + query
-                  req = urllib.request.Request(url, headers={"User-Agent": "APIassistant-AI-News/1.0"})
-                  with urllib.request.urlopen(req, timeout=15) as response:
-                      parts = json.loads(response.read().decode("utf-8"))
-                  return "".join(part[0] for part in parts[0] if part and part[0]).strip()
-              except Exception as exc:
-                  print("translation skipped:", exc)
-                  return value
-          def clean(value):
-              value = html.unescape(value or "")
-              value = re.sub(r"<[^>]+>", " ", value)
-              return re.sub(r"\s+", " ", value).strip()
-
-          items = []
-          for source, url in feeds:
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "APIassistant-AI-News/1.0"})
-                  with urllib.request.urlopen(req, timeout=20) as response:
-                      root = ET.fromstring(response.read())
-                  for node in root.findall(".//item")[:12]:
-                      title = clean(node.findtext("title"))
-                      link = clean(node.findtext("link"))
-                      summary = clean(node.findtext("description"))[:240]
-                      if not summary:
-                          summary = page_summary(link)
-                      raw_date = clean(node.findtext("pubDate"))
-                      try:
-                          stamp = email.utils.parsedate_to_datetime(raw_date).timestamp()
-                      except Exception:
-                          stamp = 0
-                      if title and link:
-                          items.append({
-                              "title": title,
-                              "title_zh": translate(title),
-                              "link": link,
-                              "source": source,
-                              "summary": summary,
-                              "summary_zh": translate(summary),
-                              "published": raw_date,
-                              "_stamp": stamp,
-                          })
-              except Exception as exc:
-                  print("feed skipped:", source, exc)
-
-          unique = {}
-          for item in sorted(items, key=lambda x: x["_stamp"], reverse=True):
-              unique.setdefault(item["link"], item)
-          result = list(unique.values())[:30]
-          for item in result:
-              item.pop("_stamp", None)
-
-          now = datetime.datetime.now(datetime.timezone.utc).astimezone(
-              datetime.timezone(datetime.timedelta(hours=8))
-          )
-          data = {
-              "generated_at": now.strftime("%Y-%m-%d %H:%M"),
-              "items": result,
-          }
-          with open("ai_news.json", "w", encoding="utf-8") as file:
-              json.dump(data, file, ensure_ascii=False, indent=2)
-          print("news items:", len(result))
-          PY
+      - name: Fetch and edit daily AI news
+        env:
+          AI_NEWS_API_KEY: ${{ secrets.AI_NEWS_API_KEY }}
+          AI_NEWS_API_BASE: ${{ secrets.AI_NEWS_API_BASE }}
+          AI_NEWS_MODEL: ${{ secrets.AI_NEWS_MODEL }}
+        run: python3 scripts/fetch_ai_news.py
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
