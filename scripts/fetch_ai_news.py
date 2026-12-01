@@ -257,8 +257,8 @@ def edit_with_ai(candidates):
     if not api_key:
         return None
 
-    api_base = os.environ.get("AI_NEWS_API_BASE", "https://api.heibaiwoof.com/v1").rstrip("/")
-    model = os.environ.get("AI_NEWS_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    api_base = (os.environ.get("AI_NEWS_API_BASE") or "https://api.heibaiwoof.com/v1").strip().rstrip("/")
+    model = (os.environ.get("AI_NEWS_MODEL") or "gemini-2.5-flash").strip()
 
     compact = []
     for idx, c in enumerate(candidates):
