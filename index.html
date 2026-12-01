@@ -1662,7 +1662,7 @@
   async function copyRefundReply(){const el=document.getElementById('rfReply');if(!el)return;try{await navigator.clipboard.writeText(el.textContent);svToast('话术已复制');}catch(e){svToast('复制失败，请手动复制');}}
 
   // ---- AI 大事（预言家日报）----
-  const AI_NEWS_URL='https://raw.githubusercontent.com/eko-fox/APIassistant/main/ai_news.json';
+  const AI_NEWS_URL='./ai_news.json';
   let aiNewsLoaded=false;
   let aiNewsCache=null;
   let aiNewsFilter='all';

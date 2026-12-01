@@ -261,24 +261,24 @@ def edit_with_ai(candidates):
     model = (os.environ.get("AI_NEWS_MODEL") or "gemini-2.5-flash").strip()
 
     compact = []
-    for idx, c in enumerate(candidates):
+    for idx, c in enumerate(candidates[:25]):
         compact.append(
             {
                 "idx": idx,
                 "source": c["source"],
                 "title": c["title"],
-                "summary": c["summary"][:200],
+                "summary": c["summary"][:140],
                 "published": c["published"],
             }
         )
 
     system_prompt = (
         "你是《预言家日报 · AI 版》的主编，服务对象是运营 AI API 中转站的站长团队。"
-        "请从候选新闻中精选 14 到 18 条最有价值、去重后的新闻，兼顾两类："
+        "请从候选新闻中精选 12 到 15 条最有价值、去重后的新闻，兼顾两类："
         "1) category='model'：新模型发布、OpenAI/Anthropic/Google/DeepSeek 等大厂动态、API 与定价变动、开源重磅；"
         "2) category='industry'：AI 行业大事件、爆款产品、政策风向、重要研究。"
         "过滤掉冷门广告、无关硬件跑分或重复报道。"
-        "请严格返回合法 JSON 对象，不要包含 markdown 代码块，结构如下：\n"
+        "请严格返回合法 JSON 对象，不要包含 markdown 代码块或多余文字，结构如下：\n"
         '{"headline_banner":"20到34字的今日头版号外导语，带一点报纸腔但清晰说人话",'
         '"items":[{"idx":0,"title_zh":"自然流畅的中文标题，保留OpenAI/Claude/Gemini/DeepSeek/Hugging Face/GPT等英文专有名词",'
         '"summary_zh":"1到2句有信息量的中文总结（头条可写2到3句），绝不机翻、不写空话",'
@@ -307,11 +307,15 @@ def edit_with_ai(candidates):
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=180) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         content = body["choices"][0]["message"]["content"].strip()
+        content = re.sub(r"<think>[\s\S]*?</think>", "", content, flags=re.I).strip()
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
+        m = re.search(r"\{[\s\S]*\}", content)
+        if m:
+            content = m.group(0)
         parsed = json.loads(content)
 
         edited = []
