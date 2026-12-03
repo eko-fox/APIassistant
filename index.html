@@ -140,6 +140,10 @@
   .inv-tag.ban { background: #f0f2f5; color: #6b7685; }
   .inv-tag.tier { background: #fff3e6; color: #e67e22; }
   .inv-tag.adm { background: #eee8ff; color: #7c5cfc; }
+  .inv-tag.ingrp { background: #e6f7ff; color: #0284c7; }
+  .inv-tag.nogrp { background: #fff1f0; color: #cf1322; }
+  .inv-qq { font-size: 12px; color: #4a5568; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .inv-qq small { display: block; font-size: 11px; color: #8e99a4; }
   .inv-view { display: inline-flex; background: #f0f2f5; border-radius: 10px; padding: 3px; margin-bottom: 14px; }
   .inv-view button { border: none; background: transparent; padding: 7px 16px; border-radius: 8px; font-size: 13px; color: #6b7685; cursor: pointer; font-family: inherit; font-weight: 500; }
   .inv-view button.on { background: #fff; color: #1a1a2e; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
@@ -1316,17 +1320,19 @@
     </div>
     <div id="invTableBox" style="display:none;">
     <div class="inv-bar">
-      <input id="invQ" placeholder="搜索 ID 或用户名" oninput="renderInvite()">
+      <input id="invQ" placeholder="搜索 ID、用户名或 QQ 号" oninput="renderInvite()">
       <button class="inv-f on" data-f="all" onclick="setInvFilter(this)">全部</button>
       <button class="inv-f" data-f="tier" onclick="setInvFilter(this)">可领券</button>
       <button class="inv-f" data-f="good" onclick="setInvFilter(this)">带来充值</button>
       <button class="inv-f" data-f="sus" onclick="setInvFilter(this)">可疑</button>
+      <button class="inv-f" data-f="nogrp" onclick="setInvFilter(this)">未进群</button>
       <button class="inv-f" data-f="ban" onclick="setInvFilter(this)">已封禁</button>
     </div>
     <div class="inv-sum" id="invSum"></div>
     <div class="inv-wrap"><table class="data-table">
       <thead><tr>
         <th data-k="id">ID</th><th data-k="name">用户名</th>
+        <th>QQ / 售后群</th>
         <th data-k="invited" class="n">总邀请</th><th data-k="new_invited" class="n">17号后新邀请</th>
         <th data-k="used" class="n">本人消耗</th><th data-k="self_redeemed" class="n">本人兑换</th>
         <th data-k="invitees_paid" class="n">充值的下线</th><th data-k="invitees_paid_quota" class="n">下线兑换</th>
@@ -1337,7 +1343,7 @@
     </div>
     <div class="inv-note">
       数据由服务器每 30 分钟自动更新一次（单位：额度）。「充值的下线」= 他邀请来的人里兑换过兑换码的人数。<br>
-      可疑 = 邀请 ≥10 人、本人消耗 &lt;5、且下线没有任何人充值；只是初筛，处理前请人工核实。<br>
+      可疑 = 邀请 ≥10 人、本人消耗 &lt;5、且下线没有任何人充值；售后群状态由念念每 30 分钟自动比对（禁言群 / 交流群），处理前请人工核实。<br>
       排行榜不含管理员账号，最多显示前 50 名。券档位按 17 号后新邀请计算：15 人 95折 / 25 人 9折 / 50 人 85折。点击表头可排序。
     </div>
   </div>
@@ -2111,6 +2117,12 @@
   // ---- 邀请总览（从私密仓库读取 invite_overview.json，由服务器脚本定时推送）----
   const GH_INVITE_API = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/invite_overview.json';
   let invData = null, invFilter = 'all', invSortKey = 'invited', invSortDir = -1;
+  function fmtJoinDate(ts) {
+    if (!ts) return '';
+    const d = new Date(ts * 1000);
+    const p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
   function invMark(r) {
     const t = [];
     if (r.id === 1) t.push(['adm', '管理员']);
@@ -2118,6 +2130,11 @@
     if (r.tier) t.push(['tier', '可领 ' + r.tier]);
     if (r.invitees_paid > 0) t.push(['good', '带来充值']);
     if (r.id !== 1 && r.invited >= 10 && r.used < 5 && r.invitees_paid === 0) t.push(['sus', '可疑']);
+    if (r.id !== 1 && r.in_group !== undefined && r.in_group !== null) {
+      if (r.is_qq_email === false) t.push(['nogrp', '非QQ邮箱']);
+      else if (r.in_group === false) t.push(['nogrp', '未进群']);
+      else if (r.in_group === true) t.push(['ingrp', '已进群']);
+    }
     return t;
   }
   async function loadInvite(force) {
@@ -2170,7 +2187,7 @@
     const medal = ['🥇', '🥈', '🥉'];
     const fmt = v => Number.isInteger(v) ? v : (v || 0).toFixed(1);
     box.innerHTML = list.map((r, i) => {
-      const tags = invMark(r).filter(t => t[0] === 'ban' || t[0] === 'sus' || t[0] === 'tier')
+      const tags = invMark(r).filter(t => t[0] === 'ban' || t[0] === 'sus' || t[0] === 'tier' || t[0] === 'nogrp')
         .map(t => '<span class="inv-tag ' + t[0] + '">' + t[1] + '</span>').join('');
       return '<div class="rank-row">'
         + '<div class="rank-no' + (i < 3 ? ' m' : '') + '">' + (i < 3 ? medal[i] : i + 1) + '</div>'
@@ -2178,7 +2195,8 @@
         + '<div class="rank-name">' + esc(r.name || '(无名)') + '<small>ID ' + r.id + '</small> ' + tags + '</div>'
         + '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, (r[rankBy] || 0) / max * 100) + '%"></div></div>'
         + '<div class="rank-sub">总邀请 ' + r.invited + (r.new_invited !== null && r.new_invited !== undefined ? ' · 新邀请 ' + r.new_invited : '')
-        + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人消耗 ' + fmt(r.used) + '</div>'
+        + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人消耗 ' + fmt(r.used)
+        + (r.in_group ? ' · 已进群' + (r.join_time ? '(' + fmtJoinDate(r.join_time) + ')' : '') : '') + '</div>'
         + '</div>'
         + '<div class="rank-val">' + fmt(r[rankBy] || 0) + '<small>' + RANK_LABEL[rankBy] + '</small></div>'
         + '</div>';
@@ -2190,6 +2208,7 @@
     const rows0 = invData.rows || [];
     const fmt = v => (v === null || v === undefined) ? '—' : (typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : v);
     document.getElementById('invMeta').textContent = '更新于 ' + invData.generated_at + ' · 全站 ' + invData.total_users + ' 位用户'
+      + (invData.group_updated_at ? ' · 群名单同步于 ' + invData.group_updated_at : '')
       + (invData.baseline ? '' : ' · 起点表还没建，「17号后新邀请」暂时为空');
     document.getElementById('invC1').textContent = rows0.length;
     document.getElementById('invC2').textContent = invData.baseline ? rows0.reduce((s, r) => s + (r.new_invited || 0), 0) : '—';
@@ -2197,7 +2216,7 @@
     document.getElementById('invC4').textContent = rows0.filter(r => invMark(r).some(t => t[0] === 'sus')).length;
     const k = document.getElementById('invQ').value.trim().toLowerCase();
     let rows = rows0.filter(r => {
-      if (k && !String(r.id).includes(k) && !String(r.name).toLowerCase().includes(k)) return false;
+      if (k && !String(r.id).includes(k) && !String(r.name).toLowerCase().includes(k) && !String(r.qq || '').includes(k)) return false;
       if (invFilter === 'all') return true;
       return invMark(r).some(t => t[0] === invFilter);
     });
@@ -2206,13 +2225,27 @@
       if (typeof x === 'string' || typeof y === 'string') return String(x).localeCompare(String(y)) * invSortDir;
       return ((x ?? -1) - (y ?? -1)) * invSortDir;
     });
+    const renderGrpCell = r => {
+      if (r.id === 1) return '<span class="inv-qq">—</span>';
+      if (r.is_qq_email === false) return '<span class="inv-qq"><span class="inv-tag nogrp">非QQ邮箱</span></span>';
+      const qqStr = r.qq ? esc(r.qq) : '—';
+      if (r.in_group === true) {
+        const gtxt = (r.groups && r.groups.length ? r.groups.join('/') : '售后群') + (r.join_time ? ' · ' + fmtJoinDate(r.join_time) : '');
+        return '<span class="inv-qq">' + qqStr + '<small>' + esc(gtxt) + '</small></span>';
+      }
+      if (r.in_group === false) {
+        return '<span class="inv-qq">' + qqStr + '<small style="color:#cf1322;">未进群</small></span>';
+      }
+      return '<span class="inv-qq">' + qqStr + '</span>';
+    };
     document.getElementById('invBody').innerHTML = rows.map(r => '<tr>'
       + '<td class="id">' + r.id + '</td><td>' + esc(r.name) + '</td>'
+      + '<td>' + renderGrpCell(r) + '</td>'
       + '<td class="n">' + r.invited + '</td><td class="n">' + fmt(r.new_invited) + '</td>'
       + '<td class="n">' + fmt(r.used) + '</td><td class="n">' + fmt(r.self_redeemed) + '</td>'
       + '<td class="n">' + r.invitees_paid + '</td><td class="n">' + fmt(r.invitees_paid_quota) + '</td>'
       + '<td>' + invMark(r).map(t => '<span class="inv-tag ' + t[0] + '">' + t[1] + '</span>').join('') + '</td>'
-      + '</tr>').join('') || '<tr><td colspan="9" style="text-align:center;color:#bcc3cd;padding:32px;">没有符合条件的用户</td></tr>';
+      + '</tr>').join('') || '<tr><td colspan="10" style="text-align:center;color:#bcc3cd;padding:32px;">没有符合条件的用户</td></tr>';
     document.getElementById('invSum').textContent = '显示 ' + rows.length + ' / ' + rows0.length + ' 人';
     document.querySelectorAll('#panel-invite th[data-k]').forEach(th => {
       th.textContent = th.textContent.replace(/ [▴▾]$/, '');
