@@ -2195,8 +2195,8 @@
         + '<div class="rank-name">' + esc(r.name || '(无名)') + '<small>ID ' + r.id + '</small> ' + tags + '</div>'
         + '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, (r[rankBy] || 0) / max * 100) + '%"></div></div>'
         + '<div class="rank-sub">总邀请 ' + r.invited + (r.new_invited !== null && r.new_invited !== undefined ? ' · 新邀请 ' + r.new_invited : '')
-        + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人消耗 ' + fmt(r.used)
-        + (r.in_group ? ' · 已进群' + (r.join_time ? '(' + fmtJoinDate(r.join_time) + ')' : '') : '') + '</div>'
+        + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人充值 ' + fmt(r.self_redeemed) + ' · 本人消耗 ' + fmt(r.used)
+        + (r.in_group ? ' · 已进群(' + (r.join_time ? fmtJoinDate(r.join_time) : '售后群') + ')' : '') + '</div>'
         + '</div>'
         + '<div class="rank-val">' + fmt(r[rankBy] || 0) + '<small>' + RANK_LABEL[rankBy] + '</small></div>'
         + '</div>';
