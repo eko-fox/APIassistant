@@ -1167,7 +1167,7 @@
       </div>
       <div class="refund-controls"><label><input type="checkbox" id="rfAll" checked onchange="toggleRefundAll(this.checked)"> 全选订单</label><label>手动调整已使用额度 <input id="rfUsedInput" type="number" min="0" step="0.01" oninput="renderRefundCalc()"></label></div>
       <div class="refund-orders"><table><thead><tr><th>计入</th><th>兑换时间</th><th>到账面额</th><th>来源</th><th>实收本金</th><th>折扣</th><th>赠送 / 补贴</th></tr></thead><tbody id="rfRows"></tbody></table></div>
-      <div class="refund-reply" style="margin-top:16px;"><div class="refund-reply-head"><b>退款回复话术</b><button class="btn-primary" onclick="copyRefundReply()">一键复制话术</button></div><div id="rfReply"></div></div>
+      <div class="refund-reply" style="margin-top:16px;"><div class="refund-reply-head"><b>退款回复话术</b><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-secondary" onclick="exportRefundHtml()">导出明细单（发给用户）</button><button class="btn-secondary" onclick="exportRefundCsv()">导出表格 CSV</button><button class="btn-primary" onclick="copyRefundReply()">一键复制话术</button></div></div><div id="rfReply"></div></div>
     </div>
   </div>
 
@@ -1726,16 +1726,79 @@
   function setRefundRow(i,key,val){const r=refundRows[i];if(!r)return;if(key==='selected')r.selected=val;if(key==='principal')r.principal=Number(val)||0;if(key==='discount'){r.discount=val;if(r.cls==='xy'&&val!=='自定义'){r.principal=r.base*({原价:1,'95折':.95,'9折':.9,'85折':.85}[val]||1);}}renderRefundCalc();}
   function fmtRefund(n){return Number(n||0).toFixed(2);}
   function refundDate(ts){if(!ts)return '未知时间';const d=new Date(Number(ts)*1000);return d.toLocaleString('zh-CN',{hour12:false});}
+  function refundRowGift(r){return r.cls==='unknown'?Math.max(0,r.quota-r.principal):Math.max(0,r.quota-r.base);}
+  function getRefundSnapshot(){
+    const selected=refundRows.filter(r=>r.selected);
+    const quota=selected.reduce((a,r)=>a+r.quota,0);
+    const principal=selected.reduce((a,r)=>a+r.principal,0);
+    const gift=selected.reduce((a,r)=>a+refundRowGift(r),0);
+    const used=Number(document.getElementById('rfUsedInput')?.value)||0;
+    const remain=Number(refundUser?.quota||0);
+    const refund=Math.max(0,principal-used);
+    return {selected,quota,principal,gift,used,remain,refund};
+  }
   function renderRefundCalc(){
-    const selected=refundRows.filter(r=>r.selected), quota=selected.reduce((a,r)=>a+r.quota,0), principal=selected.reduce((a,r)=>a+r.principal,0), gift=selected.reduce((a,r)=>a+Math.max(0,r.quota-r.base),0);
-    const used=Number(document.getElementById('rfUsedInput')?.value)||0, remain=Number(refundUser?.quota||0), refund=Math.max(0,principal-used);
+    const {selected,quota,principal,gift,used,remain,refund}=getRefundSnapshot();
     ['rfOrders','rfQuota','rfGift','rfPrincipal','rfUsed','rfRemain','rfRefund'].forEach((id,i)=>{const vals=[selected.length,quota,gift,principal,used,remain,refund];const el=document.getElementById(id);if(el)el.textContent=i===0?vals[i]:fmtRefund(vals[i]);});
-    const tbody=document.getElementById('rfRows');if(tbody)tbody.innerHTML=refundRows.map(r=>'<tr><td><input type="checkbox" '+(r.selected?'checked':'')+' onchange="setRefundRow('+r.i+',\'selected\',this.checked)"></td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td><span class="refund-store '+r.cls+'">'+r.store+'</span></td><td><input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" onchange="setRefundRow('+r.i+',\'principal\',this.value)"></td><td>'+(r.cls==='xy'?'<select onchange="setRefundRow('+r.i+',\'discount\',this.value)"><option '+(r.discount==='原价'?'selected':'')+'>原价</option><option '+(r.discount==='95折'?'selected':'')+'>95折</option><option '+(r.discount==='9折'?'selected':'')+'>9折</option><option '+(r.discount==='85折'?'selected':'')+'>85折</option><option '+(r.discount==='自定义'?'selected':'')+'>自定义</option></select>'+(r.discount==='自定义'?'<input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" placeholder="实付" oninput="setRefundRow('+r.i+',\'principal\',this.value)" style="margin-top:5px">':''):'—')+'</td><td>'+fmtRefund(Math.max(0,r.quota-r.base))+'</td></tr>').join('');
+    const tbody=document.getElementById('rfRows');if(tbody)tbody.innerHTML=refundRows.map(r=>'<tr><td><input type="checkbox" '+(r.selected?'checked':'')+' onchange="setRefundRow('+r.i+',\'selected\',this.checked)"></td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td><span class="refund-store '+r.cls+'">'+r.store+'</span></td><td><input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" onchange="setRefundRow('+r.i+',\'principal\',this.value)"></td><td>'+(r.cls==='xy'?'<select onchange="setRefundRow('+r.i+',\'discount\',this.value)"><option '+(r.discount==='原价'?'selected':'')+'>原价</option><option '+(r.discount==='95折'?'selected':'')+'>95折</option><option '+(r.discount==='9折'?'selected':'')+'>9折</option><option '+(r.discount==='85折'?'selected':'')+'>85折</option><option '+(r.discount==='自定义'?'selected':'')+'>自定义</option></select>'+(r.discount==='自定义'?'<input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" placeholder="实付" oninput="setRefundRow('+r.i+',\'principal\',this.value)" style="margin-top:5px">':''):'—')+'</td><td>'+fmtRefund(refundRowGift(r))+'</td></tr>').join('');
     const total=selected.length, tag=selected.some(r=>r.cls==='qx')&&selected.some(r=>r.cls==='xy')?'混合购买':selected.some(r=>r.cls==='qx')?'千寻':'闲鱼';
     const reply='宝，帮你核对好啦～你一共兑换过 '+total+' 笔充值订单（总计到账 '+fmtRefund(quota)+' 额度，其中包含满赠/补贴共 '+fmtRefund(gift)+' 额度），店铺实际到账本金一共是 '+fmtRefund(principal)+' 元。因为中途退款不再享受满赠及折扣优惠（千寻平台收取的5%通道费由平台划扣无法退回），按店铺实收本金（'+fmtRefund(principal)+'元）扣除你已经使用的 '+fmtRefund(used)+' 额度，一共退你 '+fmtRefund(refund)+' 元哈～麻烦发一下你的站内账号ID和收款码，我清空剩余额度后给你转过去！';
     const replyEl=document.getElementById('rfReply');if(replyEl)replyEl.textContent=reply+'（'+tag+'）';
   }
   async function copyRefundReply(){const el=document.getElementById('rfReply');if(!el)return;try{await navigator.clipboard.writeText(el.textContent);svToast('话术已复制');}catch(e){svToast('复制失败，请手动复制');}}
+  function downloadRefundFile(filename,content,mime){
+    const blob=new Blob([content],{type:mime});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function exportRefundCsv(){
+    if(!refundUser){svToast('请先选择一个用户');return;}
+    const s=getRefundSnapshot();
+    const today=new Date().toISOString().slice(0,10);
+    const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const lines=[
+      ['小黑小白 · 退款核算明细单'],
+      ['用户ID',refundUser.id,'用户名',refundUser.username||'','导出日期',today],
+      ['计入订单数',s.selected.length,'到账总额度',fmtRefund(s.quota),'满赠/补贴额度',fmtRefund(s.gift),'店铺实收本金(元)',fmtRefund(s.principal)],
+      ['已使用额度',fmtRefund(s.used),'当前剩余额度',fmtRefund(s.remain),'应退金额(元)',fmtRefund(s.refund),'核算公式','店铺实收本金 - 已使用额度'],
+      [],
+      ['序号','兑换时间','到账面额','来源','折扣','实收本金(元)','赠送/补贴额度']
+    ];
+    s.selected.forEach((r,idx)=>{
+      lines.push([idx+1,refundDate(r.redeemed_time),fmtRefund(r.quota),r.store,r.cls==='xy'?r.discount:'—',fmtRefund(r.principal),fmtRefund(refundRowGift(r))]);
+    });
+    const csv='\uFEFF'+lines.map(row=>row.map(csvCell).join(',')).join('\r\n');
+    downloadRefundFile('退款核算明细_ID'+refundUser.id+'_'+today+'.csv',csv,'text/csv;charset=utf-8');
+    svToast('已导出 CSV 表格');
+  }
+  function exportRefundHtml(){
+    if(!refundUser){svToast('请先选择一个用户');return;}
+    const s=getRefundSnapshot();
+    const nowStr=new Date().toLocaleString('zh-CN',{hour12:false});
+    const today=new Date().toISOString().slice(0,10);
+    const rowsHtml=s.selected.map((r,idx)=>'<tr><td>'+(idx+1)+'</td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td>'+esc(r.store)+'</td><td>'+esc(r.cls==='xy'?r.discount:'—')+'</td><td>¥ '+fmtRefund(r.principal)+'</td><td>'+fmtRefund(refundRowGift(r))+'</td></tr>').join('');
+    const doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      +'<title>退款核算明细单 - ID '+esc(String(refundUser.id))+'</title>'
+      +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;background:#f5f7fa;color:#1a1a2e;padding:24px 16px;line-height:1.6}.wrap{max-width:860px;margin:0 auto;background:#fff;border-radius:14px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.06)}h1{font-size:20px;margin-bottom:4px}.sub{font-size:13px;color:#6b7685;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}.box{background:#f8fafc;border:1px solid #e8ecf1;border-radius:10px;padding:12px 14px}.box b{display:block;font-size:18px;color:#1a1a2e}.box span{font-size:12px;color:#6b7685}.box.final{background:#f4f0ff;border-color:#c9b8ff}.box.final b{color:#6246ea}.formula{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:13px;color:#78350f;margin-bottom:20px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid #edf0f5;text-align:left}th{background:#f8fafc;color:#4a5568;font-weight:600}.foot{margin-top:18px;font-size:12px;color:#8e99a4;text-align:center}@media print{body{background:#fff;padding:0}.wrap{box-shadow:none;padding:0}}</style></head>'
+      +'<body><div class="wrap"><h1>小黑小白 · 退款核算明细单</h1>'
+      +'<div class="sub">用户：'+esc(refundUser.username||'(无用户名)')+'（ID：'+esc(String(refundUser.id))+'） · 核算时间：'+esc(nowStr)+'</div>'
+      +'<div class="grid">'
+      +'<div class="box"><b>'+s.selected.length+' 笔</b><span>计入充值订单</span></div>'
+      +'<div class="box"><b>'+fmtRefund(s.quota)+'</b><span>到账总额度</span></div>'
+      +'<div class="box"><b>'+fmtRefund(s.gift)+'</b><span>满赠 / 补贴额度</span></div>'
+      +'<div class="box"><b>¥ '+fmtRefund(s.principal)+'</b><span>店铺实收本金</span></div>'
+      +'<div class="box"><b>'+fmtRefund(s.used)+'</b><span>当前已用额度</span></div>'
+      +'<div class="box"><b>'+fmtRefund(s.remain)+'</b><span>当前剩余额度</span></div>'
+      +'<div class="box final"><b>¥ '+fmtRefund(s.refund)+'</b><span>应退金额</span></div>'
+      +'</div>'
+      +'<div class="formula"><b>核算公式：</b>店铺实收本金（¥'+fmtRefund(s.principal)+'） − 已使用额度（'+fmtRefund(s.used)+'） = <b>应退金额 ¥'+fmtRefund(s.refund)+'</b><br>说明：中途退款不再享受满赠及活动折扣优惠（千寻平台 5% 通道费由平台划扣无法退回），按店铺实际到账本金扣除已消耗额度核算。</div>'
+      +'<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>兑换时间</th><th>到账面额</th><th>来源</th><th>折扣</th><th>实收本金</th><th>赠送/补贴</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+      +'<div class="foot">小黑小白 API 站 · 账目透明核算单（可直接在浏览器中打印或另存为 PDF）</div></div></body></html>';
+    downloadRefundFile('退款核算明细_ID'+refundUser.id+'_'+today+'.html',doc,'text/html;charset=utf-8');
+    svToast('已导出明细单，可直接发给用户查看');
+  }
 
   // ---- AI 大事（预言家日报）----
   const AI_NEWS_URL='./ai_news.json';
