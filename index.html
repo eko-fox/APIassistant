@@ -1655,16 +1655,52 @@
     1:['闲鱼',1,'xy'],5:['闲鱼',5,'xy'],10:['闲鱼',10,'xy'],21:['闲鱼',20,'xy'],32:['闲鱼',30,'xy'],54:['闲鱼',50,'xy'],110:['闲鱼',100,'xy']
   };
   function refundDecode(b64){const bin=atob(b64.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
+  async function fetchRefundViaBlob(meta){
+    const dirUrl='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/';
+    const dirRes=await fetch(dirUrl,{headers:ghHeaders(),cache:'no-store'});
+    if(!dirRes.ok)throw new Error('目录读取失败 '+dirRes.status);
+    const files=await dirRes.json();
+    const target=Array.isArray(files)?files.find(f=>f&&f.name==='refund_lookup.json'):null;
+    if(!target||!target.sha)throw new Error('私密仓库里找不到 refund_lookup.json');
+    if(meta&&target.size)meta.textContent='正在读取退款数据（'+(target.size/1024/1024).toFixed(2)+' MB）…';
+    const blobUrl='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/git/blobs/'+target.sha;
+    const blobRes=await fetch(blobUrl,{headers:{...ghHeaders(),'Accept':'application/vnd.github.raw+json'},cache:'no-store'});
+    if(!blobRes.ok)throw new Error('Blob 读取失败 '+blobRes.status);
+    const text=await blobRes.text();
+    let raw=text;
+    try{const j=JSON.parse(text);if(j&&j.content&&j.encoding==='base64')raw=refundDecode(j.content);}catch(e){}
+    return JSON.parse(raw);
+  }
   async function loadRefund(force){
     if(refundLoaded&&!force)return;
     const meta=document.getElementById('refundMeta'); if(meta)meta.textContent='读取最新数据…';
-    try{
-      const res=await fetch(GH_REFUND_API,{headers:{'Authorization':'Bearer '+ghToken,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
-      if(!res.ok)throw new Error('GitHub API '+res.status);
-      const text=await res.text(); let raw=text; try{const json=JSON.parse(text);if(json&&json.content)raw=refundDecode(json.content);}catch(e){} refundData=JSON.parse(raw); refundLoaded=true;
-      if(meta)meta.textContent='更新于 '+(refundData.generated_at||'未知')+' · '+(refundData.user_count||0)+' 人';
-      renderRefundMatches();
-    }catch(e){console.error(e);if(meta)meta.textContent='读取失败：'+e.message;}
+    let lastErr=null;
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        // 先走 Blobs API（支持 >1MB 大文件，避免 /contents/ 302 跨域导致 Failed to fetch）
+        try{
+          refundData=await fetchRefundViaBlob(meta);
+        }catch(blobErr){
+          const res=await fetch(GH_REFUND_API,{headers:{...ghHeaders(),'Accept':'application/vnd.github.raw+json'},cache:'no-store'});
+          if(!res.ok)throw new Error('GitHub API '+res.status+'（'+blobErr.message+'）');
+          const text=await res.text(); let raw=text;
+          try{const json=JSON.parse(text);if(json&&json.content)raw=refundDecode(json.content);}catch(e){}
+          refundData=JSON.parse(raw);
+        }
+        refundLoaded=true;
+        if(meta)meta.textContent='更新于 '+(refundData.generated_at||'未知')+' · '+(refundData.user_count||0)+' 人';
+        renderRefundMatches();
+        return;
+      }catch(e){
+        lastErr=e;
+        console.error('loadRefund attempt '+(attempt+1)+' failed:',e);
+        if(attempt===0){
+          if(meta)meta.textContent='网络波动，正在自动重试…';
+          await new Promise(r=>setTimeout(r,1000));
+        }
+      }
+    }
+    if(meta)meta.textContent='读取失败：'+(lastErr?lastErr.message:'未知错误');
   }
   function refundInfo(quota){
     const n=Number(quota), keys=Object.keys(REFUND_STORE_MAP);
