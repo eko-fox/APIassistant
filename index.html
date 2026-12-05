@@ -1523,6 +1523,13 @@
 
     <div class="member-stats" id="expiryStats"></div>
 
+    <div class="inv-view" id="expirySortBar" style="margin-bottom:12px;">
+      <button class="on" data-es="expire" onclick="setExpirySort(this)">按到期日</button>
+      <button data-es="refresh" onclick="setExpirySort(this)">按额度刷新</button>
+      <button data-es="urgency" onclick="setExpirySort(this)">按紧急程度</button>
+      <button data-es="name" onclick="setExpirySort(this)">按账号名</button>
+    </div>
+
     <div id="expiryList"></div>
 
     <div class="inv-note">
@@ -3072,6 +3079,8 @@
   let expiryTimer = null;
   let expirySaveTimer = null;
   let expirySaving = false;
+  const EXP_SORT_KEY = 'apiassistant-expiry-sort';
+  let expirySort = localStorage.getItem(EXP_SORT_KEY) || 'expire';
 
   const EXP_CYCLES = [1, 7, 14, 30];
   const EXP_CYCLE_NAME = { 1: '每天', 7: '每周', 14: '每两周', 30: '每月' };
@@ -3208,16 +3217,59 @@
     </div>`;
   }
 
+  // 排序：按到期日 / 按额度刷新 / 按紧急程度 / 按账号名（存在本机，换页面也记得）
+  const EXP_WEIGHT = { bad: 0, soon: 1, warn: 2, ok: 3, none: 4 };
+
+  function expiryUrgency(it) {
+    const w = Math.min(
+      EXP_WEIGHT[expExpireStatus(it).cls],
+      EXP_WEIGHT[expRefreshStatus(it).cls]
+    );
+    return w;
+  }
+
+  function sortExpiry(items) {
+    const list = items.slice();
+    if (expirySort === 'name') {
+      return list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN'));
+    }
+    if (expirySort === 'refresh') {
+      return list.sort((a, b) => {
+        const ka = expNextRefresh(a), kb = expNextRefresh(b);
+        return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
+      });
+    }
+    if (expirySort === 'urgency') {
+      return list.sort((a, b) => {
+        const d = expiryUrgency(a) - expiryUrgency(b);
+        if (d) return d;
+        const ka = expStamp(a.expire, a.expireTime, true);
+        const kb = expStamp(b.expire, b.expireTime, true);
+        return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
+      });
+    }
+    return list.sort((a, b) => {
+      const ka = expStamp(a.expire, a.expireTime, true);
+      const kb = expStamp(b.expire, b.expireTime, true);
+      return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
+    });
+  }
+
+  function setExpirySort(btn) {
+    expirySort = (btn && btn.dataset.es) || 'expire';
+    try { localStorage.setItem(EXP_SORT_KEY, expirySort); } catch (e) {}
+    renderExpiry();
+  }
+
   function renderExpiry() {
     const listEl = document.getElementById('expiryList');
     const statsEl = document.getElementById('expiryStats');
     if (!listEl || !statsEl) return;
 
-    const sorted = expiryData.slice().sort((a, b) => {
-      const ka = expStamp(a.expire, a.expireTime, true);
-      const kb = expStamp(b.expire, b.expireTime, true);
-      return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
-    });
+    const sorted = sortExpiry(expiryData);
+
+    const bar = document.getElementById('expirySortBar');
+    if (bar) bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.es === expirySort));
 
     let ok = 0, warn = 0, soon = 0, bad = 0, none = 0, needRefresh = 0;
     sorted.forEach(it => {
