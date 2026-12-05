@@ -1362,8 +1362,8 @@
         <button class="inv-f" data-r="new_invited" onclick="setRankBy(this)">17号后新邀请</button>
         <button class="inv-f" data-r="invitees_paid" onclick="setRankBy(this)">带来充值人数</button>
         <button class="inv-f" data-r="invitees_paid_quota" onclick="setRankBy(this)">下线兑换额度</button>
-        <button class="inv-f" data-r="sus" onclick="setRankBy(this)">可疑账号</button>
-        <button class="inv-f" data-r="nogrp" onclick="setRankBy(this)">未进群</button>
+        <button class="inv-f" data-r="sus" onclick="setRankBy(this)">17号后可疑</button>
+        <button class="inv-f" data-r="nogrp" onclick="setRankBy(this)">17号后未进群</button>
       </div>
       <div class="card" style="padding:4px 0;" id="invRank"></div>
     </div>
@@ -2429,7 +2429,7 @@
     renderInvite();
   }
   let invView = 'rank', rankBy = 'invited';
-  const RANK_LABEL = { invited: '人', new_invited: '人', invitees_paid: '人充值', invitees_paid_quota: '额度', sus: '人', nogrp: '人' };
+  const RANK_LABEL = { invited: '人', new_invited: '人', invitees_paid: '人充值', invitees_paid_quota: '额度', sus: '新邀请', nogrp: '新邀请' };
   function setInvView(btn) {
     document.querySelectorAll('.inv-view button').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
@@ -2447,19 +2447,19 @@
   function renderRank() {
     const box = document.getElementById('invRank');
     const isFlagMode = rankBy === 'sus' || rankBy === 'nogrp';
-    const valKey = isFlagMode ? 'invited' : rankBy;
+    const valKey = isFlagMode ? 'new_invited' : rankBy;
     const list = (invData.rows || []).filter(r => {
       const m = getInvNote(r.id);
       if (r.id === 1 || (m && m.hidden)) return false;
-      if (isFlagMode) return invMark(r).some(t => t[0] === rankBy);
+      if (isFlagMode) return (r.new_invited || 0) > 0 && invMark(r).some(t => t[0] === rankBy);
       return (r[valKey] || 0) > 0;
     })
       .sort((a, b) => (b[valKey] || 0) - (a[valKey] || 0) || b.invited - a.invited).slice(0, 50);
     if (!list.length) {
       box.innerHTML = '<div style="text-align:center;color:#bcc3cd;padding:32px;">'
-        + (rankBy === 'new_invited' && !invData.baseline ? '起点表还没建，17号后的新邀请暂时没有数据～'
-          : (rankBy === 'sus' ? '当前没有未处理的可疑账号～'
-            : (rankBy === 'nogrp' ? '当前没有未进群 / 非QQ邮箱账号～' : '暂时还没有人上榜～'))) + '</div>';
+        + ((rankBy === 'new_invited' || isFlagMode) && !invData.baseline ? '起点表还没建，17号后的新邀请暂时没有数据～'
+          : (rankBy === 'sus' ? '当前没有 17 号后有新邀请的可疑账号～'
+            : (rankBy === 'nogrp' ? '当前没有 17 号后有新邀请的未进群 / 非QQ邮箱账号～' : '暂时还没有人上榜～'))) + '</div>';
       return;
     }
     const max = list[0][valKey] || 1;
