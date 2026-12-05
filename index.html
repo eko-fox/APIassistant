@@ -1399,15 +1399,17 @@
   <div class="inv-modal-bg" id="invModalBg" onclick="if(event.target===this)closeInvNote()">
     <div class="inv-modal">
       <h3 id="invModalTitle">处理 / 备注</h3>
-      <label class="chk"><input type="checkbox" id="invModalHide"> 移出排行榜（不再计入可疑与可领券）</label>
+      <label class="chk"><input type="checkbox" id="invModalClearSus"> 取消「可疑」标记（不再显示可疑、不进可疑分类）</label>
+      <label class="chk"><input type="checkbox" id="invModalClearNogrp"> 取消「未进群 / 非QQ邮箱」标记（改为已人工核实）</label>
+      <label class="chk"><input type="checkbox" id="invModalHide"> 移出排行榜（不再显示在排行榜与可领券统计）</label>
       <div class="inv-presets">
-        <button type="button" onclick="document.getElementById('invModalTxt').value='已清邀请额度并解封'">已清邀请额度并解封</button>
-        <button type="button" onclick="document.getElementById('invModalTxt').value='已核实正常用户'">已核实正常用户</button>
-        <button type="button" onclick="document.getElementById('invModalTxt').value='违规已封禁'">违规已封禁</button>
+        <button type="button" onclick="applyInvPreset('cleared')">已清邀请额度并解封</button>
+        <button type="button" onclick="applyInvPreset('normal')">已核实正常用户</button>
+        <button type="button" onclick="applyInvPreset('banned')">违规已封禁</button>
       </div>
-      <input type="text" id="invModalTxt" placeholder="填写备注（可选，比如 12/4 已清额度解封）">
+      <input type="text" id="invModalTxt" placeholder="填写备注（可选，比如 12/6 已清额度解封）">
       <div class="inv-modal-foot">
-        <button class="btn-secondary" type="button" onclick="clearInvNote()" id="invModalClear" style="margin-right:auto;color:#cf1322;">清除标记</button>
+        <button class="btn-secondary" type="button" onclick="clearInvNote()" id="invModalClear" style="margin-right:auto;color:#cf1322;">恢复默认自动判定</button>
         <button class="btn-secondary" type="button" onclick="closeInvNote()">取消</button>
         <button class="btn-primary" type="button" onclick="saveInvNote()">保存</button>
       </div>
@@ -2316,13 +2318,34 @@
   function getInvNote(uid) {
     return (db.inviteNotes && db.inviteNotes[String(uid)]) || null;
   }
+  function applyInvPreset(kind) {
+    const txt = document.getElementById('invModalTxt');
+    const cSus = document.getElementById('invModalClearSus');
+    const cNogrp = document.getElementById('invModalClearNogrp');
+    const cHide = document.getElementById('invModalHide');
+    if (kind === 'cleared') {
+      txt.value = '已清邀请额度并解封';
+      cSus.checked = true;
+      cHide.checked = true;
+    } else if (kind === 'normal') {
+      txt.value = '已核实正常用户';
+      cSus.checked = true;
+      cNogrp.checked = true;
+      cHide.checked = false;
+    } else if (kind === 'banned') {
+      txt.value = '违规已封禁';
+      cHide.checked = true;
+    }
+  }
   function openInvNote(uid) {
     invEditingUid = String(uid);
     const row = (invData && invData.rows || []).find(x => String(x.id) === invEditingUid);
     const name = row ? row.name : '';
     const cur = getInvNote(uid);
     document.getElementById('invModalTitle').textContent = '处理 / 备注 · ' + (name || ('ID ' + uid));
-    document.getElementById('invModalHide').checked = cur ? !!cur.hidden : true;
+    document.getElementById('invModalClearSus').checked = cur ? !!cur.clearSus : false;
+    document.getElementById('invModalClearNogrp').checked = cur ? !!cur.clearNogrp : false;
+    document.getElementById('invModalHide').checked = cur ? !!cur.hidden : false;
     document.getElementById('invModalTxt').value = cur ? (cur.note || '') : '';
     document.getElementById('invModalClear').style.display = cur ? '' : 'none';
     document.getElementById('invModalBg').classList.add('open');
@@ -2334,14 +2357,16 @@
   async function saveInvNote() {
     if (!invEditingUid) return;
     if (!db.inviteNotes) db.inviteNotes = {};
+    const clearSus = document.getElementById('invModalClearSus').checked;
+    const clearNogrp = document.getElementById('invModalClearNogrp').checked;
     const hidden = document.getElementById('invModalHide').checked;
     const note = document.getElementById('invModalTxt').value.trim();
-    if (!hidden && !note) {
+    if (!hidden && !clearSus && !clearNogrp && !note) {
       delete db.inviteNotes[invEditingUid];
     } else {
       const now = new Date();
       const at = (now.getMonth() + 1) + '/' + now.getDate();
-      db.inviteNotes[invEditingUid] = { hidden, note, at };
+      db.inviteNotes[invEditingUid] = { hidden, clearSus, clearNogrp, note, at };
     }
     closeInvNote();
     renderInvite();
@@ -2364,14 +2389,17 @@
     const t = [];
     const memo = getInvNote(r.id);
     const hidden = !!(memo && memo.hidden);
+    const clearSus = !!(memo && memo.clearSus);
+    const clearNogrp = !!(memo && memo.clearNogrp);
     if (r.id === 1) t.push(['adm', '管理员']);
     if (r.status === 2) t.push(['ban', '已封禁']);
-    if (memo) t.push(['done', hidden ? '已移出排行' : '已备注']);
+    if (memo) t.push(['done', hidden ? '已移出排行' : ((clearSus || clearNogrp) ? '已人工核实' : '已备注')]);
     if (r.tier && !hidden) t.push(['tier', '可领 ' + r.tier]);
     if (r.invitees_paid > 0) t.push(['good', '带来充值']);
-    if (!hidden && r.id !== 1 && r.invited >= 10 && r.used < 5 && r.invitees_paid === 0) t.push(['sus', '可疑']);
+    if (!hidden && !clearSus && r.id !== 1 && r.invited >= 10 && r.used < 5 && r.invitees_paid === 0) t.push(['sus', '可疑']);
     if (r.id !== 1 && r.in_group !== undefined && r.in_group !== null) {
-      if (r.is_qq_email === false) t.push(['nogrp', '非QQ邮箱']);
+      if (clearNogrp) t.push(['ingrp', '已核实进群']);
+      else if (r.is_qq_email === false) t.push(['nogrp', '非QQ邮箱']);
       else if (r.in_group === false) t.push(['nogrp', '未进群']);
       else if (r.in_group === true) t.push(['ingrp', '已进群']);
     }
@@ -2474,8 +2502,12 @@
     });
     const renderGrpCell = r => {
       if (r.id === 1) return '<span class="inv-qq">—</span>';
-      if (r.is_qq_email === false) return '<span class="inv-qq"><span class="inv-tag nogrp">非QQ邮箱</span></span>';
+      const memo = getInvNote(r.id);
       const qqStr = r.qq ? esc(r.qq) : '—';
+      if (memo && memo.clearNogrp) {
+        return '<span class="inv-qq">' + qqStr + '<small style="color:#15803d;">已人工核实</small></span>';
+      }
+      if (r.is_qq_email === false) return '<span class="inv-qq"><span class="inv-tag nogrp">非QQ邮箱</span></span>';
       if (r.in_group === true) {
         const gtxt = (r.groups && r.groups.length ? r.groups.join('/') : '售后群') + (r.join_time ? ' · ' + fmtJoinDate(r.join_time) : '');
         return '<span class="inv-qq">' + qqStr + '<small>' + esc(gtxt) + '</small></span>';
