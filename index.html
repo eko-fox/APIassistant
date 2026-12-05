@@ -1362,6 +1362,8 @@
         <button class="inv-f" data-r="new_invited" onclick="setRankBy(this)">17号后新邀请</button>
         <button class="inv-f" data-r="invitees_paid" onclick="setRankBy(this)">带来充值人数</button>
         <button class="inv-f" data-r="invitees_paid_quota" onclick="setRankBy(this)">下线兑换额度</button>
+        <button class="inv-f" data-r="sus" onclick="setRankBy(this)">可疑账号</button>
+        <button class="inv-f" data-r="nogrp" onclick="setRankBy(this)">未进群</button>
       </div>
       <div class="card" style="padding:4px 0;" id="invRank"></div>
     </div>
@@ -2427,7 +2429,7 @@
     renderInvite();
   }
   let invView = 'rank', rankBy = 'invited';
-  const RANK_LABEL = { invited: '人', new_invited: '人', invitees_paid: '人充值', invitees_paid_quota: '额度' };
+  const RANK_LABEL = { invited: '人', new_invited: '人', invitees_paid: '人充值', invitees_paid_quota: '额度', sus: '人', nogrp: '人' };
   function setInvView(btn) {
     document.querySelectorAll('.inv-view button').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
@@ -2444,17 +2446,23 @@
   }
   function renderRank() {
     const box = document.getElementById('invRank');
+    const isFlagMode = rankBy === 'sus' || rankBy === 'nogrp';
+    const valKey = isFlagMode ? 'invited' : rankBy;
     const list = (invData.rows || []).filter(r => {
       const m = getInvNote(r.id);
-      return r.id !== 1 && !(m && m.hidden) && (r[rankBy] || 0) > 0;
+      if (r.id === 1 || (m && m.hidden)) return false;
+      if (isFlagMode) return invMark(r).some(t => t[0] === rankBy);
+      return (r[valKey] || 0) > 0;
     })
-      .sort((a, b) => (b[rankBy] || 0) - (a[rankBy] || 0) || b.invited - a.invited).slice(0, 50);
+      .sort((a, b) => (b[valKey] || 0) - (a[valKey] || 0) || b.invited - a.invited).slice(0, 50);
     if (!list.length) {
       box.innerHTML = '<div style="text-align:center;color:#bcc3cd;padding:32px;">'
-        + (rankBy === 'new_invited' && !invData.baseline ? '起点表还没建，17号后的新邀请暂时没有数据～' : '暂时还没有人上榜～') + '</div>';
+        + (rankBy === 'new_invited' && !invData.baseline ? '起点表还没建，17号后的新邀请暂时没有数据～'
+          : (rankBy === 'sus' ? '当前没有未处理的可疑账号～'
+            : (rankBy === 'nogrp' ? '当前没有未进群 / 非QQ邮箱账号～' : '暂时还没有人上榜～'))) + '</div>';
       return;
     }
-    const max = list[0][rankBy] || 1;
+    const max = list[0][valKey] || 1;
     const medal = ['🥇', '🥈', '🥉'];
     const fmt = v => Number.isInteger(v) ? v : (v || 0).toFixed(1);
     box.innerHTML = list.map((r, i) => {
@@ -2467,13 +2475,14 @@
         + '<div class="rank-main">'
         + '<div class="rank-name">' + esc(r.name || '(无名)') + '<small>ID ' + r.id + '</small> ' + tags
         + '<button class="inv-act" onclick="openInvNote(' + r.id + ')">处理/备注</button></div>'
-        + '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, (r[rankBy] || 0) / max * 100) + '%"></div></div>'
+        + '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, (r[valKey] || 0) / max * 100) + '%"></div></div>'
         + '<div class="rank-sub">总邀请 ' + r.invited + (r.new_invited !== null && r.new_invited !== undefined ? ' · 新邀请 ' + r.new_invited : '')
         + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人充值 ' + fmt(r.self_redeemed) + ' · 本人消耗 ' + fmt(r.used)
-        + (r.in_group ? ' · 已进群(' + (r.join_time ? fmtJoinDate(r.join_time) : '售后群') + ')' : '') + '</div>'
+        + (r.qq ? ' · QQ ' + esc(r.qq) : '')
+        + (memo && memo.clearNogrp ? ' · 已人工核实进群' : (r.in_group ? ' · 已进群(' + (r.join_time ? fmtJoinDate(r.join_time) : '售后群') + ')' : '')) + '</div>'
         + memoHtml
         + '</div>'
-        + '<div class="rank-val">' + fmt(r[rankBy] || 0) + '<small>' + RANK_LABEL[rankBy] + '</small></div>'
+        + '<div class="rank-val">' + fmt(r[valKey] || 0) + '<small>' + RANK_LABEL[rankBy] + '</small></div>'
         + '</div>';
     }).join('');
   }
