@@ -1047,6 +1047,11 @@
   .exp-rinfo.bad { color: #e74c3c; }
   .exp-rinfo.none { color: #bcc3cd; font-weight: 400; }
   .exp-meta { font-size: 12px; color: #bcc3cd; }
+  .exp-drag { border: 0; background: transparent; color: #c0c4d0; cursor: grab; font-size: 16px; padding: 4px 8px; border-radius: 8px; line-height: 1; touch-action: none; }
+  .exp-drag:hover { background: #f0f2f5; color: #7c5cfc; }
+  .exp-drag:active { cursor: grabbing; }
+  .card.exp-dragging { opacity: .9; box-shadow: 0 10px 26px rgba(23,32,64,.18); border-color: #7c5cfc !important; }
+  body[data-theme="dark"] .exp-drag:hover { background: #22304d; }
   body[data-theme="dark"] .exp-refresh { border-color: #293d68; }
   body[data-theme="dark"] .exp-meta { color: #91a4ca; }
   @media (max-width: 700px) {
@@ -1523,17 +1528,11 @@
 
     <div class="member-stats" id="expiryStats"></div>
 
-    <div class="inv-view" id="expirySortBar" style="margin-bottom:12px;">
-      <button class="on" data-es="expire" onclick="setExpirySort(this)">按到期日</button>
-      <button data-es="refresh" onclick="setExpirySort(this)">按额度刷新</button>
-      <button data-es="urgency" onclick="setExpirySort(this)">按紧急程度</button>
-      <button data-es="name" onclick="setExpirySort(this)">按账号名</button>
-    </div>
-
     <div id="expiryList"></div>
 
     <div class="inv-note">
       数据存在私密仓库的 data.json 里，跟补回空、会员一样：换电脑、手机上打开都在，叉子也看得到；每次改动会自动保存并记进「操作留痕」。<br>
+      右上角的 <b>⠿</b> 按住可以上下拖动，账号先后顺序按你拖的存下来。<br>
       时间留空时：到期日按当天 23:59 算，额度刷新按 00:00 算。续费点「+1 月 / +3 月」，刷新后点「刚刷新」。
     </div>
 
@@ -3079,8 +3078,6 @@
   let expiryTimer = null;
   let expirySaveTimer = null;
   let expirySaving = false;
-  const EXP_SORT_KEY = 'apiassistant-expiry-sort';
-  let expirySort = localStorage.getItem(EXP_SORT_KEY) || 'expire';
 
   const EXP_CYCLES = [1, 7, 14, 30];
   const EXP_CYCLE_NAME = { 1: '每天', 7: '每周', 14: '每两周', 30: '每月' };
@@ -3164,13 +3161,16 @@
       ? esc(it.expire) + (expIsTime(it.expireTime) ? ' ' + esc(it.expireTime) : '')
       : '未设置';
     return `
-    <div class="card" style="border-left:4px solid ${color};">
+    <div class="card" data-exp-id="${id}" style="border-left:4px solid ${color};">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="stat-chip ${EXP_CHIP[st.cls]}">${esc(st.text)}</span>
           <span class="exp-meta">到期 ${expireAt}</span>
         </div>
-        <button class="btn-remove" title="删除这个账号" onclick="deleteExpiryItem('${id}')">✕</button>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <button class="exp-drag" title="按住上下拖动，调换账号顺序" onpointerdown="expDragStart(event,'${id}')">⠿</button>
+          <button class="btn-remove" title="删除这个账号" onclick="deleteExpiryItem('${id}')">✕</button>
+        </div>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <label>账号名</label>
@@ -3217,62 +3217,73 @@
     </div>`;
   }
 
-  // 排序：按到期日 / 按额度刷新 / 按紧急程度 / 按账号名（存在本机，换页面也记得）
-  const EXP_WEIGHT = { bad: 0, soon: 1, warn: 2, ok: 3, none: 4 };
+  // 手动排序：按住卡片右上角的 ⠿ 上下拖动，顺序按你拖的存
+  let expDragId = null;
+  let expDragMoved = false;
 
-  function expiryUrgency(it) {
-    const w = Math.min(
-      EXP_WEIGHT[expExpireStatus(it).cls],
-      EXP_WEIGHT[expRefreshStatus(it).cls]
-    );
-    return w;
+  function expDragStart(e, id) {
+    expDragId = id;
+    expDragMoved = false;
+    const card = e.currentTarget && e.currentTarget.closest('.card');
+    if (card) card.classList.add('exp-dragging');
+    if (e.preventDefault) e.preventDefault();
   }
 
-  function sortExpiry(items) {
-    const list = items.slice();
-    if (expirySort === 'name') {
-      return list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN'));
+  document.addEventListener('pointermove', function (e) {
+    if (!expDragId) return;
+    const listEl = document.getElementById('expiryList');
+    if (!listEl) return;
+    const card = listEl.querySelector('.card[data-exp-id="' + expDragId + '"]');
+    if (!card) return;
+    const y = e.clientY;
+    const others = Array.from(listEl.querySelectorAll('.card')).filter(c => c !== card);
+    let placed = false;
+    for (const other of others) {
+      const r = other.getBoundingClientRect();
+      if (y < r.top + r.height / 2) { listEl.insertBefore(card, other); placed = true; break; }
     }
-    if (expirySort === 'refresh') {
-      return list.sort((a, b) => {
-        const ka = expNextRefresh(a), kb = expNextRefresh(b);
-        return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
-      });
-    }
-    if (expirySort === 'urgency') {
-      return list.sort((a, b) => {
-        const d = expiryUrgency(a) - expiryUrgency(b);
-        if (d) return d;
-        const ka = expStamp(a.expire, a.expireTime, true);
-        const kb = expStamp(b.expire, b.expireTime, true);
-        return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
-      });
-    }
-    return list.sort((a, b) => {
-      const ka = expStamp(a.expire, a.expireTime, true);
-      const kb = expStamp(b.expire, b.expireTime, true);
-      return (ka ? ka.getTime() : Infinity) - (kb ? kb.getTime() : Infinity);
-    });
+    if (!placed) listEl.appendChild(card);
+    expDragMoved = true;
+  });
+
+  function expDragCleanup() {
+    const listEl = document.getElementById('expiryList');
+    const card = listEl && listEl.querySelector('.card[data-exp-id="' + expDragId + '"]');
+    if (card) card.classList.remove('exp-dragging');
+    expDragId = null;
+    expDragMoved = false;
   }
 
-  function setExpirySort(btn) {
-    expirySort = (btn && btn.dataset.es) || 'expire';
-    try { localStorage.setItem(EXP_SORT_KEY, expirySort); } catch (e) {}
-    renderExpiry();
-  }
+  document.addEventListener('pointerup', function () {
+    if (!expDragId) return;
+    const listEl = document.getElementById('expiryList');
+    const moved = expDragMoved;
+    const ids = listEl ? Array.from(listEl.querySelectorAll('.card')).map(c => c.dataset.expId) : [];
+    expDragCleanup();
+    if (!moved) return;
+    const map = {};
+    expiryData.forEach(x => { map[x.id] = x; });
+    const next = ids.map(i => map[i]).filter(Boolean);
+    if (next.length === expiryData.length) {
+      expiryData = next;
+      db.expiryItems = next;
+      expiryPersist();          // 顺序也算一次改动，存进 data.json
+    }
+  });
+
+  document.addEventListener('pointercancel', function () {
+    if (expDragId) expDragCleanup();
+  });
 
   function renderExpiry() {
     const listEl = document.getElementById('expiryList');
     const statsEl = document.getElementById('expiryStats');
     if (!listEl || !statsEl) return;
 
-    const sorted = sortExpiry(expiryData);
-
-    const bar = document.getElementById('expirySortBar');
-    if (bar) bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.es === expirySort));
+    const rows = expiryData;
 
     let ok = 0, warn = 0, soon = 0, bad = 0, none = 0, needRefresh = 0;
-    sorted.forEach(it => {
+    rows.forEach(it => {
       const c = expExpireStatus(it).cls;
       if (c === 'ok') ok++; else if (c === 'warn') warn++;
       else if (c === 'soon') soon++; else if (c === 'bad') bad++; else none++;
@@ -3280,7 +3291,7 @@
     });
 
     statsEl.innerHTML =
-      '<span class="stat-chip total">共 ' + sorted.length + ' 个账号</span>' +
+      '<span class="stat-chip total">共 ' + rows.length + ' 个账号</span>' +
       '<span class="stat-chip ok">正常 ' + ok + '</span>' +
       '<span class="stat-chip warn">30 天内 ' + (warn + soon) + '</span>' +
       '<span class="stat-chip bad">已过期 ' + bad + '</span>' +
@@ -3290,11 +3301,11 @@
     const badge = document.getElementById('expiryCount');
     if (badge) badge.textContent = (bad + soon + needRefresh);
 
-    if (!sorted.length) {
+    if (!rows.length) {
       listEl.innerHTML = '<div class="empty-hint">还没有账号，点下面的「＋ 添加一个账号」</div>';
       return;
     }
-    listEl.innerHTML = sorted.map(expCardHTML).join('');
+    listEl.innerHTML = rows.map(expCardHTML).join('');
   }
 
   function expirySaveSoon() {
