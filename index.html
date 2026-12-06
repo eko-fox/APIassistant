@@ -1393,7 +1393,7 @@
     </div>
     <div class="inv-note">
       数据由服务器每 30 分钟自动更新一次（单位：额度）。「充值的下线」= 他邀请来的人里兑换过兑换码的人数。<br>
-      可疑 = 邀请 ≥10 人、本人消耗 &lt;5、且下线没有任何人充值；售后群状态由念念每 30 分钟自动比对（禁言群 / 交流群），处理前请人工核实。<br>
+      可疑/违规判定（与公告及念念风控对齐）：① 邀请 ≥20 人且本人 0 消耗（满20人0消耗）；② 邀请 ≥50 人且本人消耗 &lt;25（满50人消耗&lt;25）；③ 邀请 ≥10 人、本人消耗 &lt;5 且下线 0 充值（可疑）。售后群状态由念念每 30 分钟自动比对（禁言群 / 交流群），处理前请人工核实。<br>
       排行榜不含管理员及「已移出排行」账号，最多显示前 50 名。券档位按 17 号后新邀请计算：15 人 95折 / 25 人 9折 / 50 人 85折。点击表头可排序。
     </div>
   </div>
@@ -2398,7 +2398,12 @@
     if (memo) t.push(['done', hidden ? '已移出排行' : ((clearSus || clearNogrp) ? '已人工核实' : '已备注')]);
     if (r.tier && !hidden) t.push(['tier', '可领 ' + r.tier]);
     if (r.invitees_paid > 0) t.push(['good', '带来充值']);
-    if (!hidden && !clearSus && r.id !== 1 && r.invited >= 10 && r.used < 5 && r.invitees_paid === 0) t.push(['sus', '可疑']);
+    if (!hidden && !clearSus && r.id !== 1) {
+      const invN = Number(r.invited || 0), usedN = Number(r.used || 0), paidN = Number(r.invitees_paid || 0);
+      if (invN >= 20 && usedN <= 0) t.push(['sus', '满20人0消耗']);
+      else if (invN >= 50 && usedN < 25) t.push(['sus', '满50人消耗<25']);
+      else if (invN >= 10 && usedN < 5 && paidN === 0) t.push(['sus', '可疑']);
+    }
     if (r.id !== 1 && r.in_group !== undefined && r.in_group !== null) {
       if (clearNogrp) t.push(['ingrp', '已核实进群']);
       else if (r.is_qq_email === false) t.push(['nogrp', '非QQ邮箱']);
