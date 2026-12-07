@@ -1048,13 +1048,14 @@
   .exp-sec-sub { font-size: 12px; color: #8e99a4; font-weight: 400; }
   .exp-server-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .exp-server-grid .card { margin-bottom: 0; padding: 16px 18px; }
-  .exp-srv-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .exp-srv-top { display: grid; grid-template-columns: 1.15fr 1.15fr 0.8fr; gap: 10px; margin-bottom: 10px; }
   .exp-srv-top .field { margin: 0; }
   .exp-srv-date { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
   .exp-srv-date .field { margin: 0; }
   .exp-kind { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
   .exp-kind.server { background: #e0f2fe; color: #0369a1; }
   .exp-kind.account { background: #f3e8ff; color: #7c3aed; }
+  .exp-region { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #475569; }
   .exp-row { display: grid; grid-template-columns: 1fr 0.85fr auto; gap: 12px; align-items: end; }
   .exp-row4 { display: grid; grid-template-columns: 1fr 1fr 0.85fr auto; gap: 12px; align-items: end; }
   .exp-row .field, .exp-row4 .field { margin: 0; }
@@ -1078,6 +1079,7 @@
   body[data-theme="dark"] .exp-sec-title { color: #e8eefc; }
   body[data-theme="dark"] .exp-kind.server { background: rgba(56,189,248,.16); color: #7dd3fc; }
   body[data-theme="dark"] .exp-kind.account { background: rgba(167,139,250,.18); color: #c4b5fd; }
+  body[data-theme="dark"] .exp-region { background: rgba(148,163,184,.16); color: #cbd5e1; }
   body[data-theme="dark"] .exp-drag:hover { background: #22304d; }
   body[data-theme="dark"] .exp-refresh { border-color: #293d68; }
   body[data-theme="dark"] .exp-meta { color: #91a4ca; }
@@ -3253,11 +3255,13 @@
     const color = EXP_COLOR[st.cls] || EXP_COLOR.none;
     const id = esc(it.id);
     const expireAt = expIsDate(it.expire) ? esc(it.expire) : '未设置';
+    const regionTag = it.region ? '<span class="exp-region">📍 ' + esc(it.region) + '</span>' : '';
     return `
     <div class="card" data-exp-id="${id}" data-exp-kind="server" style="border-left:4px solid ${color};">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span class="exp-kind server">🖥️ 服务器</span>
+          ${regionTag}
           <span class="stat-chip ${EXP_CHIP[st.cls]}">${esc(st.text)}</span>
           <span class="exp-meta">到期 ${expireAt}</span>
         </div>
@@ -3276,6 +3280,11 @@
           <label>IP / 服务商</label>
           <input type="text" value="${esc(it.host || '')}" placeholder="如 43.156.126.73 · 腾讯云"
             oninput="setExpiryField('${id}','host',this.value)">
+        </div>
+        <div class="field">
+          <label>地区</label>
+          <input type="text" value="${esc(it.region || '')}" placeholder="如 新加坡 / 香港"
+            oninput="setExpiryField('${id}','region',this.value)" onchange="renderExpiry()">
         </div>
       </div>
       <div class="exp-srv-date">
@@ -3504,7 +3513,7 @@
     else it[field] = String(value || '');
     db.expiryItems = expiryData;
     expirySaveSoon();
-    if (field === 'name' || field === 'note' || field === 'host') return;   // 打字时不重绘，避免光标跳
+    if (field === 'name' || field === 'note' || field === 'host' || field === 'region') return;   // 打字时不重绘，避免光标跳
     renderExpiry();
   }
 
@@ -3512,7 +3521,7 @@
     const k = kind === 'server' ? 'server' : 'account';
     if (expiryTab !== 'all' && expiryTab !== k) setExpiryTab(k);
     const it = k === 'server'
-      ? { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'server', name: '新服务器', host: '', expire: '', expireTime: '', note: '' }
+      ? { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'server', name: '新服务器', host: '', region: '', expire: '', expireTime: '', note: '' }
       : { id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'account', name: '新账号', expire: '', expireTime: '', note: '', cycle: 7, last: '', lastTime: '' };
     expiryData.push(it);
     db.expiryItems = expiryData;
@@ -3598,6 +3607,7 @@
           kind: x.kind === 'server' ? 'server' : 'account',
           name: String(x.name || ''),
           host: String(x.host || ''),
+          region: String(x.region || ''),
           expire: expIsDate(x.expire) ? x.expire : '',
           expireTime: expIsTime(x.expireTime) ? x.expireTime : '',
           note: String(x.note || ''),
