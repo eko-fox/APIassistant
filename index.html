@@ -1417,6 +1417,7 @@
         <th>QQ / 售后群</th>
         <th data-k="invited" class="n">总邀请</th><th data-k="new_invited" class="n">17号后新邀请</th>
         <th data-k="used" class="n">本人消耗</th><th data-k="self_redeemed" class="n">本人兑换</th>
+        <th data-k="balance" class="n">当前余额</th><th data-k="aff_transferred" class="n">邀请收益(已转/未转)</th>
         <th data-k="invitees_paid" class="n">充值的下线</th><th data-k="invitees_paid_quota" class="n">下线兑换</th>
         <th>标记</th>
       </tr></thead>
@@ -1424,7 +1425,7 @@
     </table></div>
     </div>
     <div class="inv-note">
-      数据由服务器每 30 分钟自动更新一次（单位：额度）。「充值的下线」= 他邀请来的人里兑换过兑换码的人数。<br>
+      数据由服务器每 30 分钟自动更新一次（单位：额度）。「充值的下线」= 他邀请来的人里兑换过兑换码的人数；「邀请收益」标明<b>已划转进钱包</b>与<b>未划转待领</b>，方便核对清理。<br>
       可疑/违规判定（与公告及念念风控对齐）：① 邀请 ≥20 人且本人 0 消耗（满20人0消耗）；② 邀请 ≥50 人且本人消耗 &lt;25（满50人消耗&lt;25）；③ 邀请 ≥10 人、本人消耗 &lt;5 且下线 0 充值（可疑）。售后群状态由念念每 30 分钟自动比对（禁言群 / 交流群），处理前请人工核实。<br>
       排行榜不含管理员及「已移出排行」账号，最多显示前 50 名。券档位按 17 号后新邀请计算：15 人 95折 / 25 人 9折 / 50 人 85折。点击表头可排序。
     </div>
@@ -2576,6 +2577,16 @@
       }
       return '<span class="inv-qq">' + qqStr + '</span>';
     };
+    const renderAffCell = r => {
+      if (r.aff_total == null && r.aff_pending == null) return '<span class="inv-qq">—</span>';
+      const tr = Number(r.aff_transferred || 0);
+      const pd = Number(r.aff_pending || 0);
+      if (tr === 0 && pd === 0) return '<span class="inv-qq">0</span>';
+      if (tr > 0) {
+        return '<span class="inv-qq"><b style="color:#d46b08;">已转 ' + fmt(tr) + '</b><small>未转 ' + fmt(pd) + '</small></span>';
+      }
+      return '<span class="inv-qq"><b style="color:#389e0d;">未转 ' + fmt(pd) + '</b><small>已转 0</small></span>';
+    };
     document.getElementById('invBody').innerHTML = rows.map(r => {
       const memo = getInvNote(r.id);
       const memoHtml = (memo && memo.note) ? '<div class="inv-memo">📝 ' + esc(memo.note) + (memo.at ? ' (' + esc(memo.at) + ')' : '') + '</div>' : '';
@@ -2584,12 +2595,13 @@
         + '<td>' + renderGrpCell(r) + '</td>'
         + '<td class="n">' + r.invited + '</td><td class="n">' + fmt(r.new_invited) + '</td>'
         + '<td class="n">' + fmt(r.used) + '</td><td class="n">' + fmt(r.self_redeemed) + '</td>'
+        + '<td class="n">' + (r.balance == null ? '—' : fmt(r.balance)) + '</td><td class="n">' + renderAffCell(r) + '</td>'
         + '<td class="n">' + r.invitees_paid + '</td><td class="n">' + fmt(r.invitees_paid_quota) + '</td>'
         + '<td>' + invMark(r).map(t => '<span class="inv-tag ' + t[0] + '">' + t[1] + '</span>').join('')
         + (r.id !== 1 ? '<button class="inv-act" onclick="openInvNote(' + r.id + ')">' + (memo ? '编辑' : '处理') + '</button>' : '')
         + memoHtml + '</td>'
         + '</tr>';
-    }).join('') || '<tr><td colspan="10" style="text-align:center;color:#bcc3cd;padding:32px;">没有符合条件的用户</td></tr>';
+    }).join('') || '<tr><td colspan="12" style="text-align:center;color:#bcc3cd;padding:32px;">没有符合条件的用户</td></tr>';
     document.getElementById('invSum').textContent = '显示 ' + rows.length + ' / ' + rows0.length + ' 人';
     document.querySelectorAll('#panel-invite th[data-k]').forEach(th => {
       th.textContent = th.textContent.replace(/ [▴▾]$/, '');
