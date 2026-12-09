@@ -2522,9 +2522,21 @@
         .map(t => '<span class="inv-tag ' + t[0] + '">' + t[1] + '</span>').join('');
       const memoHtml = (memo && memo.note) ? '<div class="inv-memo">📝 ' + esc(memo.note) + (memo.at ? ' (' + esc(memo.at) + ')' : '') + '</div>' : '';
       const affSub = (r.aff_total != null || r.aff_pending != null)
-        ? (Number(r.aff_transferred || 0) > 0
-          ? ' · <b style="color:#d46b08;">收益已转 ' + fmt(r.aff_transferred || 0) + '</b> / 未转 ' + fmt(r.aff_pending || 0)
-          : (Number(r.aff_pending || 0) > 0 ? ' · <b style="color:#389e0d;">收益未转 ' + fmt(r.aff_pending || 0) + '</b>（已转 0）' : ''))
+        ? (() => {
+            const tr = Number(r.aff_transferred || 0);
+            const pd = Number(r.aff_pending || 0);
+            const bal = Number(r.balance || 0);
+            if (tr > 0) {
+              const keep = Math.max(0, +(bal - tr).toFixed(2));
+              return ' · <b style="color:#d46b08;">收益已转 ' + fmt(tr) + '</b>'
+                + (pd > 0 ? ' / 未转 ' + fmt(pd) : '')
+                + ' → <b style="color:#cf1322;background:#fff1f0;padding:1px 6px;border-radius:4px;" title="当前余额 ' + fmt(bal) + ' - 已转收益 ' + fmt(tr) + '">清后应留 ' + fmt(keep) + '</b>';
+            }
+            if (pd > 0) {
+              return ' · <b style="color:#389e0d;">未转 ' + fmt(pd) + '（余额不动，仅清待领）</b>';
+            }
+            return '';
+          })()
         : '';
       const balSub = r.balance != null ? ' · 余额 ' + fmt(r.balance) : '';
       return '<div class="rank-row">'
@@ -2588,11 +2600,13 @@
       if (r.aff_total == null && r.aff_pending == null) return '<span class="inv-qq">—</span>';
       const tr = Number(r.aff_transferred || 0);
       const pd = Number(r.aff_pending || 0);
+      const bal = Number(r.balance || 0);
       if (tr === 0 && pd === 0) return '<span class="inv-qq">0</span>';
       if (tr > 0) {
-        return '<span class="inv-qq"><b style="color:#d46b08;">已转 ' + fmt(tr) + '</b><small>未转 ' + fmt(pd) + '</small></span>';
+        const keep = Math.max(0, +(bal - tr).toFixed(2));
+        return '<span class="inv-qq"><b style="color:#cf1322;">应留 ' + fmt(keep) + '</b><small>已转 ' + fmt(tr) + ' · 未转 ' + fmt(pd) + '</small></span>';
       }
-      return '<span class="inv-qq"><b style="color:#389e0d;">未转 ' + fmt(pd) + '</b><small>已转 0</small></span>';
+      return '<span class="inv-qq"><b style="color:#389e0d;">余额不动</b><small>仅清未转 ' + fmt(pd) + '</small></span>';
     };
     document.getElementById('invBody').innerHTML = rows.map(r => {
       const memo = getInvNote(r.id);
