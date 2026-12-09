@@ -2521,6 +2521,12 @@
       const tags = invMark(r).filter(t => t[0] === 'ban' || t[0] === 'sus' || t[0] === 'tier' || t[0] === 'nogrp' || t[0] === 'done')
         .map(t => '<span class="inv-tag ' + t[0] + '">' + t[1] + '</span>').join('');
       const memoHtml = (memo && memo.note) ? '<div class="inv-memo">📝 ' + esc(memo.note) + (memo.at ? ' (' + esc(memo.at) + ')' : '') + '</div>' : '';
+      const affSub = (r.aff_total != null || r.aff_pending != null)
+        ? (Number(r.aff_transferred || 0) > 0
+          ? ' · <b style="color:#d46b08;">收益已转 ' + fmt(r.aff_transferred || 0) + '</b> / 未转 ' + fmt(r.aff_pending || 0)
+          : (Number(r.aff_pending || 0) > 0 ? ' · <b style="color:#389e0d;">收益未转 ' + fmt(r.aff_pending || 0) + '</b>（已转 0）' : ''))
+        : '';
+      const balSub = r.balance != null ? ' · 余额 ' + fmt(r.balance) : '';
       return '<div class="rank-row">'
         + '<div class="rank-no' + (i < 3 ? ' m' : '') + '">' + (i < 3 ? medal[i] : i + 1) + '</div>'
         + '<div class="rank-main">'
@@ -2529,6 +2535,7 @@
         + '<div class="rank-track"><div class="rank-fill" style="width:' + Math.max(3, (r[valKey] || 0) / max * 100) + '%"></div></div>'
         + '<div class="rank-sub">总邀请 ' + r.invited + (r.new_invited !== null && r.new_invited !== undefined ? ' · 新邀请 ' + r.new_invited : '')
         + ' · 充值下线 ' + r.invitees_paid + ' 人 · 本人充值 ' + fmt(r.self_redeemed) + ' · 本人消耗 ' + fmt(r.used)
+        + balSub + affSub
         + (r.qq ? ' · QQ ' + esc(r.qq) : '')
         + (memo && memo.clearNogrp ? ' · 已人工核实进群' : (r.in_group ? ' · 已进群(' + (r.join_time ? fmtJoinDate(r.join_time) : '售后群') + ')' : '')) + '</div>'
         + memoHtml
