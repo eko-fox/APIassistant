@@ -3254,10 +3254,22 @@
     return expFmtDate(target);
   }
 
-  function expNextRefresh(it) {
+  function expRefreshWindow(it) {
     const base = expStamp(it.last, it.lastTime, false);
     if (!base) return null;
-    return new Date(base.getTime() + (Number(it.cycle) || 7) * 86400000);
+    const cycleMs = (Number(it.cycle) || 7) * 86400000;
+    const now = Date.now();
+    if (now < base.getTime()) {
+      return { last: base, next: new Date(base.getTime() + cycleMs), rolled: false };
+    }
+    const steps = Math.floor((now - base.getTime()) / cycleMs);
+    const lastMs = base.getTime() + steps * cycleMs;
+    return { last: new Date(lastMs), next: new Date(lastMs + cycleMs), rolled: steps >= 1 };
+  }
+
+  function expNextRefresh(it) {
+    const win = expRefreshWindow(it);
+    return win ? win.next : null;
   }
 
   function expLabel(d) {
@@ -3273,13 +3285,22 @@
   }
 
   function expRefreshStatus(it) {
-    const next = expNextRefresh(it);
-    if (!next) return { cls: 'none', text: '填「上次刷新」后自动算' };
-    const r = expRemain(next.getTime());
-    const cls = r.past ? 'bad' : (r.days <= 1 ? 'soon' : (r.days <= 3 ? 'warn' : 'ok'));
+    const win = expRefreshWindow(it);
+    if (!win) return { cls: 'none', text: '填「上次刷新」后自动算' };
+    const rNext = expRemain(win.next.getTime());
+    const sinceMs = Date.now() - win.last.getTime();
+    const justRefreshed = win.rolled && sinceMs >= 0 && sinceMs <= 86400000;
+    if (justRefreshed) {
+      const rSince = expRemain(win.last.getTime());
+      return {
+        cls: 'ok',
+        text: '✨ 已自动刷新（' + expLabel(win.last) + '，刚过 ' + rSince.text + '）· 下次刷新：还有 ' + rNext.text + '（' + expLabel(win.next) + '）'
+      };
+    }
+    const cls = rNext.days <= 1 ? 'soon' : (rNext.days <= 3 ? 'warn' : 'ok');
     return {
       cls: cls,
-      text: r.past ? ('已过 ' + r.text + '，该刷新了') : ('还有 ' + r.text + ' 刷新（' + expLabel(next) + '）')
+      text: '上次刷新 ' + expLabel(win.last) + ' · 下次刷新：还有 ' + rNext.text + '（' + expLabel(win.next) + '）'
     };
   }
 
