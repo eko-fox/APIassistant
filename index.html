@@ -1524,6 +1524,7 @@
       <button class="btn-secondary" onclick="loadPrices(true)">刷新</button>
     </div>
     <div id="pcWarn"></div>
+    <div id="pcLinks" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;"></div>
     <div class="inv-view">
       <button class="on" data-pv="all" onclick="setPcView(this)">全部模型（找新渠道）</button>
       <button data-pv="sell" onclick="setPcView(this)">我在卖的</button>
@@ -2195,6 +2196,15 @@
     document.getElementById('pcWarn').innerHTML = bad.length ? '<div class="pc-warn">⚠️ ' + bad.map(s => esc(s.name) + ' 这次没抓到（' +
       esc(s.error || '') + '），显示的是上一次的价格').join('；') + '</div>' : '';
 
+    const linksBox = document.getElementById('pcLinks');
+    if (linksBox) {
+      const linkBtns = ups.filter(s => s.url).map(s =>
+        '<a class="inv-f" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">' +
+        esc(s.name) + ' <span style="opacity:.65;font-size:11px;">↗</span></a>'
+      );
+      linksBox.innerHTML = linkBtns.length ? '<span style="font-size:12px;color:#8e99a4;">上游直达：</span>' + linkBtns.join('') : '';
+    }
+
     // 仅保留 Gemini，过滤掉「防截断」功能版本，并按当前视图（我在卖的 / 全部模型）统计渠道分类
     const basePool = (pcData.models || []).filter(m =>
       m.family === pcFam &&
@@ -2229,7 +2239,9 @@
     }
     let head, rows, cols;
     cols = ups.length + 2;
-    head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '<th>最便宜</th></tr>';
+    head = '<tr><th>模型</th>' + ups.map(s => '<th>' + (s.url
+      ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">' + esc(s.name) + ' <span style="opacity:.5;font-size:11px;">↗</span></a>'
+      : esc(s.name)) + '</th>').join('') + '<th>最便宜</th></tr>';
     rows = list.map(m => {
       const t = pcCompareType(m);
       const bests = ups.map(s => m.prices[s.id] ? pcBestOf(m.prices[s.id], t) : null);
