@@ -2195,9 +2195,11 @@
     document.getElementById('pcWarn').innerHTML = bad.length ? '<div class="pc-warn">⚠️ ' + bad.map(s => esc(s.name) + ' 这次没抓到（' +
       esc(s.error || '') + '），显示的是上一次的价格').join('；') + '</div>' : '';
 
-    // 仅保留 Gemini，并按当前视图（我在卖的 / 全部模型）统计渠道分类
+    // 仅保留 Gemini，过滤掉「防截断」功能版本，并按当前视图（我在卖的 / 全部模型）统计渠道分类
     const basePool = (pcData.models || []).filter(m =>
-      m.family === pcFam && (pcView === 'sell' ? !!m.prices.own : ups.some(s => m.prices[s.id]))
+      m.family === pcFam &&
+      pcGroupOf(m) !== '防截断' &&
+      (pcView === 'sell' ? !!m.prices.own : ups.some(s => m.prices[s.id]))
     );
     const chCounts = {};
     basePool.forEach(m => { const k = pcChKey(m); chCounts[k] = (chCounts[k] || 0) + 1; });
