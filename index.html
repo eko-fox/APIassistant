@@ -1525,8 +1525,8 @@
     </div>
     <div id="pcWarn"></div>
     <div class="inv-view">
-      <button class="on" data-pv="sell" onclick="setPcView(this)">我在卖的</button>
-      <button data-pv="all" onclick="setPcView(this)">全部模型（找新渠道）</button>
+      <button class="on" data-pv="all" onclick="setPcView(this)">全部模型（找新渠道）</button>
+      <button data-pv="sell" onclick="setPcView(this)">我在卖的</button>
     </div>
     <div class="inv-bar">
       <input id="pcQ" placeholder="搜索 Gemini 模型名或渠道" oninput="renderPrices()">
@@ -2102,7 +2102,7 @@
   });
 
   // ---- 上游比价（GitHub Actions 每天抓各家 /api/pricing，存在 APIassistant-status/prices/prices.json）----
-  let pcData = null, pcView = 'sell', pcFam = 'Gemini', pcCh = 'ALL', pcSort = 'channel', pcOpen = {};
+  let pcData = null, pcView = 'all', pcFam = 'Gemini', pcCh = 'ALL', pcSort = 'channel', pcOpen = {};
   function pcMetric(o) { return o.type === 'call' ? o.call : o.in; }
   function pcMoney(n) {
     if (n === 0) return '0';
