@@ -2146,10 +2146,10 @@
       '<span class="pc-g">' + pcLabel(o) + risk + '</span></td>';
   }
   function pcDetail(m, cols) {
-    const parts = (pcData.sources || []).filter(s => m.prices[s.id]).map(s =>
+    const parts = (pcData.sources || []).filter(s => !s.own && m.prices[s.id]).map(s =>
       '<span class="pc-src"><b>' + esc(s.name) + '</b>：' + m.prices[s.id].map(o =>
         pcLabel(o) + ' ' + pcFmt(o) + (pcRisky(s.id, o.group, o) ? '（订阅类）' : '')).join('，') + '</span>');
-    return '<tr class="pc-detail"><td colspan="' + cols + '">' + parts.join('') + '</td></tr>';
+    return '<tr class="pc-detail"><td colspan="' + cols + '">' + (parts.join('') || '<span class="pc-src">暂无上游报价</span>') + '</td></tr>';
   }
   async function loadPrices(force) {
     if (pcData && !force) { renderPrices(); return; }
@@ -2227,17 +2227,15 @@
     }
     let head, rows, cols;
     if (pcView === 'sell') {
-      cols = ups.length + 2;
-      head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '<th>我的售价</th></tr>';
+      cols = ups.length + 1;
+      head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '</tr>';
       rows = list.map(m => {
         const t = pcCompareType(m);
         const bests = ups.map(s => m.prices[s.id] ? pcBestOf(m.prices[s.id], t) : null);
         const cands = bests.filter(o => o && o.type === t);
         const min = cands.length > 1 ? Math.min(...cands.map(pcMetric)) : null;
-        const own = pcBestOf(m.prices.own, t);
         return '<tr class="pc-row" onclick="pcToggle(\'' + m.key.replace(/'/g, "\\'") + '\')"><td>' + pcName(m) + '</td>' +
-          bests.map((o, i) => pcCell(o, min !== null && o && o.type === t && pcMetric(o) === min, ups[i].id)).join('') +
-          '<td class="pc-own">' + pcFmt(own) + '<span class="pc-g">' + pcLabel(own) + (m.prices.own.length > 1 ? ' 等 ' + m.prices.own.length + ' 个' : '') + '</span></td></tr>' +
+          bests.map((o, i) => pcCell(o, min !== null && o && o.type === t && pcMetric(o) === min, ups[i].id)).join('') + '</tr>' +
           (pcOpen[m.key] ? pcDetail(m, cols) : '');
       });
     } else {
