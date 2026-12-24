@@ -1518,7 +1518,7 @@
   <div class="panel" id="panel-prices">
     <div class="page-heading">
       <div>
-        <div class="page-title">上游比价 · Gemini</div>
+        <div class="page-title">上游比价</div>
         <div class="page-desc" id="pcMeta">加载中…</div>
       </div>
       <button class="btn-secondary" onclick="loadPrices(true)">刷新</button>
@@ -1528,13 +1528,14 @@
       <button class="on" data-pv="sell" onclick="setPcView(this)">我在卖的</button>
       <button data-pv="all" onclick="setPcView(this)">全部模型（找新渠道）</button>
     </div>
-    <div class="inv-bar" style="flex-wrap:wrap;">
+    <div class="inv-bar">
       <input id="pcQ" placeholder="搜索 Gemini 模型名或渠道" oninput="renderPrices()">
-      <div id="pcChBar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
+      <button class="inv-f on" data-pf="Gemini" onclick="setPcFam(this)">Gemini</button>
     </div>
+    <div class="inv-bar" id="pcChBar" style="margin-top:-6px;margin-bottom:10px;gap:6px;flex-wrap:wrap;"></div>
     <div class="inv-view" style="margin-bottom:10px;">
-      <button class="on" data-ps="model" onclick="setPcSort(this)">按模型排</button>
-      <button data-ps="channel" onclick="setPcSort(this)">按渠道排</button>
+      <button class="on" data-ps="channel" onclick="setPcSort(this)">按渠道分块</button>
+      <button data-ps="model" onclick="setPcSort(this)">按模型排</button>
     </div>
     <div class="inv-sum" id="pcSum"></div>
     <div class="pc-wrap"><table><thead id="pcHead"></thead><tbody id="pcBody"></tbody></table></div>
@@ -2101,7 +2102,7 @@
   });
 
   // ---- 上游比价（GitHub Actions 每天抓各家 /api/pricing，存在 APIassistant-status/prices/prices.json）----
-  let pcData = null, pcView = 'sell', pcCh = 'ALL', pcSort = 'model', pcOpen = {};
+  let pcData = null, pcView = 'sell', pcFam = 'Gemini', pcCh = 'ALL', pcSort = 'channel', pcOpen = {};
   function pcMetric(o) { return o.type === 'call' ? o.call : o.in; }
   function pcMoney(n) {
     if (n === 0) return '0';
@@ -2170,6 +2171,10 @@
     document.querySelectorAll('[data-pv]').forEach(b => b.classList.remove('on'));
     btn.classList.add('on'); pcView = btn.dataset.pv; renderPrices();
   }
+  function setPcFam(btn) {
+    document.querySelectorAll('[data-pf]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on'); pcFam = btn.dataset.pf; pcCh = 'ALL'; renderPrices();
+  }
   function setPcCh(ch) {
     pcCh = ch; renderPrices();
   }
@@ -2192,7 +2197,7 @@
 
     // 仅保留 Gemini，并按当前视图（我在卖的 / 全部模型）统计渠道分类
     const basePool = (pcData.models || []).filter(m =>
-      m.family === 'Gemini' && (pcView === 'sell' ? !!m.prices.own : ups.some(s => m.prices[s.id]))
+      m.family === pcFam && (pcView === 'sell' ? !!m.prices.own : ups.some(s => m.prices[s.id]))
     );
     const chCounts = {};
     basePool.forEach(m => { const k = pcChKey(m); chCounts[k] = (chCounts[k] || 0) + 1; });
