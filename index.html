@@ -1518,7 +1518,7 @@
   <div class="panel" id="panel-prices">
     <div class="page-heading">
       <div>
-        <div class="page-title">上游比价</div>
+        <div class="page-title">上游比价 · Gemini</div>
         <div class="page-desc" id="pcMeta">加载中…</div>
       </div>
       <button class="btn-secondary" onclick="loadPrices(true)">刷新</button>
@@ -1528,14 +1528,9 @@
       <button class="on" data-pv="sell" onclick="setPcView(this)">我在卖的</button>
       <button data-pv="all" onclick="setPcView(this)">全部模型（找新渠道）</button>
     </div>
-    <div class="inv-bar">
-      <input id="pcQ" placeholder="搜索模型名" oninput="renderPrices()">
-      <button class="inv-f on" data-pf="全部" onclick="setPcFam(this)">全部</button>
-      <button class="inv-f" data-pf="Claude" onclick="setPcFam(this)">Claude</button>
-      <button class="inv-f" data-pf="Gemini" onclick="setPcFam(this)">Gemini</button>
-      <button class="inv-f" data-pf="GPT" onclick="setPcFam(this)">GPT</button>
-      <button class="inv-f" data-pf="DeepSeek" onclick="setPcFam(this)">DeepSeek</button>
-      <button class="inv-f" data-pf="其他" onclick="setPcFam(this)">其他</button>
+    <div class="inv-bar" style="flex-wrap:wrap;">
+      <input id="pcQ" placeholder="搜索 Gemini 模型名或渠道" oninput="renderPrices()">
+      <div id="pcChBar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
     </div>
     <div class="inv-view" style="margin-bottom:10px;">
       <button class="on" data-ps="model" onclick="setPcSort(this)">按模型排</button>
@@ -2106,7 +2101,7 @@
   });
 
   // ---- 上游比价（GitHub Actions 每天抓各家 /api/pricing，存在 APIassistant-status/prices/prices.json）----
-  let pcData = null, pcView = 'sell', pcFam = '全部', pcSort = 'model', pcOpen = {};
+  let pcData = null, pcView = 'sell', pcCh = 'ALL', pcSort = 'model', pcOpen = {};
   function pcMetric(o) { return o.type === 'call' ? o.call : o.in; }
   function pcMoney(n) {
     if (n === 0) return '0';
@@ -2175,26 +2170,50 @@
     document.querySelectorAll('[data-pv]').forEach(b => b.classList.remove('on'));
     btn.classList.add('on'); pcView = btn.dataset.pv; renderPrices();
   }
-  function setPcFam(btn) {
-    document.querySelectorAll('[data-pf]').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on'); pcFam = btn.dataset.pf; renderPrices();
+  function setPcCh(ch) {
+    pcCh = ch; renderPrices();
   }
   function setPcSort(btn) {
     document.querySelectorAll('[data-ps]').forEach(b => b.classList.remove('on'));
     btn.classList.add('on'); pcSort = btn.dataset.ps; renderPrices();
   }
   function pcGroupOf(m) { return m.channel_group || m.channel || ''; }
+  function pcChKey(m) { return pcGroupOf(m) || '__none__'; }
+  function pcChLabel(k) { return k === '__none__' ? '无标签' : k.toUpperCase(); }
   function pcToggle(key) { pcOpen[key] = !pcOpen[key]; renderPrices(); }
   function renderPrices() {
     if (!pcData) return;
     const ups = pcUpstreams();
     document.getElementById('pcMeta').textContent = '更新于 ' + new Date(pcData.generated_at * 1000).toLocaleString('zh-CN') +
-      ' · 对比 ' + ups.map(s => s.name).join('、');
+      ' · 仅看 Gemini · 对比 ' + ups.map(s => s.name).join('、');
     const bad = (pcData.sources || []).filter(s => !s.ok);
     document.getElementById('pcWarn').innerHTML = bad.length ? '<div class="pc-warn">⚠️ ' + bad.map(s => esc(s.name) + ' 这次没抓到（' +
       esc(s.error || '') + '），显示的是上一次的价格').join('；') + '</div>' : '';
+
+    // 仅保留 Gemini，并按当前视图（我在卖的 / 全部模型）统计渠道分类
+    const basePool = (pcData.models || []).filter(m =>
+      m.family === 'Gemini' && (pcView === 'sell' ? !!m.prices.own : ups.some(s => m.prices[s.id]))
+    );
+    const chCounts = {};
+    basePool.forEach(m => { const k = pcChKey(m); chCounts[k] = (chCounts[k] || 0) + 1; });
+    const chKeys = Object.keys(chCounts).sort((a, b) => {
+      if (a === '__none__') return 1;
+      if (b === '__none__') return -1;
+      return chCounts[b] - chCounts[a] || a.localeCompare(b);
+    });
+    if (pcCh !== 'ALL' && !chCounts[pcCh]) pcCh = 'ALL';
+    const chBar = document.getElementById('pcChBar');
+    if (chBar) {
+      chBar.innerHTML = '<button class="inv-f' + (pcCh === 'ALL' ? ' on' : '') + '" onclick="setPcCh(\'ALL\')">全部渠道 (' + basePool.length + ')</button>' +
+        chKeys.map(k => '<button class="inv-f' + (pcCh === k ? ' on' : '') + '" onclick="setPcCh(\'' + k.replace(/'/g, "\\'") + '\')">' +
+          esc(pcChLabel(k)) + ' (' + chCounts[k] + ')</button>').join('');
+    }
+
     const q = document.getElementById('pcQ').value.trim().toLowerCase();
-    let list = (pcData.models || []).filter(m => (pcFam === '全部' || m.family === pcFam) && (!q || m.key.includes(q)));
+    let list = basePool.filter(m =>
+      (pcCh === 'ALL' || pcChKey(m) === pcCh) &&
+      (!q || m.key.toLowerCase().includes(q) || (m.channel || '').toLowerCase().includes(q))
+    );
     if (pcSort === 'channel') {
       list = list.slice().sort((a, b) => {
         const ga = pcGroupOf(a) || '\uffff', gb = pcGroupOf(b) || '\uffff';
@@ -2203,7 +2222,6 @@
     }
     let head, rows, cols;
     if (pcView === 'sell') {
-      list = list.filter(m => m.prices.own);
       cols = ups.length + 2;
       head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '<th>我的售价</th></tr>';
       rows = list.map(m => {
@@ -2218,7 +2236,6 @@
           (pcOpen[m.key] ? pcDetail(m, cols) : '');
       });
     } else {
-      list = list.filter(m => ups.some(s => m.prices[s.id]));
       cols = 5;
       head = '<tr><th>模型</th><th>最便宜</th><th>哪家 · 分组</th><th>第二便宜</th><th>几家有</th></tr>';
       rows = list.map(m => {
