@@ -2116,7 +2116,9 @@
   }
   function pcName(m) {
     const ch = m.channel ? '<span class="pc-ch">' + esc(m.channel.toUpperCase()) + '</span>' : '';
-    return ch + '<span class="pc-name">' + esc(m.name || m.key) + '</span>';
+    const extra = (m.raw_channels || []).filter(x => x && x !== m.channel)
+      .map(x => '<span class="pc-ch">' + esc(x.toUpperCase()) + '</span>').join('');
+    return ch + extra + '<span class="pc-name">' + esc(m.name || m.key) + '</span>';
   }
   function pcLabel(o) { return esc(o.group) + (o.tag ? ' ' + esc(o.tag) : ''); }
   function pcRisky(srcId, group, o) {
@@ -2185,7 +2187,11 @@
   }
   function pcGroupOf(m) { return m.channel_group || m.channel || ''; }
   function pcChKey(m) { return pcGroupOf(m) || '__none__'; }
-  function pcChLabel(k) { return k === '__none__' ? '无标签' : k.toUpperCase(); }
+  function pcChLabel(k) {
+    if (k === '__none__') return '无标签';
+    if (k === 'ver逆') return 'VER逆 / EP';
+    return k.toUpperCase();
+  }
   function pcToggle(key) { pcOpen[key] = !pcOpen[key]; renderPrices(); }
   function renderPrices() {
     if (!pcData) return;
