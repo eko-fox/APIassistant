@@ -2228,36 +2228,26 @@
       });
     }
     let head, rows, cols;
-    if (pcView === 'sell') {
-      cols = ups.length + 1;
-      head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '</tr>';
-      rows = list.map(m => {
-        const t = pcCompareType(m);
-        const bests = ups.map(s => m.prices[s.id] ? pcBestOf(m.prices[s.id], t) : null);
-        const cands = bests.filter(o => o && o.type === t);
-        const min = cands.length > 1 ? Math.min(...cands.map(pcMetric)) : null;
-        return '<tr class="pc-row" onclick="pcToggle(\'' + m.key.replace(/'/g, "\\'") + '\')"><td>' + pcName(m) + '</td>' +
-          bests.map((o, i) => pcCell(o, min !== null && o && o.type === t && pcMetric(o) === min, ups[i].id)).join('') + '</tr>' +
-          (pcOpen[m.key] ? pcDetail(m, cols) : '');
-      });
-    } else {
-      cols = 5;
-      head = '<tr><th>模型</th><th>最便宜</th><th>哪家 · 分组</th><th>第二便宜</th><th>几家有</th></tr>';
-      rows = list.map(m => {
-        const t = pcCompareType(m);
-        const offers = [];
-        ups.forEach(s => (m.prices[s.id] || []).filter(o => o.type === t).forEach(o => offers.push({ s, o })));
-        offers.sort((a, b) => pcMetric(a.o) - pcMetric(b.o));
-        const first = offers[0], second = offers.find(x => first && x.s.id !== first.s.id);
-        const tags = (m.prices.own ? '<span class="pc-tag sell">在卖</span>' : '') + (pcIsNew(m) ? '<span class="pc-tag new">新</span>' : '');
-        const n = ups.filter(s => m.prices[s.id]).length;
-        return '<tr class="pc-row" onclick="pcToggle(\'' + m.key.replace(/'/g, "\\'") + '\')"><td>' + pcName(m) + '' + tags + '</td>' +
-          (first ? '<td><span class="pc-best">' + pcFmt(first.o) + '</span></td><td>' + esc(first.s.name) + '<span class="pc-g">' + pcLabel(first.o) +
-            (pcRisky(first.s.id, first.o.group, first.o) ? '<span class="pc-tag risk">订阅类</span>' : '') + '</span></td>' : '<td class="pc-na">—</td><td class="pc-na">—</td>') +
-          (second ? '<td>' + pcFmt(second.o) + '<span class="pc-g">' + esc(second.s.name) + ' · ' + pcLabel(second.o) + '</span></td>' : '<td class="pc-na">—</td>') +
-          '<td>' + n + '</td></tr>' + (pcOpen[m.key] ? pcDetail(m, cols) : '');
-      });
-    }
+    cols = ups.length + 2;
+    head = '<tr><th>模型</th>' + ups.map(s => '<th>' + esc(s.name) + '</th>').join('') + '<th>最便宜</th></tr>';
+    rows = list.map(m => {
+      const t = pcCompareType(m);
+      const bests = ups.map(s => m.prices[s.id] ? pcBestOf(m.prices[s.id], t) : null);
+      const cands = [];
+      bests.forEach((o, i) => { if (o && o.type === t) cands.push({ s: ups[i], o }); });
+      cands.sort((a, b) => pcMetric(a.o) - pcMetric(b.o));
+      const minVal = cands.length ? pcMetric(cands[0].o) : null;
+      const winners = cands.filter(x => pcMetric(x.o) === minVal);
+      const tags = (pcView === 'all' && m.prices.own ? '<span class="pc-tag sell">在卖</span>' : '') +
+        (pcView === 'all' && pcIsNew(m) ? '<span class="pc-tag new">新</span>' : '');
+      const bestCell = winners.length
+        ? '<td><span class="pc-best">' + esc(winners.map(w => w.s.name).join(' / ')) + '</span><span class="pc-g">' + pcFmt(winners[0].o) + '</span></td>'
+        : '<td class="pc-na">—</td>';
+      return '<tr class="pc-row" onclick="pcToggle(\'' + m.key.replace(/'/g, "\\'") + '\')"><td>' + pcName(m) + tags + '</td>' +
+        bests.map((o, i) => pcCell(o, minVal !== null && o && o.type === t && pcMetric(o) === minVal, ups[i].id)).join('') +
+        bestCell + '</tr>' +
+        (pcOpen[m.key] ? pcDetail(m, cols) : '');
+    });
     if (pcSort === 'channel') {
       let last = null;
       rows = rows.map((r, i) => {
