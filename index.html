@@ -1530,8 +1530,9 @@
       <button data-pv="sell" onclick="setPcView(this)">我在卖的</button>
     </div>
     <div class="inv-bar">
-      <input id="pcQ" placeholder="搜索 Gemini 模型名或渠道" oninput="renderPrices()">
+      <input id="pcQ" placeholder="搜索模型名或渠道" oninput="renderPrices()">
       <button class="inv-f on" data-pf="Gemini" onclick="setPcFam(this)">Gemini</button>
+      <button class="inv-f" data-pf="Claude" onclick="setPcFam(this)">Claude</button>
     </div>
     <div class="inv-bar" id="pcChBar" style="margin-top:-6px;margin-bottom:10px;gap:6px;flex-wrap:wrap;"></div>
     <div class="inv-view" style="margin-bottom:10px;">
@@ -2197,7 +2198,7 @@
     if (!pcData) return;
     const ups = pcUpstreams();
     document.getElementById('pcMeta').textContent = '更新于 ' + new Date(pcData.generated_at * 1000).toLocaleString('zh-CN') +
-      ' · 仅看 Gemini · 对比 ' + ups.map(s => s.name).join('、');
+      ' · 当前 ' + pcFam + ' · 对比 ' + ups.map(s => s.name).join('、');
     const bad = (pcData.sources || []).filter(s => !s.ok);
     document.getElementById('pcWarn').innerHTML = bad.length ? '<div class="pc-warn">⚠️ ' + bad.map(s => esc(s.name) + ' 这次没抓到（' +
       esc(s.error || '') + '），显示的是上一次的价格').join('；') + '</div>' : '';
