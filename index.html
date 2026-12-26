@@ -1641,6 +1641,362 @@
     body[data-theme="grimoire"] .page-title::after { display: none; }
   }
 
+  /* ----- 主题 4：📒 奶油贴纸手账 (pop · 悬浮贴纸坞 + 小黑小白汪手账插画 + 2px黑边波普按压风) ----- */
+  body[data-theme="pop"] {
+    font-family: "YouYuan", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    color: #1e1e24;
+    background-color: #fdf8ec;
+    background-image:
+      radial-gradient(#d7cab3 1.35px, transparent 1.35px),
+      radial-gradient(#e7dcc8 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: 0 0, 11px 11px;
+    background-attachment: fixed;
+  }
+
+  /* 悬浮圆角贴纸导航坞 */
+  body[data-theme="pop"] .navbar {
+    max-width: 1220px; margin: 14px auto 0; height: auto; min-height: 66px;
+    padding: 10px 20px; flex-wrap: wrap; gap: 8px;
+    background: #fffef9;
+    border: 2.5px solid #1e1e24;
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 #1e1e24;
+    top: 12px;
+  }
+  body[data-theme="pop"] .brand { margin-right: 16px; }
+  body[data-theme="pop"] .brand-icon {
+    background: #ff946b; color: #1e1e24; font-weight: 900;
+    border: 2px solid #1e1e24; border-radius: 12px;
+    box-shadow: 2px 2px 0 #1e1e24;
+    transform: rotate(-5deg);
+    transition: transform .2s;
+  }
+  body[data-theme="pop"] .brand:hover .brand-icon { transform: rotate(4deg) scale(1.06); }
+  body[data-theme="pop"] .brand-name { color: #1e1e24; font-weight: 900; letter-spacing: .5px; }
+  body[data-theme="pop"] .brand-sub { color: #7a6f63; font-weight: 600; }
+
+  body[data-theme="pop"] .nav-tabs { flex-wrap: wrap; gap: 6px; }
+  body[data-theme="pop"] .nav-tab {
+    border-radius: 999px; padding: 7px 14px; font-weight: 700; color: #3d3832;
+    border: 2px solid transparent; transition: transform .12s, box-shadow .12s, background .15s;
+  }
+  body[data-theme="pop"] .nav-tab:hover {
+    background: #fff3c4; border-color: #1e1e24; color: #1e1e24;
+    transform: translate(-1px, -1px); box-shadow: 2px 2px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .nav-tab:active {
+    transform: translate(1px, 1px); box-shadow: 0 0 0 #1e1e24;
+  }
+  body[data-theme="pop"] .nav-tab.active {
+    background: #84e3c4; color: #1e1e24;
+    border: 2px solid #1e1e24;
+    box-shadow: 3px 3px 0 #1e1e24;
+    transform: translate(-1px, -1px);
+  }
+  body[data-theme="pop"] .nav-badge {
+    border: 1.5px solid #1e1e24; border-radius: 999px; font-weight: 800;
+  }
+  body[data-theme="pop"] .nav-badge.orange { background: #ffd166 !important; color: #1e1e24 !important; }
+  body[data-theme="pop"] .nav-badge.purple { background: #ffc2d4 !important; color: #1e1e24 !important; }
+  body[data-theme="pop"] #logCount { background: #b8f2e6 !important; color: #1e1e24 !important; }
+
+  body[data-theme="pop"] .op-chip {
+    background: #fff3c4; border: 2px solid #1e1e24; color: #1e1e24; font-weight: 700;
+    box-shadow: 2px 2px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .op-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1e1e24; color: #1e1e24; border-color: #1e1e24; }
+  body[data-theme="pop"] .op-chip.unset { background: #ffd6a5; color: #1e1e24; border-color: #1e1e24; }
+  body[data-theme="pop"] .theme-switcher {
+    background: #f5ebd6; border: 2px solid #1e1e24; border-radius: 14px; padding: 3px;
+    box-shadow: 2px 2px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .theme-switcher button { border-radius: 9px; opacity: .7; }
+  body[data-theme="pop"] .theme-switcher button:hover,
+  body[data-theme="pop"] .theme-switcher button.on {
+    opacity: 1; background: #ff946b; border: 1.5px solid #1e1e24; box-shadow: 1px 1px 0 #1e1e24;
+  }
+
+  /* 手账主区 + 小黑小白汪专属贴纸顶卡（带薄荷和纸胶带） */
+  body[data-theme="pop"] .main {
+    max-width: 1120px; padding: 26px 24px 56px; position: relative;
+  }
+  body[data-theme="pop"] .main::before {
+    content: "";
+    display: block; height: 138px; margin-bottom: 24px;
+    background:
+      url('./assets/pop-sticker.webp') center center / contain no-repeat,
+      repeating-linear-gradient(-45deg, #fffdf7 0 10px, #fbf4e4 10px 20px);
+    border: 2.5px solid #1e1e24;
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 #1e1e24;
+  }
+
+  /* 马克笔荧光划线标题 */
+  body[data-theme="pop"] .page-heading {
+    margin-bottom: 22px; align-items: center;
+  }
+  body[data-theme="pop"] .page-title {
+    display: inline-block; color: #1e1e24; font-size: 25px; font-weight: 900;
+    background: linear-gradient(transparent 58%, #ffe07d 58% 92%, transparent 92%);
+    padding: 0 6px 2px 2px;
+  }
+  body[data-theme="pop"] .page-title::before {
+    content: "🐾 "; font-size: 20px;
+  }
+  body[data-theme="pop"] .page-desc {
+    color: #6f6559; font-weight: 600; margin-top: 4px;
+  }
+
+  /* 硬边波普贴纸卡片体系 */
+  body[data-theme="pop"] .card,
+  body[data-theme="pop"] .sv2-card,
+  body[data-theme="pop"] .inv-card,
+  body[data-theme="pop"] .topup-summary,
+  body[data-theme="pop"] .summary,
+  body[data-theme="pop"] .empty-hint,
+  body[data-theme="pop"] .token-setup,
+  body[data-theme="pop"] .member-card,
+  body[data-theme="pop"] .refund-stat,
+  body[data-theme="pop"] .refund-reply,
+  body[data-theme="pop"] .refund-user {
+    background: #fffef9;
+    border: 2px solid #1e1e24;
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 #1e1e24;
+    color: #1e1e24;
+  }
+  body[data-theme="pop"] .refund-hero {
+    background: #fff7df;
+    border: 2px solid #1e1e24; border-radius: 20px;
+    box-shadow: 4px 4px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .refund-activity {
+    background: #ffe8cc; border: 2px dashed #1e1e24; border-radius: 12px; color: #5c320e; font-weight: 600;
+  }
+  body[data-theme="pop"] .refund-stat.final {
+    background: #ffd6e0; border: 2px solid #1e1e24;
+  }
+  body[data-theme="pop"] .refund-stat.final b { color: #c9184a; }
+  body[data-theme="pop"] .refund-user:hover,
+  body[data-theme="pop"] .refund-user.on {
+    background: #caffbf; border-color: #1e1e24; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .sv2-card::after {
+    background: #ffe5a3; opacity: .45;
+  }
+  body[data-theme="pop"] .sv2-card:hover {
+    transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .member-card.soon { background: #fff3bf; border-color: #1e1e24; }
+  body[data-theme="pop"] .member-card.expired { background: #ffd6d6; border-color: #1e1e24; }
+
+  /* 实体玩具按键“咔哒”物理按压回弹 */
+  body[data-theme="pop"] .btn-primary,
+  body[data-theme="pop"] .btn-renew {
+    background: #ff946b; color: #1e1e24; font-weight: 800;
+    border: 2px solid #1e1e24; border-radius: 12px;
+    box-shadow: 3px 3px 0 #1e1e24;
+    transition: transform .1s, box-shadow .1s, background .15s;
+  }
+  body[data-theme="pop"] .btn-primary:hover,
+  body[data-theme="pop"] .btn-renew:hover {
+    background: #ffa582; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .btn-primary:active,
+  body[data-theme="pop"] .btn-renew:active {
+    transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1e1e24;
+  }
+
+  body[data-theme="pop"] .btn-secondary,
+  body[data-theme="pop"] .inv-f,
+  body[data-theme="pop"] .inv-act,
+  body[data-theme="pop"] .btn-disable,
+  body[data-theme="pop"] .key-tool-link {
+    background: #fffef9; color: #1e1e24; font-weight: 700;
+    border: 2px solid #1e1e24; border-radius: 12px;
+    box-shadow: 2.5px 2.5px 0 #1e1e24;
+    transition: transform .1s, box-shadow .1s, background .15s;
+  }
+  body[data-theme="pop"] .btn-secondary:hover,
+  body[data-theme="pop"] .inv-f:hover,
+  body[data-theme="pop"] .inv-act:hover,
+  body[data-theme="pop"] .btn-disable:hover,
+  body[data-theme="pop"] .key-tool-link:hover {
+    background: #fff3c4; color: #1e1e24; border-color: #1e1e24;
+    transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .btn-secondary:active,
+  body[data-theme="pop"] .inv-f:active,
+  body[data-theme="pop"] .inv-act:active,
+  body[data-theme="pop"] .btn-disable:active,
+  body[data-theme="pop"] .key-tool-link:active {
+    transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .inv-f.on {
+    background: #84e3c4; color: #1e1e24; border-color: #1e1e24;
+    box-shadow: 3px 3px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .inv-view,
+  body[data-theme="pop"] .exp-tab-group {
+    background: #f5ebd6; border: 2px solid #1e1e24; border-radius: 14px; padding: 4px;
+    box-shadow: 3px 3px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .inv-view button,
+  body[data-theme="pop"] .exp-tab-btn {
+    border-radius: 10px; font-weight: 800; color: #544b41;
+  }
+  body[data-theme="pop"] .inv-view button.on,
+  body[data-theme="pop"] .exp-tab-btn.on {
+    background: #ffd166; color: #1e1e24; border: 1.5px solid #1e1e24; box-shadow: 2px 2px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .exp-tab-btn .cnt { background: #fffef9; color: #1e1e24; border: 1px solid #1e1e24; }
+  body[data-theme="pop"] .exp-tab-btn.on .cnt { background: #1e1e24; color: #fff; }
+  body[data-theme="pop"] .btn-add {
+    background: #fffef9; border: 2.5px dashed #1e1e24; color: #1e1e24; border-radius: 16px;
+  }
+  body[data-theme="pop"] .btn-add:hover { background: #fff3c4; }
+  body[data-theme="pop"] .edit-form {
+    background: #fff7df; border: 2px solid #1e1e24; border-radius: 14px; box-shadow: 3px 3px 0 #1e1e24;
+  }
+
+  /* 手账输入框 */
+  body[data-theme="pop"] .field label,
+  body[data-theme="pop"] .month-row label,
+  body[data-theme="pop"] .refund-controls label { color: #574e44 !important; font-weight: 800; }
+  body[data-theme="pop"] .field input,
+  body[data-theme="pop"] .field select,
+  body[data-theme="pop"] .inv-bar input,
+  body[data-theme="pop"] .inv-bar select,
+  body[data-theme="pop"] #logType,
+  body[data-theme="pop"] #opNameInput,
+  body[data-theme="pop"] .refund-search input,
+  body[data-theme="pop"] .refund-controls input,
+  body[data-theme="pop"] .refund-orders input,
+  body[data-theme="pop"] .refund-orders select,
+  body[data-theme="pop"] .inv-modal input[type=text],
+  body[data-theme="pop"] .token-setup input,
+  body[data-theme="pop"] input[type="search"],
+  body[data-theme="pop"] input[type="number"],
+  body[data-theme="pop"] input[type="date"],
+  body[data-theme="pop"] input[type="time"] {
+    background: #ffffff !important;
+    border: 2px solid #1e1e24 !important;
+    border-radius: 11px !important;
+    color: #1e1e24 !important;
+    font-weight: 600;
+  }
+  body[data-theme="pop"] input:focus,
+  body[data-theme="pop"] select:focus {
+    background: #fffdf0 !important;
+    box-shadow: 3px 3px 0 #84e3c4 !important;
+  }
+
+  /* 手账表格与彩色贴纸标签 */
+  body[data-theme="pop"] .inv-wrap,
+  body[data-theme="pop"] .pc-wrap,
+  body[data-theme="pop"] .log-wrap,
+  body[data-theme="pop"] .refund-orders,
+  body[data-theme="pop"] .data-table {
+    background: #fffef9; border: 2px solid #1e1e24; border-radius: 18px;
+    box-shadow: 5px 5px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .inv-wrap th,
+  body[data-theme="pop"] .pc-wrap th,
+  body[data-theme="pop"] .data-table th,
+  body[data-theme="pop"] .refund-orders th,
+  body[data-theme="pop"] .province-speed-table th,
+  body[data-theme="pop"] .speed-history th {
+    background: #ffefc2; color: #1e1e24; font-weight: 800; border-bottom: 2px solid #1e1e24;
+  }
+  body[data-theme="pop"] .inv-wrap td,
+  body[data-theme="pop"] .pc-wrap td,
+  body[data-theme="pop"] .data-table td,
+  body[data-theme="pop"] .refund-orders td,
+  body[data-theme="pop"] .province-speed-table td,
+  body[data-theme="pop"] .speed-history td {
+    border-color: #e6dcc8; color: #1e1e24;
+  }
+  body[data-theme="pop"] .pc-wrap tr.pc-row:hover td,
+  body[data-theme="pop"] .inv-wrap tbody tr:hover td,
+  body[data-theme="pop"] .log-wrap tbody tr:hover td {
+    background: #fff8dc;
+  }
+  body[data-theme="pop"] .pc-grp td {
+    background: #d8f8eb; color: #1e1e24; font-weight: 900;
+    border-top: 2px solid #1e1e24; border-bottom: 1.5px solid #1e1e24;
+  }
+  body[data-theme="pop"] .pc-detail td { background: #fbf4e4; color: #3d3832; }
+  body[data-theme="pop"] .pc-ch {
+    background: #ffd6a5; color: #1e1e24; border: 1.5px solid #1e1e24; border-radius: 999px; padding: 1px 8px;
+  }
+  body[data-theme="pop"] .pc-best {
+    background: #9bf6d0; color: #0f3d28; border: 1.5px solid #1e1e24; border-radius: 8px; font-weight: 800;
+  }
+
+  body[data-theme="pop"] .stat-chip,
+  body[data-theme="pop"] .member-status,
+  body[data-theme="pop"] .sv2-pill,
+  body[data-theme="pop"] .inv-tag,
+  body[data-theme="pop"] .pc-tag,
+  body[data-theme="pop"] .person-tag,
+  body[data-theme="pop"] .log-act,
+  body[data-theme="pop"] .log-who,
+  body[data-theme="pop"] .refund-store,
+  body[data-theme="pop"] .exp-kind,
+  body[data-theme="pop"] .exp-region {
+    border: 1.5px solid #1e1e24; border-radius: 999px; font-weight: 800;
+  }
+  body[data-theme="pop"] .stat-chip.total, body[data-theme="pop"] .log-who { background: #fff3c4; color: #1e1e24; }
+  body[data-theme="pop"] .stat-chip.ok, body[data-theme="pop"] .member-status.active, body[data-theme="pop"] .sv2-pill.ok, body[data-theme="pop"] .inv-tag.good, body[data-theme="pop"] .log-act.add {
+    background: #a8f5d4; color: #0d3b26;
+  }
+  body[data-theme="pop"] .stat-chip.warn, body[data-theme="pop"] .member-status.soon, body[data-theme="pop"] .sv2-pill.warn, body[data-theme="pop"] .inv-tag.tier, body[data-theme="pop"] .log-act.clear {
+    background: #ffd166; color: #4a2c00;
+  }
+  body[data-theme="pop"] .stat-chip.bad, body[data-theme="pop"] .member-status.expired, body[data-theme="pop"] .sv2-pill.bad, body[data-theme="pop"] .inv-tag.sus, body[data-theme="pop"] .inv-tag.nogrp, body[data-theme="pop"] .log-act.del {
+    background: #ffadad; color: #5c0b16;
+  }
+  body[data-theme="pop"] .sv2-banner { border: 2px solid #1e1e24; border-radius: 14px; box-shadow: 3px 3px 0 #1e1e24; font-weight: 700; }
+  body[data-theme="pop"] .rank-track, body[data-theme="pop"] .sv2-track {
+    background: #f2e8d5; border: 1.5px solid #1e1e24; height: 10px; border-radius: 999px;
+  }
+  body[data-theme="pop"] .rank-fill { background: linear-gradient(90deg, #ff946b, #ffd166); }
+  body[data-theme="pop"] .rank-val, body[data-theme="pop"] .speed-value { color: #e85d35; }
+  body[data-theme="pop"] .sv2-mini div, body[data-theme="pop"] .sv2-note, body[data-theme="pop"] .sv2-ct span, body[data-theme="pop"] .sv2-spark, body[data-theme="pop"] .province-speed-note {
+    background: #fbf3e2; border: 1.5px solid #1e1e24; border-radius: 12px; color: #1e1e24;
+  }
+
+  body[data-theme="pop"] .inv-modal {
+    background: #fffef9; border: 2.5px solid #1e1e24; border-radius: 22px;
+    box-shadow: 8px 8px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .inv-presets button {
+    background: #fff3c4; border: 1.5px solid #1e1e24; color: #1e1e24; font-weight: 700;
+  }
+  body[data-theme="pop"] .inv-presets button:hover { background: #84e3c4; border-color: #1e1e24; color: #1e1e24; }
+
+  /* 服务器档案手账化 */
+  body[data-theme="pop"] .md-body .sv-hero { background: #fff3c4; border: 2px solid #1e1e24; border-radius: 18px; box-shadow: 4px 4px 0 #1e1e24; }
+  body[data-theme="pop"] .md-body .sv-node,
+  body[data-theme="pop"] .md-body .sv-card,
+  body[data-theme="pop"] .md-body details,
+  body[data-theme="pop"] .md-body .sv-dict > div,
+  body[data-theme="pop"] .md-body .sv-rules li {
+    background: #ffffff; border: 2px solid #1e1e24; border-radius: 14px; box-shadow: 3px 3px 0 #1e1e24;
+  }
+  body[data-theme="pop"] .md-body .sv-card.app .hd { background: #84e3c4; color: #1e1e24; border-bottom: 2px solid #1e1e24; }
+  body[data-theme="pop"] .md-body .sv-card.db .hd { background: #ff946b; color: #1e1e24; border-bottom: 2px solid #1e1e24; }
+  body[data-theme="pop"] .md-body code, body[data-theme="pop"] .md-body .copy, body[data-theme="pop"] .md-body .secret, body[data-theme="pop"] .md-body .sv-chip {
+    background: #fff3c4; border: 1.5px solid #1e1e24; border-radius: 8px; color: #1e1e24;
+  }
+
+  @media (max-width: 760px) {
+    body[data-theme="pop"] .navbar { margin: 8px 10px 0; padding: 8px 12px; border-radius: 16px; }
+    body[data-theme="pop"] .nav-tabs { flex-wrap: nowrap; overflow-x: auto; }
+    body[data-theme="pop"] .main::before { height: 96px; margin-bottom: 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1673,6 +2029,7 @@
     <button type="button" data-theme-btn="light" onclick="setTheme('light')" title="日常纯净" aria-label="日常纯净">◻️</button>
     <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" title="午夜指挥舱（夜间）" aria-label="午夜指挥舱">🌙</button>
     <button type="button" data-theme-btn="grimoire" onclick="setTheme('grimoire')" title="魔法古籍馆" aria-label="魔法古籍馆">📜</button>
+    <button type="button" data-theme-btn="pop" onclick="setTheme('pop')" title="奶油贴纸手账" aria-label="奶油贴纸手账">📒</button>
   </div>
 </nav>
 
@@ -2144,7 +2501,7 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
   // ---- 主题 ----
-  const VALID_THEMES = ['light', 'dark', 'grimoire'];
+  const VALID_THEMES = ['light', 'dark', 'grimoire', 'pop'];
   const THEME_KEY = 'apiassistant-theme';
   function setTheme(theme) {
     const t = VALID_THEMES.includes(theme) ? theme : 'light';
@@ -2167,7 +2524,7 @@
     if (reduceMotion) return;
     const theme = document.body.dataset.theme;
     if (theme === 'light') return; // 日常纯净保持干爽不打扰
-    const hueMap = { dark: 205, grimoire: 38 };
+    const hueMap = { dark: 205, grimoire: 38, pop: 18 };
     for (let i = 0; i < 6; i++) {
       const el = document.createElement('i');
       const a = Math.PI * 2 * i / 6, d = 20 + Math.random() * 24;
