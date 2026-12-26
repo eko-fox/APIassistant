@@ -483,125 +483,126 @@
     body[data-theme="light"] .main { padding-top:22px; }
   }
 
-  /* ----- 主题 2：🌙 午夜指挥舱 (dark · 悬浮左侧舱 + 毛玻璃霓虹仪表风) ----- */
+  /* ----- 主题 2：🌙 星夜值班窗台 (dark · 悬浮星月侧舱 + 小黑小白熬夜陪班插画 + 丝绒星云紫金风) ----- */
   body[data-theme="dark"] {
-    background-color: #060a14;
+    background-color: #090b1a;
     background-image:
-      radial-gradient(ellipse 680px 460px at 14% 8%, rgba(88, 108, 255, 0.16), transparent 65%),
-      radial-gradient(ellipse 600px 440px at 88% 90%, rgba(34, 211, 238, 0.10), transparent 65%),
-      linear-gradient(rgba(120, 150, 220, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(120, 150, 220, 0.035) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(253, 224, 71, 0.45), transparent),
+      radial-gradient(1px 1px at 62% 14%, rgba(255, 255, 255, 0.4), transparent),
+      radial-gradient(1.5px 1.5px at 82% 38%, rgba(216, 180, 254, 0.45), transparent),
+      radial-gradient(1px 1px at 35% 74%, rgba(253, 224, 71, 0.35), transparent),
+      radial-gradient(ellipse 760px 500px at 18% 8%, rgba(139, 92, 246, 0.22), transparent 66%),
+      radial-gradient(ellipse 680px 480px at 86% 88%, rgba(245, 158, 11, 0.10), transparent 66%),
+      radial-gradient(ellipse 620px 440px at 55% 45%, rgba(79, 70, 229, 0.12), transparent 70%);
     background-attachment: fixed;
-    color: #dbe6f8;
+    color: #e6e4f6;
   }
-  /* 左侧悬浮指挥舱导航 */
+  body[data-theme="dark"] .fx-drift {
+    color: #fde047; opacity: .62; text-shadow: 0 0 10px rgba(253, 224, 71, 0.75);
+  }
+  /* 左侧悬浮星月琉璃舱 */
   body[data-theme="dark"] .navbar {
-    position: fixed; left: 14px; top: 14px; bottom: 14px; width: 222px; height: auto; z-index: 100;
-    flex-direction: column; align-items: stretch; padding: 20px 12px 14px;
-    border-radius: 20px; border: 1px solid rgba(108, 142, 225, 0.24);
-    background: linear-gradient(180deg, rgba(15, 23, 44, 0.88) 0%, rgba(10, 16, 32, 0.92) 100%);
+    position: fixed; left: 16px; top: 16px; bottom: 16px; width: 224px; height: auto; z-index: 100;
+    flex-direction: column; align-items: stretch; padding: 20px 13px 14px;
+    border-radius: 24px; border: 1px solid rgba(180, 155, 255, 0.28);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.18), transparent 48%),
+      linear-gradient(180deg, rgba(22, 23, 52, 0.88) 0%, rgba(13, 15, 35, 0.93) 100%);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 22px 50px rgba(3, 5, 16, 0.68), inset 0 1px 0 rgba(253, 224, 71, 0.18);
   }
   body[data-theme="dark"] .brand {
     margin: 0 6px 16px; padding-bottom: 14px;
-    border-bottom: 1px solid rgba(108, 142, 225, 0.16);
+    border-bottom: 1px solid rgba(180, 155, 255, 0.18);
   }
   body[data-theme="dark"] .brand-icon {
-    background: linear-gradient(135deg, #4f7cff, #22d3ee);
-    border-radius: 11px;
-    box-shadow: 0 0 22px rgba(79, 124, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24, #a855f7);
+    color: #fff; border-radius: 13px;
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    font-weight: 900;
   }
-  body[data-theme="dark"] .brand-name { color: #f4f8ff; letter-spacing: .5px; }
-  body[data-theme="dark"] .brand-sub { color: #7c90b8; font-size: 11px; letter-spacing: .4px; }
+  body[data-theme="dark"] .brand-name { color: #fbf8ff; letter-spacing: .6px; }
+  body[data-theme="dark"] .brand-sub { color: #a79ec8; font-size: 11px; letter-spacing: .4px; }
   body[data-theme="dark"] .nav-tabs {
-    flex-direction: column; gap: 4px; flex: 1; min-height: 0;
-    overflow-y: auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: #26385e transparent;
+    flex-direction: column; gap: 5px; flex: 1; min-height: 0;
+    overflow-y: auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: #383368 transparent;
   }
   body[data-theme="dark"] .nav-tabs::-webkit-scrollbar { width: 4px; }
-  body[data-theme="dark"] .nav-tabs::-webkit-scrollbar-thumb { background: #26385e; border-radius: 4px; }
+  body[data-theme="dark"] .nav-tabs::-webkit-scrollbar-thumb { background: #383368; border-radius: 4px; }
   body[data-theme="dark"] .nav-tab {
     display: flex; align-items: center; justify-content: space-between;
-    text-align: left; padding: 9px 13px; border-radius: 11px; color: #8fa2ca;
+    text-align: left; padding: 9px 13px; border-radius: 13px; color: #a8a2cc;
     border: 1px solid transparent; position: relative; font-size: 13.5px;
   }
   body[data-theme="dark"] .nav-tab:hover {
-    color: #eef4ff; background: rgba(79, 124, 255, 0.10); border-color: rgba(99, 135, 235, 0.22);
+    color: #fff9eb; background: rgba(168, 85, 247, 0.14); border-color: rgba(196, 181, 253, 0.25);
   }
   body[data-theme="dark"] .nav-tab.active {
-    color: #ffffff;
-    background: linear-gradient(95deg, rgba(79, 124, 255, 0.28) 0%, rgba(124, 92, 252, 0.18) 65%, rgba(34, 211, 238, 0.08) 100%);
-    border-color: rgba(112, 148, 255, 0.45);
-    box-shadow: 0 6px 18px rgba(48, 86, 211, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    color: #fffbeb;
+    background: linear-gradient(95deg, rgba(139, 92, 246, 0.34) 0%, rgba(245, 158, 11, 0.16) 100%);
+    border-color: rgba(253, 224, 71, 0.42);
+    box-shadow: 0 8px 20px rgba(88, 52, 184, 0.32), inset 0 1px 0 rgba(255, 248, 220, 0.18);
   }
   body[data-theme="dark"] .nav-tab.active::before {
-    content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px;
-    border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #38bdf8, #818cf8);
-    box-shadow: 0 0 10px #38bdf8;
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3.5px;
+    border-radius: 0 4px 4px 0; background: linear-gradient(180deg, #fde047, #c084fc);
+    box-shadow: 0 0 10px #fde047;
   }
-  body[data-theme="dark"] .nav-badge { margin-left: auto; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
-  body[data-theme="dark"] .nav-badge.orange { background: rgba(245, 158, 11, 0.18) !important; color: #fbbf24 !important; border: 1px solid rgba(245, 158, 11, 0.32); }
-  body[data-theme="dark"] .nav-badge.purple { background: rgba(139, 92, 246, 0.20) !important; color: #c4b5fd !important; border: 1px solid rgba(139, 92, 246, 0.34); }
-  body[data-theme="dark"] #logCount { background: rgba(16, 185, 129, 0.18) !important; color: #34d399 !important; border: 1px solid rgba(16, 185, 129, 0.32); }
+  body[data-theme="dark"] .nav-badge { margin-left: auto; }
+  body[data-theme="dark"] .nav-badge.orange { background: rgba(251, 191, 36, 0.20) !important; color: #fde047 !important; border: 1px solid rgba(251, 191, 36, 0.38); }
+  body[data-theme="dark"] .nav-badge.purple { background: rgba(168, 85, 247, 0.24) !important; color: #e9d5ff !important; border: 1px solid rgba(192, 132, 252, 0.38); }
+  body[data-theme="dark"] #logCount { background: rgba(52, 211, 153, 0.18) !important; color: #6ee7b7 !important; border: 1px solid rgba(52, 211, 153, 0.34); }
   body[data-theme="dark"] .op-chip {
     margin: 10px 4px 8px; max-width: none; justify-content: center;
-    background: rgba(20, 31, 56, 0.85); border-color: rgba(99, 130, 206, 0.26); color: #c7d6f2;
-    padding: 7px 12px; border-radius: 10px;
+    background: rgba(30, 29, 64, 0.85); border-color: rgba(180, 155, 255, 0.28); color: #e2dcf8;
+    padding: 7px 12px; border-radius: 12px;
   }
-  body[data-theme="dark"] .op-chip:hover { border-color: #60a5fa; color: #fff; }
-  body[data-theme="dark"] .op-chip.unset { background: rgba(120, 74, 15, 0.28); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+  body[data-theme="dark"] .op-chip:hover { border-color: #fde047; color: #fffbeb; }
+  body[data-theme="dark"] .op-chip.unset { background: rgba(120, 74, 15, 0.32); border-color: rgba(251, 191, 36, 0.45); color: #fde047; }
   body[data-theme="dark"] .theme-switcher {
     margin: 0 4px; justify-content: center;
-    background: rgba(12, 19, 36, 0.9); border-color: rgba(99, 130, 206, 0.24); border-radius: 11px; padding: 5px;
+    background: rgba(15, 16, 38, 0.92); border-color: rgba(180, 155, 255, 0.26); border-radius: 13px; padding: 5px;
   }
-  body[data-theme="dark"] .theme-switcher button { color: #94a3b8; }
+  body[data-theme="dark"] .theme-switcher button { color: #a8a2cc; }
   body[data-theme="dark"] .theme-switcher button:hover,
   body[data-theme="dark"] .theme-switcher button.on {
-    background: linear-gradient(135deg, #3b82f6, #7c5cfc); color: #fff;
-    box-shadow: 0 0 14px rgba(99, 125, 255, 0.45);
+    background: linear-gradient(135deg, #8b5cf6, #f59e0b); color: #fff;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.48);
   }
 
-  /* 主工作台骨架与标题风格 */
+  /* 主工作台 + 星夜窗台小黑小白熬夜陪班画框 */
   body[data-theme="dark"] .main {
-    max-width: none; margin: 0 0 0 250px; padding: 28px 34px 48px;
+    max-width: 1180px; margin: 0 auto 0 256px; padding: 22px 32px 52px;
+  }
+  body[data-theme="dark"] .main::before {
+    content: "";
+    display: block; height: 172px; margin-bottom: 24px;
+    border-radius: 22px;
+    background:
+      linear-gradient(90deg, rgba(12, 14, 34, 0.88) 0%, rgba(12, 14, 34, 0.06) 20%, rgba(12, 14, 34, 0.06) 80%, rgba(12, 14, 34, 0.88) 100%),
+      url('./assets/night-banner.webp') center 52% / cover no-repeat;
+    border: 1px solid rgba(196, 181, 253, 0.34);
+    box-shadow: 0 16px 40px rgba(3, 5, 18, 0.65), 0 0 28px rgba(139, 92, 246, 0.16), inset 0 1px 0 rgba(253, 224, 71, 0.25);
   }
   body[data-theme="dark"] .page-heading {
-    position: relative; padding: 4px 0 16px 16px; margin-bottom: 24px;
-    border-bottom: 1px solid rgba(99, 130, 206, 0.16);
+    position: relative; padding: 2px 0 14px 4px; margin-bottom: 22px;
+    border-bottom: 1px solid rgba(180, 155, 255, 0.18);
   }
-  body[data-theme="dark"] .page-heading::before {
-    content: ""; position: absolute; left: 0; top: 6px; height: 34px; width: 3px;
-    border-radius: 3px; background: linear-gradient(180deg, #38bdf8, #8b5cf6);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
-  }
+  body[data-theme="dark"] .page-heading::before { display: none; }
   body[data-theme="dark"] .page-title {
-    color: #f5f9ff; font-size: 24px; letter-spacing: .5px;
-    text-shadow: 0 0 24px rgba(96, 165, 250, 0.18);
+    color: #fbf8ff; font-size: 24px; letter-spacing: .5px;
+    text-shadow: 0 0 20px rgba(192, 132, 252, 0.28);
+  }
+  body[data-theme="dark"] .page-title::before {
+    content: "🌙 "; font-size: 20px;
   }
   body[data-theme="dark"] .page-title::after {
-    content: "// NIGHT COCKPIT"; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    color: #4f6a9e; font-size: 11px; font-weight: 600; letter-spacing: 2px; margin-left: 12px; vertical-align: 2px;
+    content: "· 星夜值班室 ✦";
+    color: #fcd34d; opacity: .82; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; margin-left: 10px; vertical-align: 2px;
   }
-  body[data-theme="dark"] .page-desc { color: #8499c2; }
+  body[data-theme="dark"] .page-desc { color: #a39cc6; }
 
-  /* 仪表数字统一等宽科技字体 */
-  body[data-theme="dark"] .ts-value,
-  body[data-theme="dark"] .topup-amount,
-  body[data-theme="dark"] .inv-card b,
-  body[data-theme="dark"] .rank-val,
-  body[data-theme="dark"] .sv2-mini b,
-  body[data-theme="dark"] .sv2-row .v,
-  body[data-theme="dark"] .refund-stat b,
-  body[data-theme="dark"] .speed-value,
-  body[data-theme="dark"] .pc-wrap td:not(:first-child),
-  body[data-theme="dark"] .inv-wrap td.n,
-  body[data-theme="dark"] .inv-wrap td.id {
-    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  }
-
-  /* 毛玻璃仪表卡片 */
+  /* 丝绒星云毛玻璃卡片 */
   body[data-theme="dark"] .card,
   body[data-theme="dark"] .sv2-card,
   body[data-theme="dark"] .inv-card,
@@ -609,22 +610,22 @@
   body[data-theme="dark"] .summary,
   body[data-theme="dark"] .empty-hint,
   body[data-theme="dark"] .token-setup {
-    background: linear-gradient(155deg, rgba(17, 26, 48, 0.78) 0%, rgba(12, 19, 36, 0.84) 100%);
+    background: linear-gradient(155deg, rgba(25, 26, 58, 0.78) 0%, rgba(16, 18, 42, 0.84) 100%);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(99, 134, 214, 0.22);
-    border-radius: 16px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    color: #dbe6f8;
+    border: 1px solid rgba(180, 155, 255, 0.24);
+    border-radius: 20px;
+    box-shadow: 0 14px 34px rgba(3, 5, 18, 0.42), inset 0 1px 0 rgba(255, 248, 225, 0.08);
+    color: #e6e4f6;
   }
-  body[data-theme="dark"] .sv2-card::after { background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%); }
+  body[data-theme="dark"] .sv2-card::after { background: radial-gradient(circle, rgba(251, 191, 36, 0.14), transparent 70%); }
   body[data-theme="dark"] .sv2-card:hover {
-    transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.45);
-    box-shadow: 0 18px 40px rgba(14, 30, 72, 0.55), 0 0 20px rgba(56, 189, 248, 0.10);
+    transform: translateY(-3px); border-color: rgba(253, 224, 71, 0.42);
+    box-shadow: 0 18px 40px rgba(15, 12, 46, 0.65), 0 0 22px rgba(168, 85, 247, 0.16);
   }
 
-  /* 输入框、下拉框与按钮体系 */
+  /* 输入框、下拉框与星光按钮 */
   body[data-theme="dark"] .field label,
-  body[data-theme="dark"] .month-row label { color: #8fa5ce !important; }
+  body[data-theme="dark"] .month-row label { color: #b4add6 !important; }
   body[data-theme="dark"] .field input,
   body[data-theme="dark"] .field select,
   body[data-theme="dark"] .inv-bar input,
@@ -641,27 +642,27 @@
   body[data-theme="dark"] input[type="number"],
   body[data-theme="dark"] input[type="date"],
   body[data-theme="dark"] input[type="time"] {
-    background: rgba(8, 13, 26, 0.78) !important;
-    border: 1px solid rgba(99, 130, 206, 0.28) !important;
-    color: #f1f6ff !important;
-    border-radius: 10px;
+    background: rgba(12, 13, 30, 0.8) !important;
+    border: 1px solid rgba(180, 155, 255, 0.28) !important;
+    color: #f8f6ff !important;
+    border-radius: 12px;
     color-scheme: dark;
   }
   body[data-theme="dark"] input:focus,
   body[data-theme="dark"] select:focus {
-    border-color: #38bdf8 !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+    border-color: #fcd34d !important;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16) !important;
   }
-  body[data-theme="dark"] input::placeholder { color: #5c7199 !important; }
+  body[data-theme="dark"] input::placeholder { color: #756e9c !important; }
 
   body[data-theme="dark"] .btn-primary {
-    background: linear-gradient(100deg, #4f7cff, #7c5cfc);
-    color: #fff; border: 1px solid rgba(147, 178, 255, 0.35);
-    box-shadow: 0 6px 18px rgba(79, 124, 255, 0.28);
+    background: linear-gradient(105deg, #7c5cfc, #a855f7);
+    color: #fff; border: 1px solid rgba(253, 224, 71, 0.35); border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.32);
   }
   body[data-theme="dark"] .btn-primary:hover {
-    background: linear-gradient(100deg, #608aff, #8d6eff);
-    box-shadow: 0 8px 22px rgba(79, 124, 255, 0.42);
+    background: linear-gradient(105deg, #8d6eff, #c084fc);
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.45);
   }
   body[data-theme="dark"] .btn-secondary,
   body[data-theme="dark"] .inv-f,
@@ -901,7 +902,8 @@
     body[data-theme="dark"] .nav-tab.active::before { display: none; }
     body[data-theme="dark"] .op-chip { margin: 0 6px 0 auto; max-width: 120px; padding: 5px 10px; }
     body[data-theme="dark"] .theme-switcher { margin: 0; }
-    body[data-theme="dark"] .main { margin-left: 0; padding: 20px 14px 36px; }
+    body[data-theme="dark"] .main { margin-left: 0; padding: 16px 14px 36px; }
+    body[data-theme="dark"] .main::before { height: 112px; margin-bottom: 16px; }
     body[data-theme="dark"] .page-title::after { display: none; }
   }
 
@@ -2027,7 +2029,7 @@
   <button type="button" class="op-chip unset" id="opChip" onclick="askOperator()" title="点击设置当前操作人">👤 未设置</button>
   <div class="theme-switcher" title="切换主题风格">
     <button type="button" data-theme-btn="light" onclick="setTheme('light')" title="日常纯净" aria-label="日常纯净">◻️</button>
-    <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" title="午夜指挥舱（夜间）" aria-label="午夜指挥舱">🌙</button>
+    <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" title="星夜值班室（夜间）" aria-label="星夜值班室">🌙</button>
     <button type="button" data-theme-btn="grimoire" onclick="setTheme('grimoire')" title="魔法古籍馆" aria-label="魔法古籍馆">📜</button>
     <button type="button" data-theme-btn="pop" onclick="setTheme('pop')" title="奶油贴纸手账" aria-label="奶油贴纸手账">📒</button>
   </div>
@@ -2524,7 +2526,7 @@
     if (reduceMotion) return;
     const theme = document.body.dataset.theme;
     if (theme === 'light') return; // 日常纯净保持干爽不打扰
-    const hueMap = { dark: 205, grimoire: 38, pop: 18 };
+    const hueMap = { dark: 45, grimoire: 38, pop: 18 };
     for (let i = 0; i < 6; i++) {
       const el = document.createElement('i');
       const a = Math.PI * 2 * i / 6, d = 20 + Math.random() * 24;
