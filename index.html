@@ -1281,6 +1281,366 @@
     .exp-quick { margin-top: 2px; }
   }
 
+  /* ----- 主题 3：📜 魔法古籍馆 (grimoire · 双层报刊牌匾 + 铜版画卷首 + 羊皮卷直角衬线风) ----- */
+  body[data-theme="grimoire"] {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Palatino Linotype", "Times New Roman", serif;
+    color: #261a0e;
+    background-color: #e4d2b2;
+    background-image:
+      radial-gradient(ellipse at 10% 6%, rgba(122, 82, 34, 0.16), transparent 46%),
+      radial-gradient(ellipse at 92% 94%, rgba(96, 60, 22, 0.18), transparent 48%),
+      radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(62, 38, 14, 0.14) 100%),
+      repeating-linear-gradient(0deg, rgba(64, 42, 18, 0.022) 0px, rgba(64, 42, 18, 0.022) 1px, transparent 1px, transparent 4px),
+      linear-gradient(180deg, #ead9ba 0%, #e2cfa9 52%, #e8d7b6 100%);
+    background-attachment: fixed;
+  }
+  body[data-theme="grimoire"] .fx-drift {
+    color: #a66f24; opacity: .52; text-shadow: 0 0 8px rgba(184, 128, 42, 0.5);
+  }
+
+  /* 双层古籍报刊大牌匾导航 */
+  body[data-theme="grimoire"] .navbar {
+    height: auto; min-height: 0; flex-wrap: wrap; padding: 12px 32px 0;
+    background:
+      linear-gradient(180deg, rgba(242, 228, 198, 0.95) 0%, rgba(232, 214, 179, 0.97) 100%),
+      url('./assets/grimoire-banner.webp') center 38% / cover no-repeat;
+    border-top: 4px double #2b1d10;
+    border-bottom: 4px double #2b1d10;
+    box-shadow: 0 6px 20px rgba(58, 36, 14, 0.16);
+  }
+  body[data-theme="grimoire"] .brand { order: 1; margin-right: auto; padding-bottom: 10px; }
+  body[data-theme="grimoire"] .brand-icon {
+    border-radius: 2px;
+    background: #7a1f1b;
+    color: #f7e7c4;
+    border: 2px double #e5c687;
+    box-shadow: 2px 2px 0 #2b1d10;
+    font-family: inherit; font-weight: 900;
+  }
+  body[data-theme="grimoire"] .brand-name {
+    color: #1f140a; font-size: 20px; font-weight: 900; letter-spacing: 3px;
+    text-shadow: 1px 1px 0 rgba(255, 248, 228, 0.8);
+  }
+  body[data-theme="grimoire"] .brand-sub {
+    color: #6b5033; font-size: 11.5px; letter-spacing: 1.5px;
+  }
+  body[data-theme="grimoire"] .op-chip {
+    order: 2; margin: 0 10px 10px 0; border-radius: 2px;
+    background: #f5ead1; border: 1px solid #7d6242; color: #3a2715;
+    box-shadow: 2px 2px 0 rgba(54, 34, 14, 0.14);
+  }
+  body[data-theme="grimoire"] .op-chip:hover { border-color: #7a1f1b; color: #7a1f1b; }
+  body[data-theme="grimoire"] .op-chip.unset {
+    background: #f9e6c7; border-color: #9a4a17; color: #8a370d;
+  }
+  body[data-theme="grimoire"] .theme-switcher {
+    order: 2; margin-bottom: 10px; border-radius: 2px;
+    background: #e7d5b2; border: 1px solid #7d6242; padding: 3px;
+    box-shadow: inset 0 1px 2px rgba(54, 34, 14, 0.15);
+  }
+  body[data-theme="grimoire"] .theme-switcher button { border-radius: 2px; }
+  body[data-theme="grimoire"] .theme-switcher button:hover,
+  body[data-theme="grimoire"] .theme-switcher button.on {
+    background: #2b1d10; color: #f6e7c6; box-shadow: none;
+  }
+  body[data-theme="grimoire"] .nav-tabs {
+    order: 3; flex: 1 0 100%; justify-content: center; flex-wrap: wrap; gap: 4px;
+    padding: 8px 0; border-top: 1px solid #7d6242;
+  }
+  body[data-theme="grimoire"] .nav-tab {
+    border-radius: 2px; padding: 6px 14px; color: #4a341e; font-weight: 700;
+    letter-spacing: .8px; border: 1px solid transparent; font-family: inherit;
+  }
+  body[data-theme="grimoire"] .nav-tab:hover {
+    background: rgba(122, 31, 27, 0.08); border-color: #8c6d49; color: #1f140a;
+  }
+  body[data-theme="grimoire"] .nav-tab.active {
+    background: #7a1f1b; color: #f7e8c8;
+    border: 1px solid #3c0d0b;
+    box-shadow: 2px 2px 0 #2b1d10, inset 0 0 0 1px rgba(238, 206, 146, 0.42);
+  }
+  body[data-theme="grimoire"] .nav-badge {
+    border-radius: 2px; font-family: Georgia, serif;
+  }
+  body[data-theme="grimoire"] .nav-badge.orange { background: #f3dfc1 !important; color: #8a3b12 !important; border: 1px solid #b57b45; }
+  body[data-theme="grimoire"] .nav-badge.purple { background: #efe0c6 !important; color: #6e231e !important; border: 1px solid #a87954; }
+  body[data-theme="grimoire"] #logCount { background: #dfe8d5 !important; color: #265336 !important; border: 1px solid #79966b; }
+  body[data-theme="grimoire"] .nav-tab.active .nav-badge,
+  body[data-theme="grimoire"] .nav-tab.active #logCount {
+    background: rgba(247, 232, 200, 0.18) !important; color: #faeacc !important; border-color: rgba(247, 232, 200, 0.45) !important;
+  }
+
+  /* 卷首铜版画藏书票横幅 + 主工作区 */
+  body[data-theme="grimoire"] .main {
+    max-width: 1080px; padding: 24px 24px 52px;
+  }
+  body[data-theme="grimoire"] .main::before {
+    content: "";
+    display: block; height: 126px; margin-bottom: 24px;
+    background:
+      linear-gradient(90deg, rgba(234, 217, 186, 0.72) 0%, rgba(234, 217, 186, 0.08) 18%, rgba(234, 217, 186, 0.08) 82%, rgba(234, 217, 186, 0.72) 100%),
+      url('./assets/grimoire-banner.webp') center 44% / cover no-repeat;
+    border: 4px double #3a2716;
+    box-shadow: inset 0 0 28px rgba(42, 26, 10, 0.35), 4px 4px 0 rgba(54, 34, 14, 0.15);
+  }
+
+  /* 章节式标题 */
+  body[data-theme="grimoire"] .page-heading {
+    border-bottom: 3px double #3a2716; padding-bottom: 14px; margin-bottom: 22px; align-items: center;
+  }
+  body[data-theme="grimoire"] .page-title {
+    color: #1e1309; font-size: 25px; font-weight: 900; letter-spacing: 2.5px;
+  }
+  body[data-theme="grimoire"] .page-title::before {
+    content: "❦ "; color: #7a1f1b; font-weight: 400;
+  }
+  body[data-theme="grimoire"] .page-title::after {
+    content: " · 魔法账房卷宗"; font-size: 12px; color: #75593b; letter-spacing: 2px; font-weight: 600; margin-left: 6px;
+  }
+  body[data-theme="grimoire"] .page-desc { color: #664d32; margin-top: 4px; }
+
+  /* 羊皮卷直角墨框卡片与表格 */
+  body[data-theme="grimoire"] .card,
+  body[data-theme="grimoire"] .sv2-card,
+  body[data-theme="grimoire"] .inv-card,
+  body[data-theme="grimoire"] .topup-summary,
+  body[data-theme="grimoire"] .summary,
+  body[data-theme="grimoire"] .empty-hint,
+  body[data-theme="grimoire"] .token-setup,
+  body[data-theme="grimoire"] .member-card,
+  body[data-theme="grimoire"] .refund-hero,
+  body[data-theme="grimoire"] .refund-stat,
+  body[data-theme="grimoire"] .refund-reply,
+  body[data-theme="grimoire"] .refund-user {
+    background: linear-gradient(180deg, #f7edd6 0%, #f2e4c6 100%);
+    border: 1px solid #7d6242;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(54, 34, 14, 0.13);
+    color: #261a0e;
+  }
+  body[data-theme="grimoire"] .sv2-card::after { display: none; }
+  body[data-theme="grimoire"] .sv2-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 rgba(54, 34, 14, 0.18);
+  }
+  body[data-theme="grimoire"] .refund-stat.final {
+    background: linear-gradient(180deg, #f6e2d7, #efd2c4);
+    border: 1.5px solid #8b231d;
+  }
+  body[data-theme="grimoire"] .refund-stat.final b { color: #7a1f1b; }
+  body[data-theme="grimoire"] .refund-activity {
+    background: #efe0c0; border: 1px dashed #8a6436; border-radius: 2px; color: #5c3b16;
+  }
+  body[data-theme="grimoire"] .refund-user:hover,
+  body[data-theme="grimoire"] .refund-user.on {
+    border-color: #7a1f1b; background: #efe0c2;
+  }
+
+  /* 输入框、选择器与古籍印章按钮 */
+  body[data-theme="grimoire"] .field label,
+  body[data-theme="grimoire"] .month-row label,
+  body[data-theme="grimoire"] .refund-controls label { color: #664d32 !important; font-weight: 700; }
+  body[data-theme="grimoire"] .field input,
+  body[data-theme="grimoire"] .field select,
+  body[data-theme="grimoire"] .inv-bar input,
+  body[data-theme="grimoire"] .inv-bar select,
+  body[data-theme="grimoire"] #logType,
+  body[data-theme="grimoire"] #opNameInput,
+  body[data-theme="grimoire"] .refund-search input,
+  body[data-theme="grimoire"] .refund-controls input,
+  body[data-theme="grimoire"] .refund-orders input,
+  body[data-theme="grimoire"] .refund-orders select,
+  body[data-theme="grimoire"] .inv-modal input[type=text],
+  body[data-theme="grimoire"] .token-setup input,
+  body[data-theme="grimoire"] input[type="search"],
+  body[data-theme="grimoire"] input[type="number"],
+  body[data-theme="grimoire"] input[type="date"],
+  body[data-theme="grimoire"] input[type="time"] {
+    background: #fbf4e3 !important;
+    border: 1px solid #8c6f4d !important;
+    border-radius: 2px !important;
+    color: #24180c !important;
+    font-family: inherit;
+  }
+  body[data-theme="grimoire"] input:focus,
+  body[data-theme="grimoire"] select:focus {
+    border-color: #7a1f1b !important;
+    box-shadow: 0 0 0 2px rgba(122, 31, 27, 0.16) !important;
+  }
+  body[data-theme="grimoire"] input::placeholder { color: #9a8163 !important; }
+
+  body[data-theme="grimoire"] .btn-primary,
+  body[data-theme="grimoire"] .btn-renew {
+    background: #2b1d10; color: #f6e7c6; border: 1px solid #1a1108; border-radius: 2px;
+    font-family: inherit; letter-spacing: 1px;
+    box-shadow: 3px 3px 0 rgba(122, 31, 27, 0.35);
+  }
+  body[data-theme="grimoire"] .btn-primary:hover,
+  body[data-theme="grimoire"] .btn-renew:hover {
+    background: #7a1f1b; border-color: #4a100e; color: #fff4dc;
+  }
+  body[data-theme="grimoire"] .btn-secondary,
+  body[data-theme="grimoire"] .inv-f,
+  body[data-theme="grimoire"] .inv-act,
+  body[data-theme="grimoire"] .btn-disable,
+  body[data-theme="grimoire"] .key-tool-link {
+    background: #efe1c3; color: #3a2715; border: 1px solid #856947; border-radius: 2px;
+    font-family: inherit;
+  }
+  body[data-theme="grimoire"] .btn-secondary:hover,
+  body[data-theme="grimoire"] .inv-f:hover,
+  body[data-theme="grimoire"] .inv-act:hover,
+  body[data-theme="grimoire"] .btn-disable:hover,
+  body[data-theme="grimoire"] .key-tool-link:hover {
+    background: #e5d2ab; border-color: #7a1f1b; color: #7a1f1b;
+  }
+  body[data-theme="grimoire"] .inv-f.on {
+    background: #7a1f1b; border-color: #3c0d0b; color: #f7e8c8;
+    box-shadow: 2px 2px 0 #2b1d10;
+  }
+  body[data-theme="grimoire"] .inv-view,
+  body[data-theme="grimoire"] .exp-tab-group {
+    background: #e5d3b0; border: 1px solid #7d6242; border-radius: 2px; padding: 3px;
+  }
+  body[data-theme="grimoire"] .inv-view button,
+  body[data-theme="grimoire"] .exp-tab-btn {
+    border-radius: 2px; color: #543c24; font-family: inherit;
+  }
+  body[data-theme="grimoire"] .inv-view button.on,
+  body[data-theme="grimoire"] .exp-tab-btn.on {
+    background: #2b1d10; color: #f6e7c6; box-shadow: none;
+  }
+  body[data-theme="grimoire"] .exp-tab-btn .cnt { background: rgba(122, 31, 27, 0.14); color: #7a1f1b; }
+  body[data-theme="grimoire"] .exp-tab-btn.on .cnt { background: rgba(246, 231, 198, 0.22); color: #f6e7c6; }
+  body[data-theme="grimoire"] .edit-form { background: #efe1c4; border-color: #8c6f4d; border-radius: 2px; }
+  body[data-theme="grimoire"] .btn-edit { color: #7a1f1b; }
+  body[data-theme="grimoire"] .btn-edit:hover { background: rgba(122, 31, 27, 0.1); }
+
+  /* 表格、排行榜与古籍印泥徽章 */
+  body[data-theme="grimoire"] .inv-wrap,
+  body[data-theme="grimoire"] .pc-wrap,
+  body[data-theme="grimoire"] .log-wrap,
+  body[data-theme="grimoire"] .refund-orders,
+  body[data-theme="grimoire"] .data-table {
+    background: #f7edd6; border: 2px solid #5c442a; border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(54, 34, 14, 0.13);
+  }
+  body[data-theme="grimoire"] .inv-wrap th,
+  body[data-theme="grimoire"] .pc-wrap th,
+  body[data-theme="grimoire"] .data-table th,
+  body[data-theme="grimoire"] .refund-orders th,
+  body[data-theme="grimoire"] .province-speed-table th,
+  body[data-theme="grimoire"] .speed-history th {
+    background: #e7d5b2; color: #3a2715; border-bottom: 2px solid #5c442a; font-weight: 800;
+  }
+  body[data-theme="grimoire"] .inv-wrap td,
+  body[data-theme="grimoire"] .pc-wrap td,
+  body[data-theme="grimoire"] .data-table td,
+  body[data-theme="grimoire"] .refund-orders td,
+  body[data-theme="grimoire"] .province-speed-table td,
+  body[data-theme="grimoire"] .speed-history td {
+    border-color: rgba(108, 82, 52, 0.35); color: #261a0e;
+  }
+  body[data-theme="grimoire"] .pc-wrap tr.pc-row:hover td,
+  body[data-theme="grimoire"] .inv-wrap tbody tr:hover td,
+  body[data-theme="grimoire"] .log-wrap tbody tr:hover td {
+    background: rgba(186, 148, 92, 0.16);
+  }
+  body[data-theme="grimoire"] .pc-grp td {
+    background: #2b1d10; color: #f4e4c1; letter-spacing: 1.5px;
+  }
+  body[data-theme="grimoire"] .pc-detail td { background: #efe1c4; color: #4a3520; }
+  body[data-theme="grimoire"] .pc-ch {
+    border-radius: 2px; background: #e6d2ab; color: #5b2c16; border: 1px solid #8f6d46;
+  }
+  body[data-theme="grimoire"] .pc-best {
+    border-radius: 2px; background: #dce9d3; color: #1f5432; border: 1px solid #6b9474;
+  }
+  body[data-theme="grimoire"] .pc-na { color: #b59e7e; }
+  body[data-theme="grimoire"] .pc-g, body[data-theme="grimoire"] .pc-unit { color: #755b3e; }
+  body[data-theme="grimoire"] .pc-tag,
+  body[data-theme="grimoire"] .inv-tag,
+  body[data-theme="grimoire"] .stat-chip,
+  body[data-theme="grimoire"] .member-status,
+  body[data-theme="grimoire"] .person-tag,
+  body[data-theme="grimoire"] .log-act,
+  body[data-theme="grimoire"] .log-who,
+  body[data-theme="grimoire"] .refund-store,
+  body[data-theme="grimoire"] .exp-kind,
+  body[data-theme="grimoire"] .exp-region,
+  body[data-theme="grimoire"] .sv2-pill { border-radius: 2px; }
+
+  body[data-theme="grimoire"] .stat-chip.total,
+  body[data-theme="grimoire"] .log-who { background: #e7d5b2; color: #2e1f11; border: 1px solid #8c6f4d; }
+  body[data-theme="grimoire"] .stat-chip.ok,
+  body[data-theme="grimoire"] .member-status.active,
+  body[data-theme="grimoire"] .sv2-pill.ok,
+  body[data-theme="grimoire"] .sv2-banner.ok,
+  body[data-theme="grimoire"] .inv-tag.good,
+  body[data-theme="grimoire"] .log-act.add { background: #dce9d3; color: #1f5432; border: 1px solid #789c7e; }
+  body[data-theme="grimoire"] .stat-chip.warn,
+  body[data-theme="grimoire"] .member-status.soon,
+  body[data-theme="grimoire"] .sv2-pill.warn,
+  body[data-theme="grimoire"] .sv2-banner.warn,
+  body[data-theme="grimoire"] .inv-tag.tier,
+  body[data-theme="grimoire"] .log-act.clear { background: #f4e1be; color: #8a430e; border: 1px solid #c28b4b; }
+  body[data-theme="grimoire"] .stat-chip.bad,
+  body[data-theme="grimoire"] .member-status.expired,
+  body[data-theme="grimoire"] .sv2-pill.bad,
+  body[data-theme="grimoire"] .sv2-banner.bad,
+  body[data-theme="grimoire"] .inv-tag.sus,
+  body[data-theme="grimoire"] .inv-tag.nogrp,
+  body[data-theme="grimoire"] .log-act.del { background: #f3d7d1; color: #8b231d; border: 1px solid #bf6b63; }
+
+  body[data-theme="grimoire"] .topup-record,
+  body[data-theme="grimoire"] .rank-row,
+  body[data-theme="grimoire"] .exp-sec-head,
+  body[data-theme="grimoire"] .exp-refresh { border-color: rgba(108, 82, 52, 0.4); }
+  body[data-theme="grimoire"] .rank-track,
+  body[data-theme="grimoire"] .sv2-track { background: #dfd0b2; border-radius: 1px; }
+  body[data-theme="grimoire"] .rank-fill { background: linear-gradient(90deg, #7a1f1b, #b5652a); border-radius: 1px; }
+  body[data-theme="grimoire"] .rank-val,
+  body[data-theme="grimoire"] .computed,
+  body[data-theme="grimoire"] .speed-value { color: #7a1f1b; }
+  body[data-theme="grimoire"] .sv2-mini div,
+  body[data-theme="grimoire"] .sv2-note,
+  body[data-theme="grimoire"] .sv2-ct span,
+  body[data-theme="grimoire"] .sv2-spark,
+  body[data-theme="grimoire"] .province-speed-note { background: #ede0c2; border-color: #9c7e58; border-radius: 2px; color: #3d2a17; }
+
+  body[data-theme="grimoire"] .inv-modal {
+    background: #f5e9ce; border: 3px double #3a2716; border-radius: 2px;
+    box-shadow: 8px 8px 0 rgba(34, 20, 8, 0.35);
+  }
+  body[data-theme="grimoire"] .inv-presets button {
+    background: #ead9b7; border-color: #856947; border-radius: 2px; color: #3a2715;
+  }
+  body[data-theme="grimoire"] .inv-presets button:hover { border-color: #7a1f1b; color: #7a1f1b; background: #e2cca2; }
+
+  /* 服务器档案 Markdown 古籍化 */
+  body[data-theme="grimoire"] .md-body .sv-hero { background: #ead9b7; border: 2px double #5c442a; border-radius: 2px; }
+  body[data-theme="grimoire"] .md-body .sv-node,
+  body[data-theme="grimoire"] .md-body .sv-card,
+  body[data-theme="grimoire"] .md-body details,
+  body[data-theme="grimoire"] .md-body .sv-dict > div,
+  body[data-theme="grimoire"] .md-body .sv-rules li {
+    background: #faf1dc; border-color: #8c6f4d; border-radius: 2px;
+  }
+  body[data-theme="grimoire"] .md-body .sv-card.app .hd { background: #5a221d; }
+  body[data-theme="grimoire"] .md-body .sv-card.db .hd { background: #7c4a18; }
+  body[data-theme="grimoire"] .md-body code,
+  body[data-theme="grimoire"] .md-body .copy,
+  body[data-theme="grimoire"] .md-body .secret,
+  body[data-theme="grimoire"] .md-body .sv-chip { background: #ead9b8; border-color: #8c6f4d; border-radius: 2px; color: #2b1d10; }
+  body[data-theme="grimoire"] .md-body blockquote { background: #efe1c4; border-left-color: #7a1f1b; color: #4a3520; }
+
+  @media (max-width: 760px) {
+    body[data-theme="grimoire"] .navbar { padding: 8px 12px 0; }
+    body[data-theme="grimoire"] .nav-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+    body[data-theme="grimoire"] .main::before { height: 84px; margin-bottom: 16px; }
+    body[data-theme="grimoire"] .page-title::after { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1312,6 +1672,7 @@
   <div class="theme-switcher" title="切换主题风格">
     <button type="button" data-theme-btn="light" onclick="setTheme('light')" title="日常纯净" aria-label="日常纯净">◻️</button>
     <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" title="午夜指挥舱（夜间）" aria-label="午夜指挥舱">🌙</button>
+    <button type="button" data-theme-btn="grimoire" onclick="setTheme('grimoire')" title="魔法古籍馆" aria-label="魔法古籍馆">📜</button>
   </div>
 </nav>
 
@@ -1783,7 +2144,7 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
   // ---- 主题 ----
-  const VALID_THEMES = ['light', 'dark'];
+  const VALID_THEMES = ['light', 'dark', 'grimoire'];
   const THEME_KEY = 'apiassistant-theme';
   function setTheme(theme) {
     const t = VALID_THEMES.includes(theme) ? theme : 'light';
@@ -1806,7 +2167,7 @@
     if (reduceMotion) return;
     const theme = document.body.dataset.theme;
     if (theme === 'light') return; // 日常纯净保持干爽不打扰
-    const hueMap = { dark: 205 };
+    const hueMap = { dark: 205, grimoire: 38 };
     for (let i = 0; i < 6; i++) {
       const el = document.createElement('i');
       const a = Math.PI * 2 * i / 6, d = 20 + Math.random() * 24;
@@ -1825,11 +2186,16 @@
   function driftParticle() {
     if (reduceMotion || document.hidden) return;
     const theme = document.body.dataset.theme;
-    if (theme !== 'dark') return; // 仅特定氛围主题飘微弱星尘
+    if (theme !== 'dark' && theme !== 'grimoire') return;
     const el = document.createElement('i');
     el.className = 'fx-drift';
-    el.textContent = Math.random() > 0.4 ? '·' : '✦';
-    el.style.fontSize = el.textContent === '✦' ? '10px' : '15px';
+    if (theme === 'grimoire') {
+      el.textContent = Math.random() > 0.5 ? '✦' : '✧';
+      el.style.fontSize = '11px';
+    } else {
+      el.textContent = Math.random() > 0.4 ? '·' : '✦';
+      el.style.fontSize = el.textContent === '✦' ? '10px' : '15px';
+    }
     el.style.left = Math.random() * 100 + '%';
     el.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
     el.style.setProperty('--dur', (12 + Math.random() * 8) + 's');
