@@ -2739,6 +2739,9 @@
     if(ts>=NY2027_START && (Math.abs(n-30)<0.001 || Math.abs(n-40)<0.001 || Math.abs(n-66)<0.001)){
       return {name:'元旦盲盒',base:20.27,cls:'ny',isNy21:false};
     }
+    if(ts>=NY2027_START && (Math.abs(n-0.1)<0.001 || Math.abs(n-0.6)<0.001 || Math.abs(n-2)<0.001 || Math.abs(n-6)<0.001)){
+      return {name:'元旦抽签',base:0,cls:'ny',isNy21:false};
+    }
     const keys=Object.keys(REFUND_STORE_MAP);
     for(const k of keys){
       if(Math.abs(Number(k)-n)<0.001){
