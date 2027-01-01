@@ -847,6 +847,7 @@
   body[data-theme="dark"] .refund-stat.final b { color: #fb7185; text-shadow: 0 0 16px rgba(251, 113, 133, 0.35); }
   body[data-theme="dark"] .refund-store.qx { background: rgba(249, 115, 22, 0.20); color: #fdba74; }
   body[data-theme="dark"] .refund-store.xy { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+  body[data-theme="dark"] .refund-store.ny { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
   body[data-theme="dark"] .refund-store.unknown { background: rgba(71, 85, 105, 0.4); color: #cbd5e1; }
   body[data-theme="dark"] .refund-controls label { color: #94a8cf; }
 
@@ -1220,7 +1221,7 @@
   .refund-orders{overflow-x:auto;border:1px solid #e8ecf1;border-radius:14px;background:#fff}
   .refund-orders table{width:100%;border-collapse:collapse;min-width:760px}.refund-orders th,.refund-orders td{padding:10px 12px;border-bottom:1px solid #f0f2f5;text-align:left;font-size:13px;vertical-align:middle}.refund-orders th{color:#8e99a4;background:#fafbfc}
   .refund-orders input,.refund-orders select{width:100%;min-width:90px;padding:7px 8px;border:1px solid #e0e4ea;border-radius:7px;background:#fff;font-family:inherit}
-  .refund-store{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700}.refund-store.qx{background:#fff0e6;color:#c45b16}.refund-store.xy{background:#eee8ff;color:#6d4de6}.refund-store.unknown{background:#eef2f7;color:#64748b}
+  .refund-store{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700}.refund-store.qx{background:#fff0e6;color:#c45b16}.refund-store.xy{background:#eee8ff;color:#6d4de6}.refund-store.ny{background:#ffe8ec;color:#c9184a}.refund-store.unknown{background:#eef2f7;color:#64748b}
   .refund-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.refund-controls label{font-size:13px;color:#64748b}.refund-controls input{width:130px}
   .refund-reply{background:#f8fafc;border:1px solid #e3e8f0;border-radius:14px;padding:16px;line-height:1.8;color:#334155}
   .refund-reply-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.refund-reply-head b{color:#1a1a2e}
@@ -2117,7 +2118,7 @@
     <div class="page-heading"><div><div class="page-title">退款计算</div><div class="page-desc">只查询、计算和复制话术，不保存退款历史</div></div><button class="btn-secondary" onclick="loadRefund(true)">刷新数据</button></div>
     <div class="refund-hero">
       <div class="refund-search"><input id="refundQ" type="search" placeholder="输入用户 ID 或用户名搜索" oninput="renderRefundMatches()"><span id="refundMeta" style="font-size:12px;color:#8e99a4;">加载中…</span></div>
-      <div class="refund-results" id="refundResults"></div><div class="refund-activity">当前活动记录：常规闲鱼活动按 85 折处理 · 双十一活动：2026 年 10 月 11 日至 11 月 13 日 · 圣诞 85 折活动：2026 年 12 月 24 日 21:00 至 12 月 26 日 21:00。每笔订单默认原价，请按实际活动情况选择折扣。</div>
+      <div class="refund-results" id="refundResults"></div><div class="refund-activity">当前活动记录：常规闲鱼活动按 85 折处理 · 双十一：2026-10-11 至 11-13 · 圣诞 85 折：2026-12-24 21:00 至 12-26 21:00 · 元旦活动：2026-12-31 21:00 至 2027-01-03 21:00（85 折 + 20.27 元盲盒：21/30/40/66，其中 30/40/66 自动识别，活动期内的 21 会标红提醒核对）。</div>
     </div>
     <div id="refundEmpty" class="card" style="color:#8e99a4;text-align:center;">先搜索并选择一个用户</div>
     <div id="refundBody" style="display:none;">
@@ -2731,10 +2732,21 @@
     }
     if(meta)meta.textContent='读取失败：'+(lastErr?lastErr.message:'未知错误');
   }
-  function refundInfo(quota){
-    const n=Number(quota), keys=Object.keys(REFUND_STORE_MAP);
-    for(const k of keys)if(Math.abs(Number(k)-n)<0.001)return {name:REFUND_STORE_MAP[k][0],base:REFUND_STORE_MAP[k][1],cls:REFUND_STORE_MAP[k][2]};
-    return {name:'待确认',base:n,cls:'unknown'};
+  const NY2027_START = Math.floor(new Date('2026-12-31T21:00:00+08:00').getTime() / 1000);
+  const NY2027_END = Math.floor(new Date('2027-01-05T21:00:00+08:00').getTime() / 1000); // 活动至 1/3 21:00，预留 48h 兑换缓冲
+  function refundInfo(quota, redeemedTime){
+    const n=Number(quota), ts=Number(redeemedTime)||0;
+    if(ts>=NY2027_START && (Math.abs(n-30)<0.001 || Math.abs(n-40)<0.001 || Math.abs(n-66)<0.001)){
+      return {name:'元旦盲盒',base:20.27,cls:'ny',isNy21:false};
+    }
+    const keys=Object.keys(REFUND_STORE_MAP);
+    for(const k of keys){
+      if(Math.abs(Number(k)-n)<0.001){
+        const isNy21 = Math.abs(n-21)<0.001 && ts>=NY2027_START && ts<=NY2027_END;
+        return {name:REFUND_STORE_MAP[k][0],base:REFUND_STORE_MAP[k][1],cls:REFUND_STORE_MAP[k][2],isNy21};
+      }
+    }
+    return {name:'待确认',base:n,cls:'unknown',isNy21:false};
   }
   function renderRefundMatches(){
     const box=document.getElementById('refundResults'); if(!box)return;
@@ -2746,16 +2758,16 @@
   }
   function selectRefundUser(id){
     refundUser=(refundData.users||[]).find(u=>u.id===id); if(!refundUser)return;
-    refundRows=(refundUser.redemptions||[]).map((r,i)=>{const info=refundInfo(r.quota);return {i,quota:Number(r.quota)||0,redeemed_time:Number(r.redeemed_time)||0,store:info.name,cls:info.cls,base:info.base,principal:info.base,discount:'原价',selected:true};});
+    refundRows=(refundUser.redemptions||[]).map((r,i)=>{const info=refundInfo(r.quota,r.redeemed_time);return {i,quota:Number(r.quota)||0,redeemed_time:Number(r.redeemed_time)||0,store:info.name,cls:info.cls,base:info.base,principal:info.base,isNy21:!!info.isNy21,discount:'原价',selected:true};});
     document.getElementById('refundEmpty').style.display='none';document.getElementById('refundBody').style.display='block';
     document.getElementById('rfUsedInput').value=Number(refundUser.used_quota||0).toFixed(2);document.getElementById('rfAll').checked=true;
     renderRefundMatches();renderRefundCalc();
   }
   function toggleRefundAll(on){refundRows.forEach(r=>r.selected=on);renderRefundCalc();}
-  function setRefundRow(i,key,val){const r=refundRows[i];if(!r)return;if(key==='selected')r.selected=val;if(key==='principal')r.principal=Number(val)||0;if(key==='discount'){r.discount=val;if(r.cls==='xy'&&val!=='自定义'){r.principal=r.base*({原价:1,'95折':.95,'9折':.9,'85折':.85}[val]||1);}}renderRefundCalc();}
+  function setRefundRow(i,key,val){const r=refundRows[i];if(!r)return;if(key==='selected')r.selected=val;if(key==='principal')r.principal=Number(val)||0;if(key==='discount'){r.discount=val;if(r.cls==='xy'){if(val==='元旦盲盒(20.27)'){r.principal=20.27;}else if(val!=='自定义'){r.principal=r.base*({原价:1,'95折':.95,'9折':.9,'85折':.85}[val]||1);}}}renderRefundCalc();}
   function fmtRefund(n){return Number(n||0).toFixed(2);}
   function refundDate(ts){if(!ts)return '未知时间';const d=new Date(Number(ts)*1000);return d.toLocaleString('zh-CN',{hour12:false});}
-  function refundRowGift(r){return r.cls==='unknown'?Math.max(0,r.quota-r.principal):Math.max(0,r.quota-r.base);}
+  function refundRowGift(r){return (r.cls==='unknown'||r.cls==='ny'||r.discount==='元旦盲盒(20.27)')?Math.max(0,r.quota-r.principal):Math.max(0,r.quota-r.base);}
   function getRefundSnapshot(){
     const selected=refundRows.filter(r=>r.selected);
     const quota=selected.reduce((a,r)=>a+r.quota,0);
@@ -2769,7 +2781,7 @@
   function renderRefundCalc(){
     const {selected,quota,principal,gift,used,remain,refund}=getRefundSnapshot();
     ['rfOrders','rfQuota','rfGift','rfPrincipal','rfUsed','rfRemain','rfRefund'].forEach((id,i)=>{const vals=[selected.length,quota,gift,principal,used,remain,refund];const el=document.getElementById(id);if(el)el.textContent=i===0?vals[i]:fmtRefund(vals[i]);});
-    const tbody=document.getElementById('rfRows');if(tbody)tbody.innerHTML=refundRows.map(r=>'<tr><td><input type="checkbox" '+(r.selected?'checked':'')+' onchange="setRefundRow('+r.i+',\'selected\',this.checked)"></td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td><span class="refund-store '+r.cls+'">'+r.store+'</span></td><td><input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" onchange="setRefundRow('+r.i+',\'principal\',this.value)"></td><td>'+(r.cls==='xy'?'<select onchange="setRefundRow('+r.i+',\'discount\',this.value)"><option '+(r.discount==='原价'?'selected':'')+'>原价</option><option '+(r.discount==='95折'?'selected':'')+'>95折</option><option '+(r.discount==='9折'?'selected':'')+'>9折</option><option '+(r.discount==='85折'?'selected':'')+'>85折</option><option '+(r.discount==='自定义'?'selected':'')+'>自定义</option></select>'+(r.discount==='自定义'?'<input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" placeholder="实付" oninput="setRefundRow('+r.i+',\'principal\',this.value)" style="margin-top:5px">':''):'—')+'</td><td>'+fmtRefund(refundRowGift(r))+'</td></tr>').join('');
+    const tbody=document.getElementById('rfRows');if(tbody)tbody.innerHTML=refundRows.map(r=>'<tr><td><input type="checkbox" '+(r.selected?'checked':'')+' onchange="setRefundRow('+r.i+',\'selected\',this.checked)"></td><td>'+esc(refundDate(r.redeemed_time))+'</td><td>'+fmtRefund(r.quota)+'</td><td><span class="refund-store '+r.cls+'">'+r.store+'</span>'+(r.isNy21?' <span class="refund-store ny" title="元旦活动期内兑换的21额度，请核对是85折闲鱼(17元)还是元旦盲盒(20.27元)">元旦盲盒?</span>':'')+'</td><td><input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" onchange="setRefundRow('+r.i+',\'principal\',this.value)"></td><td>'+(r.cls==='xy'?'<select onchange="setRefundRow('+r.i+',\'discount\',this.value)"><option '+(r.discount==='原价'?'selected':'')+'>原价</option><option '+(r.discount==='95折'?'selected':'')+'>95折</option><option '+(r.discount==='9折'?'selected':'')+'>9折</option><option '+(r.discount==='85折'?'selected':'')+'>85折</option>'+(r.isNy21?'<option '+(r.discount==='元旦盲盒(20.27)'?'selected':'')+'>元旦盲盒(20.27)</option>':'')+'<option '+(r.discount==='自定义'?'selected':'')+'>自定义</option></select>'+(r.discount==='自定义'?'<input type="number" min="0" step="0.01" value="'+fmtRefund(r.principal)+'" placeholder="实付" oninput="setRefundRow('+r.i+',\'principal\',this.value)" style="margin-top:5px">':''):'—')+'</td><td>'+fmtRefund(refundRowGift(r))+'</td></tr>').join('');
     const total=selected.length, tag=selected.some(r=>r.cls==='qx')&&selected.some(r=>r.cls==='xy')?'混合购买':selected.some(r=>r.cls==='qx')?'千寻':'闲鱼';
     const reply='宝，帮你核对好啦～你一共兑换过 '+total+' 笔充值订单（总计到账 '+fmtRefund(quota)+' 额度，其中包含满赠/补贴共 '+fmtRefund(gift)+' 额度），店铺实际到账本金一共是 '+fmtRefund(principal)+' 元。因为中途退款不再享受满赠及折扣优惠（千寻平台收取的5%通道费由平台划扣无法退回），按店铺实收本金（'+fmtRefund(principal)+'元）扣除你已经使用的 '+fmtRefund(used)+' 额度，一共退你 '+fmtRefund(refund)+' 元哈～麻烦发一下你的站内账号ID和收款码，我清空剩余额度后给你转过去！';
     const replyEl=document.getElementById('rfReply');if(replyEl)replyEl.textContent=reply+'（'+tag+'）';
